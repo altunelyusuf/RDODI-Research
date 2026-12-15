@@ -16,6 +16,7 @@ pointer-resolution rule.
 | Package | Subject | Version | Status |
 |---|---|---|---|
 | `code-abundance-rdodi/` | Staples (2026), "When Code Is Abundant" — economics and governance of AI-native software development | v1.0.0 | All four stages complete; all mechanically-implemented gates pass; one cross-session proposal filed against `rdodi-ecosystem` for a gap found during Stage 3 (`00-proposals/`) |
+| `agentic-development-rdodi/` | Agentic (AI-agent-mediated) software development — research run kept as a resource | v0.1.0 | Research, document and page stages only; gates not run here; merge with other ontologies to be decided later |
 
 Each package ships its own `VERSION.txt`, self-verifying `MANIFEST_SHA256_v*.txt`, and
 `PUBLISH_RECORD.ttl` recording the gate transcript that authorized its publication. Verification is

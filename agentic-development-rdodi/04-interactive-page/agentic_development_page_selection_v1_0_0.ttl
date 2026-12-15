@@ -1,0 +1,13 @@
+@prefix psel: <http://example.org/rdodi/page-selection#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/rdodi/page-selection/record/agentic_development_page> a psel:SelectionRecord ;
+    psel:chosenMechanism psel:CorpusShellMechanism ;
+    psel:entryPointSha256 "d18a859cfa84f4e2677bea1adf8419944869701d5d1ad348dc10716183e9227b" ;
+    psel:firedRule psel:RuleKnowledge ;
+    psel:givenAnswer psel:GenreKnowledge,
+        psel:OwnerNativeNo,
+        psel:QuestionBoxNo ;
+    psel:recordForPage <http://example.org/rdodi/page-selection/page/agentic_development_page> ;
+    psel:selectedOn "2026-12-14"^^xsd:date .
+

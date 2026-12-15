@@ -1,0 +1,537 @@
+@prefix agpage: <http://example.org/agentic-sdlc-page#> .
+@prefix agdoc: <http://example.org/agentic-sdlc-document#> .
+@prefix ipo: <http://example.org/rdodi/interactive-page-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/agentic-sdlc-page> a owl:Ontology ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:label "Interactive page: the cadence of work, modeling as a kind of task and the status of work in agentic development"@en ;
+    dcterms:created "2026-12-14"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:description "Stage-four record of the RDODI run: the page built by the corpus shell mechanism from the Stage 3 document, with one chapter section for each section of the document. The page is a research input to a proposal." .
+
+agpage:Page_AgenticDevelopment a ipo:InteractiveHTMLSurface , owl:NamedIndividual ;
+    rdfs:label "Agentic development interactive page"@en ;
+    skos:definition "An interactive page that lets a reader browse the 86 concepts of the research on the cadence of work, modeling as a kind of task and the status of work in agentic development, follow the links between them and the sources behind each, and ask questions of its own content. It is built from the Stage 3 document by the corpus shell mechanism and is a research input to a proposal. Sources: (Schwaber and Sutherland, 2020) (Kanban Guide, 2025) (SWEBOK, 2024)."@en ;
+    dcterms:source agdoc:Document_AgenticDevelopment ;
+    dcterms:source "The Stage 3 document of this run, built with the corpus shell and instantiation script of the RDODI ecosystem; (Schwaber and Sutherland, 2020) (Kanban Guide, 2025) (SWEBOK, 2024)." .
+
+agpage:Sec_CadenceConcept a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Cadence of work"@en ;
+    skos:definition "A concept of how development work is paced, inspected, limited and handed over, as the research records it from the Scrum Guide, the Kanban Guide, the empirical studies of time-boxing and of agent-assisted work, and the life cycle standards."@en ;
+    dcterms:source agdoc:Section_CadenceConcept ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_CadenceKind a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Kind of cadence"@en ;
+    skos:definition "A way of pacing work: in fixed periods, by the flow of items, by events that call for a decision, or by repeated and concurrent application of life cycle processes."@en ;
+    dcterms:source agdoc:Section_CadenceKind ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_TimeBoxedCadence a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Time-boxed cadence"@en ;
+    skos:definition "Work paced in fixed periods, each one a Sprint: a fixed period of one month or less in which a Scrum team turns backlog items into a done Increment, followed at once by the next. The research records it as 'Sprint (fixed-length time-box)'."@en ;
+    dcterms:source agdoc:Section_TimeBoxedCadence ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_FlowBasedCadence a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Flow-based cadence"@en ;
+    skos:definition "Work paced by flow: the movement of potential value through a workflow, balanced across effectiveness, efficiency and predictability, with no required schedule for inspection. The research records it as 'Flow'."@en ;
+    dcterms:source agdoc:Section_FlowBasedCadence ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_EventDrivenHandover a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Event-driven handover"@en ;
+    skos:definition "An event-driven handover moves a decision from an agent to a human when the agent needs it, not when a calendar says so. The Structured Agentic Software Engineering proposal has agents call humans back on ambiguity or hard trade-offs (Hassan et al., 2025) (a preprint); the research reads this as the event that drives a handover. The research records it as 'Callback or handover'."@en ;
+    dcterms:source agdoc:Section_EventDrivenHandover ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_IterativeConcurrentLifecycle a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Iterative and concurrent process application"@en ;
+    skos:definition "The system life cycle standard says its processes may be applied repeatedly and concurrently instead of in a strict sequence (ISO/IEC/IEEE 15288, 2023). This is the standard's own ground for treating the order of work as iterative. The research records it as 'Iterative and concurrent process application'."@en ;
+    dcterms:source agdoc:Section_IterativeConcurrentLifecycle ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_CadenceElement a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Element of a cadence"@en ;
+    skos:definition "A part or rule that a cadence uses to organise, limit, inspect or close work."@en ;
+    dcterms:source agdoc:Section_CadenceElement ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_SprintGoal a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Sprint goal"@en ;
+    skos:definition "The Sprint goal is the single objective of a Sprint, set at planning, which gives the team focus while leaving it free to choose the work (Schwaber and Sutherland, 2020). The option of shorter boxes keeps the Sprint goal and the cancellation rule (Schwaber and Sutherland, 2020). The research records it as 'Sprint Goal'."@en ;
+    dcterms:source agdoc:Section_SprintGoal ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_SprintCancellation a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Sprint cancellation"@en ;
+    skos:definition "A Sprint may be cancelled before it ends only when its goal has become obsolete, and only the Product Owner may cancel it (Schwaber and Sutherland, 2020). The research recommends keeping a goal-level cancellation rule in any cadence, so that work aimed at an obsolete goal can be stopped. The research records it as 'Sprint cancellation'."@en ;
+    dcterms:source agdoc:Section_SprintCancellation ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_DefinitionOfDone a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Definition of done"@en ;
+    skos:definition "The definition of done is a formal statement of the quality an Increment must meet; work that does not meet it returns to the backlog (Schwaber and Sutherland, 2020). The research recommends that every task be closed only by a stated definition of done. The research records it as 'Definition of Done'."@en ;
+    dcterms:source agdoc:Section_DefinitionOfDone ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_EventTimebox a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Event time-box"@en ;
+    skos:definition "Planning, review and retrospective each have a maximum duration that scales with the length of the Sprint (Schwaber and Sutherland, 2020). The abstract of a field comparison reports no best length (Nascimento et al., 2022); the research's view is that with short boxes the event overhead may swamp the work. The research records it as 'Event timebox'."@en ;
+    dcterms:source agdoc:Section_EventTimebox ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_WorkInProgressLimit a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Work-in-progress limit"@en ;
+    skos:definition "A work-in-progress limit is an explicit cap on items started but not finished, and it is what creates pull in a Kanban system (Kanban Guide, 2025). The research adds that agent output can outrun human review, so a review capacity limit is needed beside it (Li et al., 2025). The research records it as 'Work-in-progress (WIP) limit'."@en ;
+    dcterms:source agdoc:Section_WorkInProgressLimit ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_PullSystem a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Pull system"@en ;
+    skos:definition "In a pull system work begins only when capacity exists, not when a calendar or a queue pushes it in (Kanban Guide, 2025). The research notes that this fits agents whose speed varies from task to task. The research records it as 'Pull system'."@en ;
+    dcterms:source agdoc:Section_PullSystem ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ServiceLevelExpectation a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Service level expectation"@en ;
+    skos:definition "A service level expectation is a forecast of the cycle time of an item, stated as a duration with a probability and drawn from history (Kanban Guide, 2025). The research advises setting such forecasts from the measured history of agent work and not from perception (Becker et al., 2025). The research records it as 'Service level expectation'."@en ;
+    dcterms:source agdoc:Section_ServiceLevelExpectation ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ReviewInterval a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Continuous or intervalled review"@en ;
+    skos:definition "Kanban lets the inspection of work happen continuously, at intervals, or both, with no required schedule (Kanban Guide, 2025). The research keeps human time-boxes for review and goal setting, because review is the likely bottleneck when agents produce the work (Li et al., 2025). The research records it as 'Continuous or intervalled review'."@en ;
+    dcterms:source agdoc:Section_ReviewInterval ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_Increment a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Increment"@en ;
+    skos:definition "An Increment is a usable, verified step toward the product goal, and it exists the moment an item meets the definition of done (Schwaber and Sutherland, 2020). In the task-by-task option each task is a small commitment closed by its definition of done (Hassan et al., 2025) (Schwaber and Sutherland, 2020). The research records it as 'Increment'."@en ;
+    dcterms:source agdoc:Section_Increment ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_BacklogRefinement a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Product backlog refinement"@en ;
+    skos:definition "Refinement is the continuing act of breaking items down and adding detail, order and size so that they can be done within one Sprint (Schwaber and Sutherland, 2020). Readiness of an item comes from refinement and not from a formal Ready state in the Scrum Guide itself. The research records it as 'Product Backlog refinement'."@en ;
+    dcterms:source agdoc:Section_BacklogRefinement ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_CadenceEffect a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Finding on a cadence"@en ;
+    skos:definition "A recorded finding about what a pace of work does or fails to do, including findings on work in which agents take part."@en ;
+    dcterms:source agdoc:Section_CadenceEffect ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ProgressionFallacy a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Progression fallacy"@en ;
+    skos:definition "Under flexible schedules people tend to spend too much time on early phases and neglect later ones, a tendency that time-boxing reduces (Should We All Work in Sprints, 2022). It is the experimental support for keeping a human time-box for review and goal setting. The research records it as 'Progression fallacy'."@en ;
+    dcterms:source agdoc:Section_ProgressionFallacy ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_SprintLengthEffect a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Sprint length effect"@en ;
+    skos:definition "A field comparison of one, two and three-week Sprints found differences in project evaluation and in weekly impediments, but it names no best length (Nascimento et al., 2022). The research therefore states that length is an open empirical question. The research records it as 'Sprint length effect'."@en ;
+    dcterms:source agdoc:Section_SprintLengthEffect ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_AIAmplification a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "AI as amplifier"@en ;
+    skos:definition "The 2025 report on AI-assisted development finds that AI magnifies both the strengths and the dysfunctions of the organisation that adopts it (DeBellis et al., 2025). The research draws from it that cadence discipline will be amplified, not replaced. The research records it as 'AI as amplifier'."@en ;
+    dcterms:source agdoc:Section_AIAmplification ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_AgentPullRequestAcceptanceGap a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Agent pull request acceptance gap"@en ;
+    skos:definition "Agent-authored pull requests can finish in minutes yet are accepted less often than human ones on complex tasks, and some are closed very quickly, which suggests shallow review (Li et al., 2025). It is one input to the research's view that review capacity limits agent work. The research records it as 'Agent pull request acceptance gap'."@en ;
+    dcterms:source agdoc:Section_AgentPullRequestAcceptanceGap ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_PerceivedVersusMeasuredSpeedup a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Perceived versus measured speedup"@en ;
+    skos:definition "In one randomised trial, reported in a preprint, experienced developers were slower with AI while believing they were faster (Becker et al., 2025). The research therefore advises that whichever cadence is chosen should rely on measured cycle time. The research records it as 'Perceived versus measured speedup'."@en ;
+    dcterms:source agdoc:Section_PerceivedVersusMeasuredSpeedup ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_TaskLengthHorizon a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Task-length horizon"@en ;
+    skos:definition "Agent capability is reported as the length of human task an agent completes reliably, and the length is said to be rising (METR, 2025). The source was not opened in the research run and the concept is recorded unverified; it would keep moving any task-size bound. The research records it as 'Task-length horizon'."@en ;
+    dcterms:source agdoc:Section_TaskLengthHorizon ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_AgentWorkEnvironment a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Agent work environment"@en ;
+    skos:definition "A setting in which work in which agents take part is done: where humans direct agent teams and review what they produce, or where agents perform the work and call humans back."@en ;
+    dcterms:source agdoc:Section_AgentWorkEnvironment ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_AgentCommandEnvironment a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Agent command environment"@en ;
+    skos:definition "The command environment is the workbench where humans direct agent teams and review outputs such as merge-readiness packs (Hassan et al., 2025). The research records it as 'Agent Command Environment'."@en ;
+    dcterms:source agdoc:Section_AgentCommandEnvironment ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_AgentExecutionEnvironment a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Agent execution environment"@en ;
+    skos:definition "The execution environment is the workbench where agents perform the work and call humans back on ambiguity or hard trade-offs (Hassan et al., 2025). The callbacks are the events that drive the handover. The research records it as 'Agent Execution Environment'."@en ;
+    dcterms:source agdoc:Section_AgentExecutionEnvironment ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ModelingConcept a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Modeling as a kind of task"@en ;
+    skos:definition "A concept of modeling in software engineering, as the research records it from the Software Engineering Body of Knowledge, the model-driven engineering literature, the architecture description standard and the life cycle process standards, where none of the fourteen technical processes is named modeling."@en ;
+    dcterms:source agdoc:Section_ModelingConcept ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_Model a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Model"@en ;
+    skos:definition "A model is an abstract representation of software or its context that keeps only the aspects needed for a given question (SWEBOK, 2024). Models are told apart by what they represent. The research records it as 'Model'."@en ;
+    dcterms:source agdoc:Section_Model ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_StructuralModel a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Structural model"@en ;
+    skos:definition "A structural model represents architecture, composition or data; UML class, component and deployment diagrams are examples (SWEBOK, 2024). The research records it as 'Structural model'."@en ;
+    dcterms:source agdoc:Section_StructuralModel ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_BehavioralModel a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Behavioral model"@en ;
+    skos:definition "A behavioral model represents state, control flow or data flow; UML state machine, activity and sequence diagrams are examples (SWEBOK, 2024). The research records it as 'Behavioral model'."@en ;
+    dcterms:source agdoc:Section_BehavioralModel ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ModelingLanguage a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Modeling language"@en ;
+    skos:definition "A language in which models or architecture descriptions are expressed."@en ;
+    dcterms:source agdoc:Section_ModelingLanguage ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_UML a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Unified Modeling Language"@en ;
+    skos:definition "The Unified Modeling Language is a graphical language for visualising, specifying, constructing and documenting software-based systems, standardised by the Object Management Group and as an international standard (ISO/IEC 19505-2, 2012) (OMG UML, 2011). An interview study of fifty engineers asks whether it is a common language and reports five patterns of use (Petre, 2013). The research records it as 'Unified Modeling Language (UML)'."@en ;
+    dcterms:source agdoc:Section_UML ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ArchitectureDescriptionLanguage a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Architecture description language"@en ;
+    skos:definition "An architecture description language expresses an architecture; the Body of Knowledge covers it in the Architecture area without the word model (SWEBOK, 2024). The research records it as 'Architecture description language'."@en ;
+    dcterms:source agdoc:Section_ArchitectureDescriptionLanguage ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_DomainSpecificModelingLanguage a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Domain-specific modeling language"@en ;
+    skos:definition "A domain-specific modeling language is built for one domain, in contrast to extensible general-purpose languages such as UML (France and Rumpe, 2007). A survey of practitioners found model-driven engineering applied to key parts of systems, often with such languages (Whittle et al., 2014). The research records it as 'Domain-specific modeling language'."@en ;
+    dcterms:source agdoc:Section_DomainSpecificModelingLanguage ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ModelingApproach a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Modeling approach"@en ;
+    skos:definition "A way of working in which models take a defined part in specifying, designing or producing software."@en ;
+    dcterms:source agdoc:Section_ModelingApproach ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ModelBasedRequirementsSpecification a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Model-based requirements specification"@en ;
+    skos:definition "Specifying requirements through models is a topic inside the requirements knowledge area of the Body of Knowledge (SWEBOK, 2024). That placement is one reason modeling cannot be confined to design tasks. The research records it as 'Model-based requirements specification'."@en ;
+    dcterms:source agdoc:Section_ModelBasedRequirementsSpecification ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ModelBasedDesign a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Model-based design"@en ;
+    skos:definition "Producing the design through models is a topic inside the design knowledge area (SWEBOK, 2024). The research records it as 'Model-based design'."@en ;
+    dcterms:source agdoc:Section_ModelBasedDesign ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ModelDrivenEngineering a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Model-driven engineering"@en ;
+    skos:definition "Model-driven engineering creates abstract models and transforms them systematically into implementations, with models as the primary artifacts (France and Rumpe, 2007). A separate modeling task is justified only when a model is itself the deliverable, as there. The research records it as 'Model-driven engineering (MDE)'."@en ;
+    dcterms:source agdoc:Section_ModelDrivenEngineering ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ModelDrivenArchitecture a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Model-driven architecture"@en ;
+    skos:definition "Model-driven architecture is the approach of the Object Management Group in which a platform-independent model is transformed into a platform-specific model and then into an implementation (MDA Specifications, 2014). The research records it as 'Model-driven architecture (MDA)'."@en ;
+    dcterms:source agdoc:Section_ModelDrivenArchitecture ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_SelectiveModelDrivenUse a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Selective model-driven use"@en ;
+    skos:definition "Practitioners apply model-driven techniques to key parts of systems, often with domain-specific languages, rather than generating whole systems, and organisational factors drive the choice (Whittle et al., 2014). This is the evidence that cautions against modeling for its own sake. The research records it as 'Selective MDE use'."@en ;
+    dcterms:source agdoc:Section_SelectiveModelDrivenUse ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_RoleSpecialisedModelingAgents a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Role-specialised modeling agents"@en ;
+    skos:definition "An unreviewed preprint splits the generation of class diagrams into agents with separate roles, which extract concepts, infer relationships, integrate and validate, and reports gains over a baseline, with attribute extraction still weak (Giannouris and Ananiadou, 2025). For agents the research advises human review or an independent validator, since one experiment with a chat model found errors in generated models (Camara et al., 2023). The research records it as 'Role-specialised modeling agents'."@en ;
+    dcterms:source agdoc:Section_RoleSpecialisedModelingAgents ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ModelingGuidance a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Modeling guidance"@en ;
+    skos:definition "Guidance on how a model is made, checked and held against its purpose."@en ;
+    dcterms:source agdoc:Section_ModelingGuidance ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ModelingPrinciples a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Modeling principles"@en ;
+    skos:definition "The Body of Knowledge advises that a model capture essential aspects only, offer several views, and use domain terms with strict syntax and semantics (SWEBOK, 2024). The research records it as 'Modeling principles'."@en ;
+    dcterms:source agdoc:Section_ModelingPrinciples ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ModelAnalysis a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Analysis of models"@en ;
+    skos:definition "A model is checked for completeness, consistency, correctness, traceability and interaction, by automated checks or manual review (SWEBOK, 2024). The research asks that each model product declare these checks. The research records it as 'Analysis of models'."@en ;
+    dcterms:source agdoc:Section_ModelAnalysis ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ProblemImplementationGap a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Problem-implementation gap"@en ;
+    skos:definition "The problem-implementation gap is the distance between problem-level and implementation-level abstractions that models are meant to bridge (France and Rumpe, 2007). The same roadmap points to the abstraction and formality of models and to immature transformation research. The research records it as 'Problem-implementation gap'."@en ;
+    dcterms:source agdoc:Section_ProblemImplementationGap ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ArchitectureDescriptionConstruct a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Architecture description construct"@en ;
+    skos:definition "A work product or a construct of the architecture description standard through which an architecture is expressed."@en ;
+    dcterms:source agdoc:Section_ArchitectureDescriptionConstruct ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ArchitectureDescription a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Architecture description"@en ;
+    skos:definition "An architecture description is the work product that expresses the architecture of an entity, organised by viewpoints and model kinds (ISO/IEC/IEEE 42010, 2022). Architecture definition is one of the tasks that owes such a product. The research records it as 'Architecture description'."@en ;
+    dcterms:source agdoc:Section_ArchitectureDescription ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ViewpointAndModelKind a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Viewpoint and model kind"@en ;
+    skos:definition "The architecture standard frames stakeholder concerns by viewpoints and the models used to address them by model kinds (ISO/IEC/IEEE 42010, 2022). Only the catalogue page was read, so the definitions in the full text are not recorded here. The research records it as 'Viewpoint and model kind'."@en ;
+    dcterms:source agdoc:Section_ViewpointAndModelKind ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_LifecycleStandardConstruct a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Life cycle standard construct"@en ;
+    skos:definition "A construct of a life cycle process standard that bears on where and how modeling is done."@en ;
+    dcterms:source agdoc:Section_LifecycleStandardConstruct ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_TechnicalProcesses a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Technical processes"@en ;
+    skos:definition "A preview of the 2017 software life cycle standard lists fourteen technical processes in clause 6.4, from business or mission analysis to disposal, and none is named modeling (ISO/IEC/IEEE 12207, 2017). The clause numbers were confirmed only from that preview, and the edition has since been withdrawn, so confirmation against the current edition is open. The research records it as 'Technical processes (12207 clause 6.4)'."@en ;
+    dcterms:source agdoc:Section_TechnicalProcesses ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_LifecycleModelNeutrality a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Life cycle model neutrality"@en ;
+    skos:definition "The system life cycle standard supplies process descriptions but prescribes no life cycle model or methodology, so the cadence and the practice of modeling appear to be left to the project (ISO/IEC/IEEE 15288, 2023). The catalogue page indicates no prescribed method, so the choice appears to be the framework's own. The research records it as 'Life cycle model neutrality'; 'Method-neutral life cycle standard'."@en ;
+    dcterms:source agdoc:Section_LifecycleModelNeutrality ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_StatusConcept a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Status of work"@en ;
+    skos:definition "A concept of the state a piece of work is in, as the research records it from the Kanban Guide, issue-tracking products, workflow management standards, the business process notation, agent task protocols and provenance standards, together with how agent work is evidenced and held to account."@en ;
+    dcterms:source agdoc:Section_StatusConcept ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_DefinitionOfWorkflow a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Definition of workflow"@en ;
+    skos:definition "A Kanban team's definition of workflow states its items, the started and finished points, the intermediate states, how work in progress is controlled and its flow policies (Kanban Guide, 2025). The research records it as 'Definition of Workflow'."@en ;
+    dcterms:source agdoc:Section_DefinitionOfWorkflow ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_StatusCategory a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Status category"@en ;
+    skos:definition "A status category is a fixed grouping into which every team-defined status must fall, so that reports can compare different workflows; Jira uses three (Atlassian, 2026). In the research's first option new states would roll up into such categories. The research records it as 'Status category'."@en ;
+    dcterms:source agdoc:Section_StatusCategory ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ResolvedStateCategory a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Resolved state category"@en ;
+    skos:definition "A resolved category holds work its doer has finished but that is not yet confirmed complete; Azure DevOps groups states into Proposed, In Progress, Resolved, Completed and Removed (Microsoft, 2026). It is the nearest existing counterpart of an awaiting-verification state. The research records it as 'Resolved state category'."@en ;
+    dcterms:source agdoc:Section_ResolvedStateCategory ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_HeldState a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Held state"@en ;
+    skos:definition "A state in which work does not progress for now: blocked, waiting for input or authentication, or suspended."@en ;
+    dcterms:source agdoc:Section_HeldState ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_BlockedWork a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Blocked work"@en ;
+    skos:definition "Blocked work is an item that cannot progress and must be actively unblocked within the workflow (Kanban Guide, 2025). It is the nearest human-side counterpart of the agent states that wait. The research records it as 'Blocked work'."@en ;
+    dcterms:source agdoc:Section_BlockedWork ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_InputRequiredState a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Input required state"@en ;
+    skos:definition "In the agent task protocol, input required is a non-final state in which the agent needs more information from the requestor before it can continue (A2A Protocol, 2026); the tasks utility of the context protocol has the same state (Model Context Protocol, 2025). The research records it as 'Input required (interrupted task)'."@en ;
+    dcterms:source agdoc:Section_InputRequiredState ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_AuthRequiredState a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Authentication required state"@en ;
+    skos:definition "Authentication required is a non-final agent task state in which the task waits for authentication before it can proceed (A2A Protocol, 2026). The research records it as 'Auth required (interrupted task)'."@en ;
+    dcterms:source agdoc:Section_AuthRequiredState ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_SuspendedProcess a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Suspended process instance"@en ;
+    skos:definition "In the workflow vocabulary a suspended process instance is quiescent until it is resumed, and is kept distinct from terminated and completed ones (Workflow Management Coalition, 1999). The resource patterns allow suspension during execution (Russell et al., 2005). The research records it as 'Process instance suspended'."@en ;
+    dcterms:source agdoc:Section_SuspendedProcess ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_AssignmentState a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Assignment state"@en ;
+    skos:definition "A state that records whether a work item has been committed to a resource."@en ;
+    dcterms:source agdoc:Section_AssignmentState ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_OfferedVersusAllocated a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Work item offered versus allocated"@en ;
+    skos:definition "A work item is first offered to candidate resources without commitment and becomes allocated when one resource is committed to it (Russell et al., 2005). The research proposes an allocated or claimed state between ready and in progress. The research records it as 'Work item offered versus allocated'."@en ;
+    dcterms:source agdoc:Section_OfferedVersusAllocated ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ClosedState a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Closed state"@en ;
+    skos:definition "A state in which work has ended and does not continue: aborted, terminated, rejected, withdrawn or otherwise terminal."@en ;
+    dcterms:source agdoc:Section_ClosedState ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_AbortedVersusTerminated a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Aborted versus terminated"@en ;
+    skos:definition "Two closed process outcomes are told apart: a user aborting enactment and a user terminating it, as an engine's state listing shows (OBE project, 2026), while the coalition's vocabulary lists terminated (Workflow Management Coalition, 1999). The research records it as 'Aborted versus terminated'."@en ;
+    dcterms:source agdoc:Section_AbortedVersusTerminated ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_RejectedTask a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Rejected task"@en ;
+    skos:definition "A rejected task is a terminal agent task state recording that the agent chose not to perform the task, at creation or later (A2A Protocol, 2026). The Scrum Guide says only that work that fails the definition of done returns to the backlog (Schwaber and Sutherland, 2020); a return path is not a rejected state, and a separate returned state would be a proposal. The research records it as 'Rejected task'."@en ;
+    dcterms:source agdoc:Section_RejectedTask ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_TerminalTaskState a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Terminal task state"@en ;
+    skos:definition "A terminal task state is one from which no further transition is permitted and which can no longer receive messages (Model Context Protocol, 2025) (A2A Protocol, 2026). The research records it as 'Terminal task state'."@en ;
+    dcterms:source agdoc:Section_TerminalTaskState ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_WithdrawnActivity a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Withdrawn activity"@en ;
+    skos:definition "In the process notation a withdrawn activity was ready or active but is dropped because another branch won an event-based race (BPMN, 2014). The research records it as 'Withdrawn activity'."@en ;
+    dcterms:source agdoc:Section_WithdrawnActivity ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_CompletionHandling a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Completion handling"@en ;
+    skos:definition "States around the end of an activity: the handling that finishes before it counts as completed, and the undoing of an activity already completed."@en ;
+    dcterms:source agdoc:Section_CompletionHandling ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ActivityCompleting a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Activity completing"@en ;
+    skos:definition "Completing is the state after normal execution ends in which completion handlers finish before the activity is completed (BPMN, 2014). The research records it as 'Activity Completing'."@en ;
+    dcterms:source agdoc:Section_ActivityCompleting ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_Compensation a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Compensation"@en ;
+    skos:definition "Compensation undoes a completed activity, through compensating and compensated states (BPMN, 2014). The research proposes a rolled-back state for completed work later undone. The research records it as 'Compensation'."@en ;
+    dcterms:source agdoc:Section_Compensation ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_TaskLifetimeAndAuditLogging a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Task lifetime and audit logging"@en ;
+    skos:definition "A task carries creation and update times and a retention lifetime, and receivers and requestors are advised to log lifecycle events for audit (Model Context Protocol, 2025). The research uses this to support recording agent evidence outside the status field. The research records it as 'Task lifetime and audit logging'."@en ;
+    dcterms:source agdoc:Section_TaskLifetimeAndAuditLogging ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_AgentEvidenceAndAccountability a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Evidence of agent work and its accountability"@en ;
+    skos:definition "How the work of agents is recorded and held to account: the provenance record of what happened, the measures by which humans oversee agents, and the parties and records through which responsibility is shown."@en ;
+    dcterms:source agdoc:Section_AgentEvidenceAndAccountability ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ProvenanceConstruct a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Provenance construct"@en ;
+    skos:definition "A construct of the provenance standards by which what happened to a thing, and who was responsible, is recorded."@en ;
+    dcterms:source agdoc:Section_ProvenanceConstruct ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ProvenanceTriple a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Provenance triple of entity, activity and agent"@en ;
+    skos:definition "The core of the provenance model is things, the occurrences that act on them over time, and the parties responsible (Lebo et al., 2013). The research records it as 'Provenance triple of Entity, Activity, Agent'."@en ;
+    dcterms:source agdoc:Section_ProvenanceTriple ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_Delegation a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Delegation"@en ;
+    skos:definition "Delegation is the authority given to one agent to act for another, where the represented agent keeps some responsibility (PROV-DM, 2013). The research records it as 'Delegation'."@en ;
+    dcterms:source agdoc:Section_Delegation ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_RevisionAndInvalidation a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Revision and invalidation"@en ;
+    skos:definition "A revision is a new version of an entity derived from an earlier one, and invalidation is the instant at which an entity stops being available (PROV-DM, 2013). The research records it as 'Revision and invalidation'."@en ;
+    dcterms:source agdoc:Section_RevisionAndInvalidation ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_OversightMeasure a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Oversight measure"@en ;
+    skos:definition "A means by which humans know what agents do, step in, or are asked to decide."@en ;
+    dcterms:source agdoc:Section_OversightMeasure ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_AgentVisibilityMeasures a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Agent visibility measures"@en ;
+    skos:definition "Agent identifiers, real-time monitoring and activity logging are the means of knowing what agents do (Chan et al., 2024). The research records it as 'Agent visibility measures'."@en ;
+    dcterms:source agdoc:Section_AgentVisibilityMeasures ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_OverrideAndStopCapability a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Override and stop capability"@en ;
+    skos:definition "The overseers of a high-risk system must be able to disregard, override or halt its output (EU AI Act, 2024). The research records it as 'Override and stop capability'."@en ;
+    dcterms:source agdoc:Section_OverrideAndStopCapability ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ApprovalReviewEscalationPatterns a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Approval, review and escalation patterns"@en ;
+    skos:definition "A vendor guide names three human checkpoints for agent work: sign-off before an irreversible action, a check before shipping, and a handoff when the agent is uncertain (Grace, 2026). The research records it as 'Approval, review and escalation patterns'."@en ;
+    dcterms:source agdoc:Section_ApprovalReviewEscalationPatterns ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_DecisionCriticalityLabels a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Decision criticality labels"@en ;
+    skos:definition "An unreviewed preprint ranks agent decisions by how strongly each needs a question to the user or a disclosure to the user, and organises oversight around evidence linked to consequential decisions (Sun et al., 2026). The research records it as 'Decision criticality labels'."@en ;
+    dcterms:source agdoc:Section_DecisionCriticalityLabels ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_OversightPartyAndRecord a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Oversight party and record"@en ;
+    skos:definition "The human party that approves or oversees agent work, and the record that shows it did so."@en ;
+    dcterms:source agdoc:Section_OversightPartyAndRecord ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_ApproverRole a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Approver role"@en ;
+    skos:definition "Approving what the agent proposes is one level of agent autonomy and one human role among five (Feng et al., 2025) (a preprint). The research records it as 'Approver role'."@en ;
+    dcterms:source agdoc:Section_ApproverRole ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_DutyDischargedRecord a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Duty discharged record"@en ;
+    skos:definition "The missing artifact is evidence that the responsible human actually performed the required verification (Farrag and Saber, 2026). The finding is from a preprint whose authors state it is not peer reviewed. The research records it as 'Duty discharged record'."@en ;
+    dcterms:source agdoc:Section_DutyDischargedRecord ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .
+
+agpage:Sec_LimitsOfHumanOversight a ipo:ChapterSection , owl:NamedIndividual ;
+    rdfs:label "Limits of human oversight"@en ;
+    skos:definition "A published review of oversight policies finds that people often cannot oversee algorithmic decisions effectively, so approval may lend false assurance (Green, 2022). The research extends this to agent work and does not let an agent's own report move an item to done. The research records it as 'Limits of human oversight'."@en ;
+    dcterms:source agdoc:Section_LimitsOfHumanOversight ;
+    dcterms:isPartOf agpage:Page_AgenticDevelopment .

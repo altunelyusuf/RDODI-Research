@@ -1,0 +1,1040 @@
+@prefix agdoc: <http://example.org/agentic-sdlc-document#> .
+@prefix agdev: <http://example.org/agentic-sdlc#> .
+@prefix doc: <http://example.org/rdodi/document-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/agentic-sdlc-document> a owl:Ontology ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:label "Document: the cadence of work, modeling as a kind of task and the status of work in agentic development"@en ;
+    dcterms:created "2026-12-14"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:title "The cadence of work, modeling as a kind of task and the status of work in agentic development: a research input" ;
+    dcterms:creator "Yusuf Altunel" ;
+    dcterms:description "Stage-three document of the RDODI run for the production lineage of the Agentic-SDLC package: one section for each class of the domain ontology, in its taxonomy order, drawn on the findings of the research artefact. A research input to a proposal, not a ruling on what the framework decides." .
+
+agdoc:Document_AgenticDevelopment a doc:ReportContent , owl:NamedIndividual ;
+    rdfs:label "The cadence of work, modeling as a kind of task and the status of work in agentic development: a research input"@en ;
+    dcterms:title "The cadence of work, modeling as a kind of task and the status of work in agentic development: a research input" ;
+    dcterms:abstract "This document sets out what the research found on three matters of a development framework for work done by people and agents together: the cadence of work, modeling as a kind of task, and the statuses of work items. Each of its sections is one class of the domain ontology built from the research, in the order of the taxonomy, so that the document and the ontology can be read side by side. It states what the sources say and how well they are credentialed; it is a research input to a proposal and decides nothing for the framework." ;
+    skos:definition "A research input on the cadence of work, modeling as a kind of task and the statuses of work items in agentic development, with one section for each class of the domain ontology. On the cadence it draws on the Scrum and Kanban guides (Schwaber and Sutherland, 2020) (Kanban Guide, 2025), on modeling on the Body of Knowledge (SWEBOK, 2024), and on statuses on the agent task protocols (A2A Protocol, 2026) (Model Context Protocol, 2025)."@en ;
+    doc:contentText "A research input on the cadence of work, modeling as a kind of task and the statuses of work items in agentic development, with one section for each class of the domain ontology. On the cadence it draws on the Scrum and Kanban guides (Schwaber and Sutherland, 2020) (Kanban Guide, 2025), on modeling on the Body of Knowledge (SWEBOK, 2024), and on statuses on the agent task protocols (A2A Protocol, 2026) (Model Context Protocol, 2025)."@en ;
+    doc:hasGenre doc:genre_WhitePaper ;
+    doc:basedOnResearch <http://example.org/agentic-sdlc-research#ResearchProject_AgenticDevelopment> ;
+    doc:basedOnStructure agdev:Artifact_AgenticDevelopment ;
+    doc:containsContent agdoc:Section_CadenceConcept ,
+        agdoc:Section_CadenceKind ,
+        agdoc:Section_TimeBoxedCadence ,
+        agdoc:Section_FlowBasedCadence ,
+        agdoc:Section_EventDrivenHandover ,
+        agdoc:Section_IterativeConcurrentLifecycle ,
+        agdoc:Section_CadenceElement ,
+        agdoc:Section_SprintGoal ,
+        agdoc:Section_SprintCancellation ,
+        agdoc:Section_DefinitionOfDone ,
+        agdoc:Section_EventTimebox ,
+        agdoc:Section_WorkInProgressLimit ,
+        agdoc:Section_PullSystem ,
+        agdoc:Section_ServiceLevelExpectation ,
+        agdoc:Section_ReviewInterval ,
+        agdoc:Section_Increment ,
+        agdoc:Section_BacklogRefinement ,
+        agdoc:Section_CadenceEffect ,
+        agdoc:Section_ProgressionFallacy ,
+        agdoc:Section_SprintLengthEffect ,
+        agdoc:Section_AIAmplification ,
+        agdoc:Section_AgentPullRequestAcceptanceGap ,
+        agdoc:Section_PerceivedVersusMeasuredSpeedup ,
+        agdoc:Section_TaskLengthHorizon ,
+        agdoc:Section_AgentWorkEnvironment ,
+        agdoc:Section_AgentCommandEnvironment ,
+        agdoc:Section_AgentExecutionEnvironment ,
+        agdoc:Section_ModelingConcept ,
+        agdoc:Section_Model ,
+        agdoc:Section_StructuralModel ,
+        agdoc:Section_BehavioralModel ,
+        agdoc:Section_ModelingLanguage ,
+        agdoc:Section_UML ,
+        agdoc:Section_ArchitectureDescriptionLanguage ,
+        agdoc:Section_DomainSpecificModelingLanguage ,
+        agdoc:Section_ModelingApproach ,
+        agdoc:Section_ModelBasedRequirementsSpecification ,
+        agdoc:Section_ModelBasedDesign ,
+        agdoc:Section_ModelDrivenEngineering ,
+        agdoc:Section_ModelDrivenArchitecture ,
+        agdoc:Section_SelectiveModelDrivenUse ,
+        agdoc:Section_RoleSpecialisedModelingAgents ,
+        agdoc:Section_ModelingGuidance ,
+        agdoc:Section_ModelingPrinciples ,
+        agdoc:Section_ModelAnalysis ,
+        agdoc:Section_ProblemImplementationGap ,
+        agdoc:Section_ArchitectureDescriptionConstruct ,
+        agdoc:Section_ArchitectureDescription ,
+        agdoc:Section_ViewpointAndModelKind ,
+        agdoc:Section_LifecycleStandardConstruct ,
+        agdoc:Section_TechnicalProcesses ,
+        agdoc:Section_LifecycleModelNeutrality ,
+        agdoc:Section_StatusConcept ,
+        agdoc:Section_DefinitionOfWorkflow ,
+        agdoc:Section_StatusCategory ,
+        agdoc:Section_ResolvedStateCategory ,
+        agdoc:Section_HeldState ,
+        agdoc:Section_BlockedWork ,
+        agdoc:Section_InputRequiredState ,
+        agdoc:Section_AuthRequiredState ,
+        agdoc:Section_SuspendedProcess ,
+        agdoc:Section_AssignmentState ,
+        agdoc:Section_OfferedVersusAllocated ,
+        agdoc:Section_ClosedState ,
+        agdoc:Section_AbortedVersusTerminated ,
+        agdoc:Section_RejectedTask ,
+        agdoc:Section_TerminalTaskState ,
+        agdoc:Section_WithdrawnActivity ,
+        agdoc:Section_CompletionHandling ,
+        agdoc:Section_ActivityCompleting ,
+        agdoc:Section_Compensation ,
+        agdoc:Section_TaskLifetimeAndAuditLogging ,
+        agdoc:Section_AgentEvidenceAndAccountability ,
+        agdoc:Section_ProvenanceConstruct ,
+        agdoc:Section_ProvenanceTriple ,
+        agdoc:Section_Delegation ,
+        agdoc:Section_RevisionAndInvalidation ,
+        agdoc:Section_OversightMeasure ,
+        agdoc:Section_AgentVisibilityMeasures ,
+        agdoc:Section_OverrideAndStopCapability ,
+        agdoc:Section_ApprovalReviewEscalationPatterns ,
+        agdoc:Section_DecisionCriticalityLabels ,
+        agdoc:Section_OversightPartyAndRecord ,
+        agdoc:Section_ApproverRole ,
+        agdoc:Section_DutyDischargedRecord ,
+        agdoc:Section_LimitsOfHumanOversight ;
+    dcterms:source <http://example.org/agentic-sdlc-research#ResearchProject_AgenticDevelopment> ;
+    dcterms:source agdev:Artifact_AgenticDevelopment ;
+    dcterms:source "Research artefact agentic_development_research v1.0.1 and the Stage 2 domain ontology of the Agentic-SDLC package; (Schwaber and Sutherland, 2020) (Kanban Guide, 2025) (SWEBOK, 2024)." ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> .
+
+agdoc:Section_CadenceConcept a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Cadence of work"@en ;
+    skos:definition "A concept of how development work is paced, inspected, limited and handed over, as the research records it from the Scrum Guide, the Kanban Guide, the empirical studies of time-boxing and of agent-assisted work, and the life cycle standards. Sources: (ISO/IEC/IEEE 15288, 2023) (Schwaber and Sutherland, 2020) (Kanban Guide, 2025)."@en ;
+    doc:contentText "Software life cycle standards fix no cadence and leave it to the method an organisation adopts (ISO/IEC/IEEE 15288, 2023). The two best-known methods pace work in opposite ways: Scrum in Sprints of at most a month (Schwaber and Sutherland, 2020) and Kanban by the flow of items with no event schedule (Kanban Guide, 2025). The research concludes that cadence should be a declared choice for each process, with the pace of agents' execution kept apart from the pace of human governance (Kanban Guide, 2025) (Schwaber and Sutherland, 2020)."@en ;
+    dcterms:source agdev:CadenceConcept ;
+    dcterms:source "Domain class Cadence of work of the Stage 2 ontology; (ISO/IEC/IEEE 15288, 2023) (Schwaber and Sutherland, 2020) (Kanban Guide, 2025)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_CadenceKind a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Kind of cadence"@en ;
+    skos:definition "A way of pacing work: in fixed periods, by the flow of items, by events that call for a decision, or by repeated and concurrent application of life cycle processes. Sources: (Kanban Guide, 2025) (Schwaber and Sutherland, 2020)."@en ;
+    doc:contentText "The ontology distinguishes four ways of pacing work: in fixed periods, by the flow of items, by events that call for a human decision, and by repeated and concurrent application of life cycle processes. They are not exclusive; a hybrid of agent execution by flow inside a human-paced time-box for goals, review and retrospective is one of the five options weighed (Kanban Guide, 2025) (Schwaber and Sutherland, 2020)."@en ;
+    doc:hasParentSection agdoc:Section_CadenceConcept ;
+    dcterms:source agdev:CadenceKind ;
+    dcterms:source "Domain class Kind of cadence of the Stage 2 ontology; (Kanban Guide, 2025) (Schwaber and Sutherland, 2020)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_TimeBoxedCadence a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Time-boxed cadence"@en ;
+    skos:definition "Work paced in fixed periods, each one a Sprint: a fixed period of one month or less in which a Scrum team turns backlog items into a done Increment, followed at once by the next. The research records it as the inventory concept 'Sprint (fixed-length time-box)'. Sources: (Schwaber and Sutherland, 2020) (Should We All Work in Sprints, 2022) (Li et al., 2025)."@en ;
+    doc:contentText "In Scrum a Sprint is a fixed period of one month or less in which backlog items become a done Increment, and the next Sprint starts at once (Schwaber and Sutherland, 2020). A laboratory experiment found that time-boxed progression beat flexible progression, which the authors explain by a progression fallacy (Should We All Work in Sprints, 2022) (authors and venue inferred in the record). The research's view is that for agents that finish items in minutes a multi-week box may idle capacity or batch unreviewed output; agent pull requests are accepted less often than human ones (Li et al., 2025) (a preprint)."@en ;
+    doc:hasParentSection agdoc:Section_CadenceKind ;
+    dcterms:source agdev:TimeBoxedCadence ;
+    dcterms:source "Domain class Time-boxed cadence of the Stage 2 ontology; (Schwaber and Sutherland, 2020) (Should We All Work in Sprints, 2022) (Li et al., 2025)" ;
+    rdfs:seeAlso agdev:Ex_TimeBoxedCadence ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_FlowBasedCadence a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Flow-based cadence"@en ;
+    skos:definition "Work paced by flow: the movement of potential value through a workflow, balanced across effectiveness, efficiency and predictability, with no required schedule for inspection. The research records it as the inventory concept 'Flow'. Sources: (Kanban Guide, 2025) (Should We All Work in Sprints, 2022)."@en ;
+    doc:contentText "A flow-based cadence paces work by the movement of potential value through a workflow, balanced across effectiveness, efficiency and predictability, and sets no required schedule for inspection (Kanban Guide, 2025). It suits the variable speed of agents because work starts only when capacity exists, but it loses the forced stopping point, and the experiment on flexible progression warns of drift without one (Should We All Work in Sprints, 2022)."@en ;
+    doc:hasParentSection agdoc:Section_CadenceKind ;
+    dcterms:source agdev:FlowBasedCadence ;
+    dcterms:source "Domain class Flow-based cadence of the Stage 2 ontology; (Kanban Guide, 2025) (Should We All Work in Sprints, 2022)" ;
+    rdfs:seeAlso agdev:Ex_FlowBasedCadence ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_EventDrivenHandover a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Event-driven handover"@en ;
+    skos:definition "An event-driven transfer of a decision from an agent to a human, triggered by need rather than by a calendar. The research records it as the inventory concept 'Callback or handover'. Sources: (Hassan et al., 2025)."@en ;
+    doc:contentText "An event-driven handover moves a decision from an agent to a human when the agent needs it, not when a calendar says so. The Structured Agentic Software Engineering proposal has agents call humans back on ambiguity or hard trade-offs (Hassan et al., 2025) (a preprint); the research reads this as the event that drives a handover."@en ;
+    doc:hasParentSection agdoc:Section_CadenceKind ;
+    dcterms:source agdev:EventDrivenHandover ;
+    dcterms:source "Domain class Event-driven handover of the Stage 2 ontology; (Hassan et al., 2025)" ;
+    rdfs:seeAlso agdev:Ex_EventDrivenHandover ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_IterativeConcurrentLifecycle a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Iterative and concurrent process application"@en ;
+    skos:definition "The 15288 notion that life cycle processes may be applied repeatedly and in parallel instead of in a strict sequence. The research records it as the inventory concept 'Iterative and concurrent process application'. Sources: (ISO/IEC/IEEE 15288, 2023)."@en ;
+    doc:contentText "The system life cycle standard says its processes may be applied repeatedly and concurrently instead of in a strict sequence (ISO/IEC/IEEE 15288, 2023). This is the standard's own ground for treating the order of work as iterative."@en ;
+    doc:hasParentSection agdoc:Section_CadenceKind ;
+    dcterms:source agdev:IterativeConcurrentLifecycle ;
+    dcterms:source "Domain class Iterative and concurrent process application of the Stage 2 ontology; (ISO/IEC/IEEE 15288, 2023)" ;
+    rdfs:seeAlso agdev:Ex_IterativeConcurrentLifecycle ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_CadenceElement a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Element of a cadence"@en ;
+    skos:definition "A part or rule that a cadence uses to organise, limit, inspect or close work. Sources: (Schwaber and Sutherland, 2020) (Kanban Guide, 2025)."@en ;
+    doc:contentText "A cadence is made of parts and rules that organise, limit, inspect and close work. The research records those of Scrum, such as the Sprint goal, cancellation, the definition of done and the event time-boxes (Schwaber and Sutherland, 2020), and those of Kanban, such as the work-in-progress limit, pull, service level expectations and the choice of review interval (Kanban Guide, 2025)."@en ;
+    doc:hasParentSection agdoc:Section_CadenceConcept ;
+    dcterms:source agdev:CadenceElement ;
+    dcterms:source "Domain class Element of a cadence of the Stage 2 ontology; (Schwaber and Sutherland, 2020) (Kanban Guide, 2025)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_SprintGoal a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Sprint goal"@en ;
+    skos:definition "The single objective of a Sprint, set at Planning, that gives focus while leaving the team flexible about the work. The research records it as the inventory concept 'Sprint Goal'. Sources: (Schwaber and Sutherland, 2020)."@en ;
+    doc:contentText "The Sprint goal is the single objective of a Sprint, set at planning, which gives the team focus while leaving it free to choose the work (Schwaber and Sutherland, 2020). The option of shorter boxes keeps the Sprint goal and the cancellation rule (Schwaber and Sutherland, 2020)."@en ;
+    doc:hasParentSection agdoc:Section_CadenceElement ;
+    dcterms:source agdev:SprintGoal ;
+    dcterms:source "Domain class Sprint goal of the Stage 2 ontology; (Schwaber and Sutherland, 2020)" ;
+    rdfs:seeAlso agdev:Ex_SprintGoal ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_SprintCancellation a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Sprint cancellation"@en ;
+    skos:definition "Ending a Sprint early, allowed only when its goal is obsolete and only by the Product Owner. The research records it as the inventory concept 'Sprint cancellation'. Sources: (Schwaber and Sutherland, 2020)."@en ;
+    doc:contentText "A Sprint may be cancelled before it ends only when its goal has become obsolete, and only the Product Owner may cancel it (Schwaber and Sutherland, 2020). The research recommends keeping a goal-level cancellation rule in any cadence, so that work aimed at an obsolete goal can be stopped."@en ;
+    doc:hasParentSection agdoc:Section_CadenceElement ;
+    dcterms:source agdev:SprintCancellation ;
+    dcterms:source "Domain class Sprint cancellation of the Stage 2 ontology; (Schwaber and Sutherland, 2020)" ;
+    rdfs:seeAlso agdev:Ex_SprintCancellation ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_DefinitionOfDone a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Definition of done"@en ;
+    skos:definition "A formal statement of the quality an Increment must meet; work that fails it returns to the backlog. The research records it as the inventory concept 'Definition of Done'. Sources: (Schwaber and Sutherland, 2020)."@en ;
+    doc:contentText "The definition of done is a formal statement of the quality an Increment must meet; work that does not meet it returns to the backlog (Schwaber and Sutherland, 2020). The research recommends that every task be closed only by a stated definition of done."@en ;
+    doc:hasParentSection agdoc:Section_CadenceElement ;
+    dcterms:source agdev:DefinitionOfDone ;
+    dcterms:source "Domain class Definition of done of the Stage 2 ontology; (Schwaber and Sutherland, 2020)" ;
+    rdfs:seeAlso agdev:Ex_DefinitionOfDone ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_EventTimebox a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Event time-box"@en ;
+    skos:definition "A maximum duration for Planning, Review and Retrospective that scales with Sprint length. The research records it as the inventory concept 'Event timebox'. Sources: (Schwaber and Sutherland, 2020) (Nascimento et al., 2022)."@en ;
+    doc:contentText "Planning, review and retrospective each have a maximum duration that scales with the length of the Sprint (Schwaber and Sutherland, 2020). The abstract of a field comparison reports no best length (Nascimento et al., 2022); the research's view is that with short boxes the event overhead may swamp the work."@en ;
+    doc:hasParentSection agdoc:Section_CadenceElement ;
+    dcterms:source agdev:EventTimebox ;
+    dcterms:source "Domain class Event time-box of the Stage 2 ontology; (Schwaber and Sutherland, 2020) (Nascimento et al., 2022)" ;
+    rdfs:seeAlso agdev:Ex_EventTimebox ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_WorkInProgressLimit a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Work-in-progress limit"@en ;
+    skos:definition "An explicit cap on items started but not finished, which creates pull. The research records it as the inventory concept 'Work-in-progress (WIP) limit'. Sources: (Kanban Guide, 2025) (Li et al., 2025)."@en ;
+    doc:contentText "A work-in-progress limit is an explicit cap on items started but not finished, and it is what creates pull in a Kanban system (Kanban Guide, 2025). The research adds that agent output can outrun human review, so a review capacity limit is needed beside it (Li et al., 2025)."@en ;
+    doc:hasParentSection agdoc:Section_CadenceElement ;
+    dcterms:source agdev:WorkInProgressLimit ;
+    dcterms:source "Domain class Work-in-progress limit of the Stage 2 ontology; (Kanban Guide, 2025) (Li et al., 2025)" ;
+    rdfs:seeAlso agdev:Ex_WorkInProgressLimit ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_PullSystem a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Pull system"@en ;
+    skos:definition "Work begins only when capacity exists, not when a calendar or a queue pushes it in. The research records it as the inventory concept 'Pull system'. Sources: (Kanban Guide, 2025)."@en ;
+    doc:contentText "In a pull system work begins only when capacity exists, not when a calendar or a queue pushes it in (Kanban Guide, 2025). The research notes that this fits agents whose speed varies from task to task."@en ;
+    doc:hasParentSection agdoc:Section_CadenceElement ;
+    dcterms:source agdev:PullSystem ;
+    dcterms:source "Domain class Pull system of the Stage 2 ontology; (Kanban Guide, 2025)" ;
+    rdfs:seeAlso agdev:Ex_PullSystem ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ServiceLevelExpectation a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Service level expectation"@en ;
+    skos:definition "A forecast of item cycle time stated as a duration with a probability, drawn from history. The research records it as the inventory concept 'Service level expectation'. Sources: (Kanban Guide, 2025) (Becker et al., 2025)."@en ;
+    doc:contentText "A service level expectation is a forecast of the cycle time of an item, stated as a duration with a probability and drawn from history (Kanban Guide, 2025). The research advises setting such forecasts from the measured history of agent work and not from perception (Becker et al., 2025)."@en ;
+    doc:hasParentSection agdoc:Section_CadenceElement ;
+    dcterms:source agdev:ServiceLevelExpectation ;
+    dcterms:source "Domain class Service level expectation of the Stage 2 ontology; (Kanban Guide, 2025) (Becker et al., 2025)" ;
+    rdfs:seeAlso agdev:Ex_ServiceLevelExpectation ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ReviewInterval a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Continuous or intervalled review"@en ;
+    skos:definition "Kanban lets inspection of work happen continuously, at intervals, or both, with no required schedule. The research records it as the inventory concept 'Continuous or intervalled review'. Sources: (Kanban Guide, 2025) (Li et al., 2025)."@en ;
+    doc:contentText "Kanban lets the inspection of work happen continuously, at intervals, or both, with no required schedule (Kanban Guide, 2025). The research keeps human time-boxes for review and goal setting, because review is the likely bottleneck when agents produce the work (Li et al., 2025)."@en ;
+    doc:hasParentSection agdoc:Section_CadenceElement ;
+    dcterms:source agdev:ReviewInterval ;
+    dcterms:source "Domain class Continuous or intervalled review of the Stage 2 ontology; (Kanban Guide, 2025) (Li et al., 2025)" ;
+    rdfs:seeAlso agdev:Ex_ReviewInterval ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_Increment a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Increment"@en ;
+    skos:definition "A usable, verified stepping stone toward the product goal that exists the moment an item meets the Definition of Done. The research records it as the inventory concept 'Increment'. Sources: (Schwaber and Sutherland, 2020) (Hassan et al., 2025)."@en ;
+    doc:contentText "An Increment is a usable, verified step toward the product goal, and it exists the moment an item meets the definition of done (Schwaber and Sutherland, 2020). In the task-by-task option each task is a small commitment closed by its definition of done (Hassan et al., 2025) (Schwaber and Sutherland, 2020)."@en ;
+    doc:hasParentSection agdoc:Section_CadenceElement ;
+    dcterms:source agdev:Increment ;
+    dcterms:source "Domain class Increment of the Stage 2 ontology; (Schwaber and Sutherland, 2020) (Hassan et al., 2025)" ;
+    rdfs:seeAlso agdev:Ex_Increment ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_BacklogRefinement a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Product backlog refinement"@en ;
+    skos:definition "The continuing act of breaking items down and adding detail, order and size so they can be done within one Sprint. The research records it as the inventory concept 'Product Backlog refinement'. Sources: (Schwaber and Sutherland, 2020)."@en ;
+    doc:contentText "Refinement is the continuing act of breaking items down and adding detail, order and size so that they can be done within one Sprint (Schwaber and Sutherland, 2020). Readiness of an item comes from refinement and not from a formal Ready state in the Scrum Guide itself."@en ;
+    doc:hasParentSection agdoc:Section_CadenceElement ;
+    dcterms:source agdev:BacklogRefinement ;
+    dcterms:source "Domain class Product backlog refinement of the Stage 2 ontology; (Schwaber and Sutherland, 2020)" ;
+    rdfs:seeAlso agdev:Ex_BacklogRefinement ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_CadenceEffect a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Finding on a cadence"@en ;
+    skos:definition "A recorded finding about what a pace of work does or fails to do, including findings on work in which agents take part. Sources: (Should We All Work in Sprints, 2022) (Nascimento et al., 2022) (DeBellis et al., 2025) (Li et al., 2025) (Becker et al., 2025)."@en ;
+    doc:contentText "Evidence on what a pace of work does is thin. The research has experiments on time-boxing and iteration length (Should We All Work in Sprints, 2022) (Nascimento et al., 2022), and a handful of preprints and one institutional report on agent-performed work (DeBellis et al., 2025) (Li et al., 2025) (Becker et al., 2025). It found no peer-reviewed study of Sprint length for agent work."@en ;
+    doc:hasParentSection agdoc:Section_CadenceConcept ;
+    dcterms:source agdev:CadenceEffect ;
+    dcterms:source "Domain class Finding on a cadence of the Stage 2 ontology; (Should We All Work in Sprints, 2022) (Nascimento et al., 2022) (DeBellis et al., 2025) (Li et al., 2025) (Becker et al., 2025)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ProgressionFallacy a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Progression fallacy"@en ;
+    skos:definition "The tendency under flexible schedules to overspend time on early phases and neglect later ones, which time-boxing reduces. The research records it as the inventory concept 'Progression fallacy'. Sources: (Should We All Work in Sprints, 2022)."@en ;
+    doc:contentText "Under flexible schedules people tend to spend too much time on early phases and neglect later ones, a tendency that time-boxing reduces (Should We All Work in Sprints, 2022). It is the experimental support for keeping a human time-box for review and goal setting."@en ;
+    doc:hasParentSection agdoc:Section_CadenceEffect ;
+    dcterms:source agdev:ProgressionFallacy ;
+    dcterms:source "Domain class Progression fallacy of the Stage 2 ontology; (Should We All Work in Sprints, 2022)" ;
+    rdfs:seeAlso agdev:Ex_ProgressionFallacy ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_SprintLengthEffect a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Sprint length effect"@en ;
+    skos:definition "Evidence that choosing one, two or three weeks changes outcomes such as project evaluation and weekly impediments. The research records it as the inventory concept 'Sprint length effect'. Sources: (Nascimento et al., 2022)."@en ;
+    doc:contentText "A field comparison of one, two and three-week Sprints found differences in project evaluation and in weekly impediments, but it names no best length (Nascimento et al., 2022). The research therefore states that length is an open empirical question."@en ;
+    doc:hasParentSection agdoc:Section_CadenceEffect ;
+    dcterms:source agdev:SprintLengthEffect ;
+    dcterms:source "Domain class Sprint length effect of the Stage 2 ontology; (Nascimento et al., 2022)" ;
+    rdfs:seeAlso agdev:Ex_SprintLengthEffect ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_AIAmplification a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "AI as amplifier"@en ;
+    skos:definition "The DORA 2025 finding that AI magnifies the strengths and the dysfunctions of the organization adopting it. The research records it as the inventory concept 'AI as amplifier'. Sources: (DeBellis et al., 2025)."@en ;
+    doc:contentText "The 2025 report on AI-assisted development finds that AI magnifies both the strengths and the dysfunctions of the organisation that adopts it (DeBellis et al., 2025). The research draws from it that cadence discipline will be amplified, not replaced."@en ;
+    doc:hasParentSection agdoc:Section_CadenceEffect ;
+    dcterms:source agdev:AIAmplification ;
+    dcterms:source "Domain class AI as amplifier of the Stage 2 ontology; (DeBellis et al., 2025)" ;
+    rdfs:seeAlso agdev:Ex_AIAmplification ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_AgentPullRequestAcceptanceGap a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Agent pull request acceptance gap"@en ;
+    skos:definition "The observed lower acceptance of agent-authored pull requests compared with human ones on complex tasks. The research records it as the inventory concept 'Agent pull request acceptance gap'. Sources: (Li et al., 2025)."@en ;
+    doc:contentText "Agent-authored pull requests can finish in minutes yet are accepted less often than human ones on complex tasks, and some are closed very quickly, which suggests shallow review (Li et al., 2025). It is one input to the research's view that review capacity limits agent work."@en ;
+    doc:hasParentSection agdoc:Section_CadenceEffect ;
+    dcterms:source agdev:AgentPullRequestAcceptanceGap ;
+    dcterms:source "Domain class Agent pull request acceptance gap of the Stage 2 ontology; (Li et al., 2025)" ;
+    rdfs:seeAlso agdev:Ex_AgentPullRequestAcceptanceGap ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_PerceivedVersusMeasuredSpeedup a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Perceived versus measured speedup"@en ;
+    skos:definition "The gap between developers' belief that AI saves time and a measured increase in completion time in one trial. The research records it as the inventory concept 'Perceived versus measured speedup'. Sources: (Becker et al., 2025)."@en ;
+    doc:contentText "In one randomised trial, reported in a preprint, experienced developers were slower with AI while believing they were faster (Becker et al., 2025). The research therefore advises that whichever cadence is chosen should rely on measured cycle time."@en ;
+    doc:hasParentSection agdoc:Section_CadenceEffect ;
+    dcterms:source agdev:PerceivedVersusMeasuredSpeedup ;
+    dcterms:source "Domain class Perceived versus measured speedup of the Stage 2 ontology; (Becker et al., 2025)" ;
+    rdfs:seeAlso agdev:Ex_PerceivedVersusMeasuredSpeedup ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_TaskLengthHorizon a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Task-length horizon"@en ;
+    skos:definition "Agent capability expressed as the human task duration an agent completes reliably (concept from an unopened source). The research records it as the inventory concept 'Task-length horizon'. Sources: (METR, 2025)."@en ;
+    doc:contentText "Agent capability is reported as the length of human task an agent completes reliably, and the length is said to be rising (METR, 2025). The source was not opened in the research run and the concept is recorded unverified; it would keep moving any task-size bound."@en ;
+    doc:hasParentSection agdoc:Section_CadenceEffect ;
+    dcterms:source agdev:TaskLengthHorizon ;
+    dcterms:source "Domain class Task-length horizon of the Stage 2 ontology; (METR, 2025)" ;
+    rdfs:seeAlso agdev:Ex_TaskLengthHorizon ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_AgentWorkEnvironment a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Agent work environment"@en ;
+    skos:definition "A setting in which work in which agents take part is done: where humans direct agent teams and review what they produce, or where agents perform the work and call humans back. Sources: (Hassan et al., 2025)."@en ;
+    doc:contentText "The Structured Agentic Software Engineering proposal separates two settings: one where humans direct agent teams and review what comes out, and one where agents do the work and call humans back (Hassan et al., 2025). The research reads both as bearing on which cadence fits; the source does not discuss cadence."@en ;
+    doc:hasParentSection agdoc:Section_CadenceConcept ;
+    dcterms:source agdev:AgentWorkEnvironment ;
+    dcterms:source "Domain class Agent work environment of the Stage 2 ontology; (Hassan et al., 2025)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_AgentCommandEnvironment a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Agent command environment"@en ;
+    skos:definition "The workbench where humans direct agent teams and review outputs such as merge-readiness packs. The research records it as the inventory concept 'Agent Command Environment'. Sources: (Hassan et al., 2025)."@en ;
+    doc:contentText "The command environment is the workbench where humans direct agent teams and review outputs such as merge-readiness packs (Hassan et al., 2025)."@en ;
+    doc:hasParentSection agdoc:Section_AgentWorkEnvironment ;
+    dcterms:source agdev:AgentCommandEnvironment ;
+    dcterms:source "Domain class Agent command environment of the Stage 2 ontology; (Hassan et al., 2025)" ;
+    rdfs:seeAlso agdev:Ex_AgentCommandEnvironment ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_AgentExecutionEnvironment a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Agent execution environment"@en ;
+    skos:definition "The workbench where agents perform work and call humans back on ambiguity or hard trade-offs. The research records it as the inventory concept 'Agent Execution Environment'. Sources: (Hassan et al., 2025)."@en ;
+    doc:contentText "The execution environment is the workbench where agents perform the work and call humans back on ambiguity or hard trade-offs (Hassan et al., 2025). The callbacks are the events that drive the handover."@en ;
+    doc:hasParentSection agdoc:Section_AgentWorkEnvironment ;
+    dcterms:source agdev:AgentExecutionEnvironment ;
+    dcterms:source "Domain class Agent execution environment of the Stage 2 ontology; (Hassan et al., 2025)" ;
+    rdfs:seeAlso agdev:Ex_AgentExecutionEnvironment ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ModelingConcept a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Modeling as a kind of task"@en ;
+    skos:definition "A concept of modeling in software engineering, as the research records it from the Software Engineering Body of Knowledge, the model-driven engineering literature, the architecture description standard and the life cycle process standards, where none of the fourteen technical processes is named modeling. Sources: (SWEBOK, 2024) (ISO/IEC/IEEE 12207, 2017) (ISO/IEC/IEEE 42010, 2022)."@en ;
+    doc:contentText "Modeling is the construction of abstract representations used to analyse, reason about and communicate software (SWEBOK, 2024). The research finds that none of the fourteen technical processes listed in a preview of the 2017 life cycle standard is named modeling, as a preview shows (ISO/IEC/IEEE 12207, 2017), and concludes, as a default, that modeling is a way of doing work across the life cycle, with each model recorded as a work product of the task that needs it, and a separate modeling task only when a model is itself the deliverable (SWEBOK, 2024) (ISO/IEC/IEEE 42010, 2022)."@en ;
+    dcterms:source agdev:ModelingConcept ;
+    dcterms:source "Domain class Modeling as a kind of task of the Stage 2 ontology; (SWEBOK, 2024) (ISO/IEC/IEEE 12207, 2017) (ISO/IEC/IEEE 42010, 2022)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_Model a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Model"@en ;
+    skos:definition "An abstract representation of software or its context, built to analyze, reason about and communicate it, keeping only the aspects needed for a given question. The research records it as the inventory concept 'Model'. Sources: (SWEBOK, 2024)."@en ;
+    doc:contentText "A model is an abstract representation of software or its context that keeps only the aspects needed for a given question (SWEBOK, 2024). Models are told apart by what they represent."@en ;
+    doc:hasParentSection agdoc:Section_ModelingConcept ;
+    dcterms:source agdev:Model ;
+    dcterms:source "Domain class Model of the Stage 2 ontology; (SWEBOK, 2024)" ;
+    rdfs:seeAlso agdev:Ex_Model ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_StructuralModel a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Structural model"@en ;
+    skos:definition "A model of architecture, composition or data, for example UML class, component or deployment diagrams. The research records it as the inventory concept 'Structural model'. Sources: (SWEBOK, 2024)."@en ;
+    doc:contentText "A structural model represents architecture, composition or data; UML class, component and deployment diagrams are examples (SWEBOK, 2024)."@en ;
+    doc:hasParentSection agdoc:Section_Model ;
+    dcterms:source agdev:StructuralModel ;
+    dcterms:source "Domain class Structural model of the Stage 2 ontology; (SWEBOK, 2024)" ;
+    rdfs:seeAlso agdev:Ex_StructuralModel ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_BehavioralModel a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Behavioral model"@en ;
+    skos:definition "A model of state, control flow or data flow, for example UML state machine, activity or sequence diagrams. The research records it as the inventory concept 'Behavioral model'. Sources: (SWEBOK, 2024)."@en ;
+    doc:contentText "A behavioral model represents state, control flow or data flow; UML state machine, activity and sequence diagrams are examples (SWEBOK, 2024)."@en ;
+    doc:hasParentSection agdoc:Section_Model ;
+    dcterms:source agdev:BehavioralModel ;
+    dcterms:source "Domain class Behavioral model of the Stage 2 ontology; (SWEBOK, 2024)" ;
+    rdfs:seeAlso agdev:Ex_BehavioralModel ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ModelingLanguage a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Modeling language"@en ;
+    skos:definition "A language in which models or architecture descriptions are expressed. Sources: (Petre, 2013) (Whittle et al., 2014)."@en ;
+    doc:contentText "Models and architecture descriptions are written in languages. The research records the Unified Modeling Language, languages for describing architecture, and domain-specific languages, and holds that practice is mixed, so both UML and non-UML languages must be allowed (Petre, 2013) (Whittle et al., 2014)."@en ;
+    doc:hasParentSection agdoc:Section_ModelingConcept ;
+    dcterms:source agdev:ModelingLanguage ;
+    dcterms:source "Domain class Modeling language of the Stage 2 ontology; (Petre, 2013) (Whittle et al., 2014)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_UML a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Unified Modeling Language"@en ;
+    skos:definition "A graphical modeling language, standardised by OMG and ISO, for visualizing, specifying, constructing and documenting software-based systems. The research records it as the inventory concept 'Unified Modeling Language (UML)'. Sources: (ISO/IEC 19505-2, 2012) (OMG UML, 2011) (Petre, 2013)."@en ;
+    doc:contentText "The Unified Modeling Language is a graphical language for visualising, specifying, constructing and documenting software-based systems, standardised by the Object Management Group and as an international standard (ISO/IEC 19505-2, 2012) (OMG UML, 2011). An interview study of fifty engineers asks whether it is a common language and reports five patterns of use (Petre, 2013)."@en ;
+    doc:hasParentSection agdoc:Section_ModelingLanguage ;
+    dcterms:source agdev:UML ;
+    dcterms:source "Domain class Unified Modeling Language of the Stage 2 ontology; (ISO/IEC 19505-2, 2012) (OMG UML, 2011) (Petre, 2013)" ;
+    rdfs:seeAlso agdev:Ex_UML ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ArchitectureDescriptionLanguage a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Architecture description language"@en ;
+    skos:definition "A language for expressing an architecture, covered in the Architecture knowledge area without the word model. The research records it as the inventory concept 'Architecture description language'. Sources: (SWEBOK, 2024)."@en ;
+    doc:contentText "An architecture description language expresses an architecture; the Body of Knowledge covers it in the Architecture area without the word model (SWEBOK, 2024)."@en ;
+    doc:hasParentSection agdoc:Section_ModelingLanguage ;
+    dcterms:source agdev:ArchitectureDescriptionLanguage ;
+    dcterms:source "Domain class Architecture description language of the Stage 2 ontology; (SWEBOK, 2024)" ;
+    rdfs:seeAlso agdev:Ex_ArchitectureDescriptionLanguage ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_DomainSpecificModelingLanguage a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Domain-specific modeling language"@en ;
+    skos:definition "A modeling language built for one domain, contrasted with extensible general-purpose languages such as UML. The research records it as the inventory concept 'Domain-specific modeling language'. Sources: (France and Rumpe, 2007) (Whittle et al., 2014)."@en ;
+    doc:contentText "A domain-specific modeling language is built for one domain, in contrast to extensible general-purpose languages such as UML (France and Rumpe, 2007). A survey of practitioners found model-driven engineering applied to key parts of systems, often with such languages (Whittle et al., 2014)."@en ;
+    doc:hasParentSection agdoc:Section_ModelingLanguage ;
+    dcterms:source agdev:DomainSpecificModelingLanguage ;
+    dcterms:source "Domain class Domain-specific modeling language of the Stage 2 ontology; (France and Rumpe, 2007) (Whittle et al., 2014)" ;
+    rdfs:seeAlso agdev:Ex_DomainSpecificModelingLanguage ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ModelingApproach a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Modeling approach"@en ;
+    skos:definition "A way of working in which models take a defined part in specifying, designing or producing software. Sources: (SWEBOK, 2024) (France and Rumpe, 2007) (Whittle et al., 2014) (Giannouris and Ananiadou, 2025)."@en ;
+    doc:contentText "An approach states the part that models play in producing software. Three are recorded: model-based requirements specification and design, model-driven engineering, and selective use of model-driven techniques, together with agent arrangements that build models (SWEBOK, 2024) (France and Rumpe, 2007) (Whittle et al., 2014) (Giannouris and Ananiadou, 2025)."@en ;
+    doc:hasParentSection agdoc:Section_ModelingConcept ;
+    dcterms:source agdev:ModelingApproach ;
+    dcterms:source "Domain class Modeling approach of the Stage 2 ontology; (SWEBOK, 2024) (France and Rumpe, 2007) (Whittle et al., 2014) (Giannouris and Ananiadou, 2025)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ModelBasedRequirementsSpecification a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Model-based requirements specification"@en ;
+    skos:definition "Specifying requirements through models, treated as a topic inside the Requirements knowledge area. The research records it as the inventory concept 'Model-based requirements specification'. Sources: (SWEBOK, 2024)."@en ;
+    doc:contentText "Specifying requirements through models is a topic inside the requirements knowledge area of the Body of Knowledge (SWEBOK, 2024). That placement is one reason modeling cannot be confined to design tasks."@en ;
+    doc:hasParentSection agdoc:Section_ModelingApproach ;
+    dcterms:source agdev:ModelBasedRequirementsSpecification ;
+    dcterms:source "Domain class Model-based requirements specification of the Stage 2 ontology; (SWEBOK, 2024)" ;
+    rdfs:seeAlso agdev:Ex_ModelBasedRequirementsSpecification ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ModelBasedDesign a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Model-based design"@en ;
+    skos:definition "Producing the design through models, treated as a topic inside the Design knowledge area. The research records it as the inventory concept 'Model-based design'. Sources: (SWEBOK, 2024)."@en ;
+    doc:contentText "Producing the design through models is a topic inside the design knowledge area (SWEBOK, 2024)."@en ;
+    doc:hasParentSection agdoc:Section_ModelingApproach ;
+    dcterms:source agdev:ModelBasedDesign ;
+    dcterms:source "Domain class Model-based design of the Stage 2 ontology; (SWEBOK, 2024)" ;
+    rdfs:seeAlso agdev:Ex_ModelBasedDesign ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ModelDrivenEngineering a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Model-driven engineering"@en ;
+    skos:definition "Creating abstract models and systematically transforming them into implementations, with models as primary artifacts. The research records it as the inventory concept 'Model-driven engineering (MDE)'. Sources: (France and Rumpe, 2007)."@en ;
+    doc:contentText "Model-driven engineering creates abstract models and transforms them systematically into implementations, with models as the primary artifacts (France and Rumpe, 2007). A separate modeling task is justified only when a model is itself the deliverable, as there."@en ;
+    doc:hasParentSection agdoc:Section_ModelingApproach ;
+    dcterms:source agdev:ModelDrivenEngineering ;
+    dcterms:source "Domain class Model-driven engineering of the Stage 2 ontology; (France and Rumpe, 2007)" ;
+    rdfs:seeAlso agdev:Ex_ModelDrivenEngineering ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ModelDrivenArchitecture a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Model-driven architecture"@en ;
+    skos:definition "The OMG approach in which a platform-independent model is transformed into a platform-specific model and then an implementation. The research records it as the inventory concept 'Model-driven architecture (MDA)'. Sources: (MDA Specifications, 2014)."@en ;
+    doc:contentText "Model-driven architecture is the approach of the Object Management Group in which a platform-independent model is transformed into a platform-specific model and then into an implementation (MDA Specifications, 2014)."@en ;
+    doc:hasParentSection agdoc:Section_ModelDrivenEngineering ;
+    dcterms:source agdev:ModelDrivenArchitecture ;
+    dcterms:source "Domain class Model-driven architecture of the Stage 2 ontology; (MDA Specifications, 2014)" ;
+    rdfs:seeAlso agdev:Ex_ModelDrivenArchitecture ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_SelectiveModelDrivenUse a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Selective model-driven use"@en ;
+    skos:definition "Practitioners apply model-driven techniques to key system parts, often with domain-specific languages, rather than generating whole systems. The research records it as the inventory concept 'Selective MDE use'. Sources: (Whittle et al., 2014)."@en ;
+    doc:contentText "Practitioners apply model-driven techniques to key parts of systems, often with domain-specific languages, rather than generating whole systems, and organisational factors drive the choice (Whittle et al., 2014). This is the evidence that cautions against modeling for its own sake."@en ;
+    doc:hasParentSection agdoc:Section_ModelingApproach ;
+    dcterms:source agdev:SelectiveModelDrivenUse ;
+    dcterms:source "Domain class Selective model-driven use of the Stage 2 ontology; (Whittle et al., 2014)" ;
+    rdfs:seeAlso agdev:Ex_SelectiveModelDrivenUse ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_RoleSpecialisedModelingAgents a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Role-specialised modeling agents"@en ;
+    skos:definition "A multi-agent arrangement where separate agents extract concepts, infer relationships, integrate and validate a model. The research records it as the inventory concept 'Role-specialised modeling agents'. Sources: (Giannouris and Ananiadou, 2025) (Camara et al., 2023)."@en ;
+    doc:contentText "An unreviewed preprint splits the generation of class diagrams into agents with separate roles, which extract concepts, infer relationships, integrate and validate, and reports gains over a baseline, with attribute extraction still weak (Giannouris and Ananiadou, 2025). For agents the research advises human review or an independent validator, since one experiment with a chat model found errors in generated models (Camara et al., 2023)."@en ;
+    doc:hasParentSection agdoc:Section_ModelingApproach ;
+    dcterms:source agdev:RoleSpecialisedModelingAgents ;
+    dcterms:source "Domain class Role-specialised modeling agents of the Stage 2 ontology; (Giannouris and Ananiadou, 2025) (Camara et al., 2023)" ;
+    rdfs:seeAlso agdev:Ex_RoleSpecialisedModelingAgents ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ModelingGuidance a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Modeling guidance"@en ;
+    skos:definition "Guidance on how a model is made, checked and held against its purpose. Sources: (SWEBOK, 2024) (France and Rumpe, 2007)."@en ;
+    doc:contentText "Guidance covers how models are made, checked and held against their purpose: the principles of modeling, the analysis of models, and the distance between problem and implementation that models are meant to bridge (SWEBOK, 2024) (France and Rumpe, 2007)."@en ;
+    doc:hasParentSection agdoc:Section_ModelingConcept ;
+    dcterms:source agdev:ModelingGuidance ;
+    dcterms:source "Domain class Modeling guidance of the Stage 2 ontology; (SWEBOK, 2024) (France and Rumpe, 2007)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ModelingPrinciples a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Modeling principles"@en ;
+    skos:definition "Guidance that a model should capture essential aspects only, offer several views and use domain terms with strict language syntax and semantics. The research records it as the inventory concept 'Modeling principles'. Sources: (SWEBOK, 2024)."@en ;
+    doc:contentText "The Body of Knowledge advises that a model capture essential aspects only, offer several views, and use domain terms with strict syntax and semantics (SWEBOK, 2024)."@en ;
+    doc:hasParentSection agdoc:Section_ModelingGuidance ;
+    dcterms:source agdev:ModelingPrinciples ;
+    dcterms:source "Domain class Modeling principles of the Stage 2 ontology; (SWEBOK, 2024)" ;
+    rdfs:seeAlso agdev:Ex_ModelingPrinciples ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ModelAnalysis a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Analysis of models"@en ;
+    skos:definition "Checking a model for completeness, consistency, correctness, traceability and interaction by automated checks or manual review. The research records it as the inventory concept 'Analysis of models'. Sources: (SWEBOK, 2024)."@en ;
+    doc:contentText "A model is checked for completeness, consistency, correctness, traceability and interaction, by automated checks or manual review (SWEBOK, 2024). The research asks that each model product declare these checks."@en ;
+    doc:hasParentSection agdoc:Section_ModelingGuidance ;
+    dcterms:source agdev:ModelAnalysis ;
+    dcterms:source "Domain class Analysis of models of the Stage 2 ontology; (SWEBOK, 2024)" ;
+    rdfs:seeAlso agdev:Ex_ModelAnalysis ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ProblemImplementationGap a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Problem-implementation gap"@en ;
+    skos:definition "The distance between problem-level and implementation-level abstractions that models are meant to bridge. The research records it as the inventory concept 'Problem-implementation gap'. Sources: (France and Rumpe, 2007)."@en ;
+    doc:contentText "The problem-implementation gap is the distance between problem-level and implementation-level abstractions that models are meant to bridge (France and Rumpe, 2007). The same roadmap points to the abstraction and formality of models and to immature transformation research."@en ;
+    doc:hasParentSection agdoc:Section_ModelingGuidance ;
+    dcterms:source agdev:ProblemImplementationGap ;
+    dcterms:source "Domain class Problem-implementation gap of the Stage 2 ontology; (France and Rumpe, 2007)" ;
+    rdfs:seeAlso agdev:Ex_ProblemImplementationGap ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ArchitectureDescriptionConstruct a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Architecture description construct"@en ;
+    skos:definition "A work product or a construct of the architecture description standard through which an architecture is expressed. Sources: (ISO/IEC/IEEE 42010, 2022)."@en ;
+    doc:contentText "Architecture has its own standard, which requires descriptions organised by viewpoints and model kinds but leaves out the process, methods and notations used to create them (ISO/IEC/IEEE 42010, 2022)."@en ;
+    doc:hasParentSection agdoc:Section_ModelingConcept ;
+    dcterms:source agdev:ArchitectureDescriptionConstruct ;
+    dcterms:source "Domain class Architecture description construct of the Stage 2 ontology; (ISO/IEC/IEEE 42010, 2022)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ArchitectureDescription a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Architecture description"@en ;
+    skos:definition "A work product expressing the architecture of an entity, organised by viewpoints and model kinds under 42010. The research records it as the inventory concept 'Architecture description'. Sources: (ISO/IEC/IEEE 42010, 2022)."@en ;
+    doc:contentText "An architecture description is the work product that expresses the architecture of an entity, organised by viewpoints and model kinds (ISO/IEC/IEEE 42010, 2022). Architecture definition is one of the tasks that owes such a product."@en ;
+    doc:hasParentSection agdoc:Section_ArchitectureDescriptionConstruct ;
+    dcterms:source agdev:ArchitectureDescription ;
+    dcterms:source "Domain class Architecture description of the Stage 2 ontology; (ISO/IEC/IEEE 42010, 2022)" ;
+    rdfs:seeAlso agdev:Ex_ArchitectureDescription ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ViewpointAndModelKind a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Viewpoint and model kind"@en ;
+    skos:definition "42010 constructs for framing stakeholder concerns and for the kinds of models used to address them; definitions are in the full text, not the catalogue page. The research records it as the inventory concept 'Viewpoint and model kind'. Sources: (ISO/IEC/IEEE 42010, 2022)."@en ;
+    doc:contentText "The architecture standard frames stakeholder concerns by viewpoints and the models used to address them by model kinds (ISO/IEC/IEEE 42010, 2022). Only the catalogue page was read, so the definitions in the full text are not recorded here."@en ;
+    doc:hasParentSection agdoc:Section_ArchitectureDescriptionConstruct ;
+    dcterms:source agdev:ViewpointAndModelKind ;
+    dcterms:source "Domain class Viewpoint and model kind of the Stage 2 ontology; (ISO/IEC/IEEE 42010, 2022)" ;
+    rdfs:seeAlso agdev:Ex_ViewpointAndModelKind ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_LifecycleStandardConstruct a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Life cycle standard construct"@en ;
+    skos:definition "A construct of a life cycle process standard that bears on where and how modeling is done. Sources: (ISO/IEC/IEEE 12207, 2017) (ISO/IEC/IEEE 15288, 2023)."@en ;
+    doc:contentText "Two constructs of the life cycle standards bear on where modeling is done: the set of technical processes, and the neutrality of the standard toward life cycle models and methods (ISO/IEC/IEEE 12207, 2017) (ISO/IEC/IEEE 15288, 2023)."@en ;
+    doc:hasParentSection agdoc:Section_ModelingConcept ;
+    dcterms:source agdev:LifecycleStandardConstruct ;
+    dcterms:source "Domain class Life cycle standard construct of the Stage 2 ontology; (ISO/IEC/IEEE 12207, 2017) (ISO/IEC/IEEE 15288, 2023)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_TechnicalProcesses a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Technical processes"@en ;
+    skos:definition "The fourteen technical processes 6.4.1 to 6.4.14 from business or mission analysis to disposal, none of them named modeling. The research records it as the inventory concept 'Technical processes (12207 clause 6.4)'. Sources: (ISO/IEC/IEEE 12207, 2017)."@en ;
+    doc:contentText "A preview of the 2017 software life cycle standard lists fourteen technical processes in clause 6.4, from business or mission analysis to disposal, and none is named modeling (ISO/IEC/IEEE 12207, 2017). The clause numbers were confirmed only from that preview, and the edition has since been withdrawn, so confirmation against the current edition is open."@en ;
+    doc:hasParentSection agdoc:Section_LifecycleStandardConstruct ;
+    dcterms:source agdev:TechnicalProcesses ;
+    dcterms:source "Domain class Technical processes of the Stage 2 ontology; (ISO/IEC/IEEE 12207, 2017)" ;
+    rdfs:seeAlso agdev:Ex_TechnicalProcesses ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_LifecycleModelNeutrality a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Life cycle model neutrality"@en ;
+    skos:definition "15288 supplies process descriptions but prescribes no life cycle model or methodology, leaving modeling practice to the project. The research records it as the inventory concept 'Life cycle model neutrality'; 'Method-neutral life cycle standard'. Sources: (ISO/IEC/IEEE 15288, 2023)."@en ;
+    doc:contentText "The system life cycle standard supplies process descriptions but prescribes no life cycle model or methodology, so the cadence and the practice of modeling appear to be left to the project (ISO/IEC/IEEE 15288, 2023). The catalogue page indicates no prescribed method, so the choice appears to be the framework's own."@en ;
+    doc:hasParentSection agdoc:Section_LifecycleStandardConstruct ;
+    dcterms:source agdev:LifecycleModelNeutrality ;
+    dcterms:source "Domain class Life cycle model neutrality of the Stage 2 ontology; (ISO/IEC/IEEE 15288, 2023)" ;
+    rdfs:seeAlso agdev:Ex_LifecycleModelNeutrality ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_StatusConcept a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Status of work"@en ;
+    skos:definition "A concept of the state a piece of work is in, as the research records it from the Kanban Guide, issue-tracking products, workflow management standards, the business process notation, agent task protocols and provenance standards, together with how agent work is evidenced and held to account. Sources: (Schwaber and Sutherland, 2020) (Kanban Guide, 2025) (Workflow Management Coalition, 1999) (BPMN, 2014) (A2A Protocol, 2026) (Model Context Protocol, 2025) (Lebo et al., 2013) (PROV-DM, 2013)."@en ;
+    doc:contentText "Human work item models are thin on named states. Scrum names none for backlog items and rests completion on the definition of done (Schwaber and Sutherland, 2020); Kanban leaves the states to each team's definition of workflow (Kanban Guide, 2025); workflow and process notations are richer (Workflow Management Coalition, 1999) (BPMN, 2014). Agent protocols add states for waiting on a person (A2A Protocol, 2026) (Model Context Protocol, 2025); the context protocol's tasks are still experimental. The research concludes that the evidence favours a hybrid: keep the human lifecycle as the status, add the few states that are genuinely distinct, and keep the evidence of agent runs as provenance linked to the item (Lebo et al., 2013) (PROV-DM, 2013)."@en ;
+    dcterms:source agdev:StatusConcept ;
+    dcterms:source "Domain class Status of work of the Stage 2 ontology; (Schwaber and Sutherland, 2020) (Kanban Guide, 2025) (Workflow Management Coalition, 1999) (BPMN, 2014) (A2A Protocol, 2026) (Model Context Protocol, 2025) (Lebo et al., 2013) (PROV-DM, 2013)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_DefinitionOfWorkflow a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Definition of workflow"@en ;
+    skos:definition "A Kanban team's explicit statement of its items, started and finished points, intermediate states, work in progress control and flow policies. The research records it as the inventory concept 'Definition of Workflow'. Sources: (Kanban Guide, 2025)."@en ;
+    doc:contentText "A Kanban team's definition of workflow states its items, the started and finished points, the intermediate states, how work in progress is controlled and its flow policies (Kanban Guide, 2025)."@en ;
+    doc:hasParentSection agdoc:Section_StatusConcept ;
+    dcterms:source agdev:DefinitionOfWorkflow ;
+    dcterms:source "Domain class Definition of workflow of the Stage 2 ontology; (Kanban Guide, 2025)" ;
+    rdfs:seeAlso agdev:Ex_DefinitionOfWorkflow ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_StatusCategory a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Status category"@en ;
+    skos:definition "A fixed grouping that every team-defined status must fall into so that reports can compare different workflows. The research records it as the inventory concept 'Status category'. Sources: (Atlassian, 2026)."@en ;
+    doc:contentText "A status category is a fixed grouping into which every team-defined status must fall, so that reports can compare different workflows; Jira uses three (Atlassian, 2026). In the research's first option new states would roll up into such categories."@en ;
+    doc:hasParentSection agdoc:Section_StatusConcept ;
+    dcterms:source agdev:StatusCategory ;
+    dcterms:source "Domain class Status category of the Stage 2 ontology; (Atlassian, 2026)" ;
+    rdfs:seeAlso agdev:Ex_StatusCategory ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ResolvedStateCategory a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Resolved state category"@en ;
+    skos:definition "A category for work its doer has finished but that is not yet confirmed complete. The research records it as the inventory concept 'Resolved state category'. Sources: (Microsoft, 2026)."@en ;
+    doc:contentText "A resolved category holds work its doer has finished but that is not yet confirmed complete; Azure DevOps groups states into Proposed, In Progress, Resolved, Completed and Removed (Microsoft, 2026). It is the nearest existing counterpart of an awaiting-verification state."@en ;
+    doc:hasParentSection agdoc:Section_StatusCategory ;
+    dcterms:source agdev:ResolvedStateCategory ;
+    dcterms:source "Domain class Resolved state category of the Stage 2 ontology; (Microsoft, 2026)" ;
+    rdfs:seeAlso agdev:Ex_ResolvedStateCategory ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_HeldState a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Held state"@en ;
+    skos:definition "A state in which work does not progress for now: blocked, waiting for input or authentication, or suspended. Sources: (A2A Protocol, 2026) (Workflow Management Coalition, 1999)."@en ;
+    doc:contentText "Four recorded states hold work for now: blocked work, input required, authentication required, and a suspended process. The research argues that a human or agent waiting for input should be kept apart from a pause of started work (A2A Protocol, 2026) (Workflow Management Coalition, 1999)."@en ;
+    doc:hasParentSection agdoc:Section_StatusConcept ;
+    dcterms:source agdev:HeldState ;
+    dcterms:source "Domain class Held state of the Stage 2 ontology; (A2A Protocol, 2026) (Workflow Management Coalition, 1999)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_BlockedWork a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Blocked work"@en ;
+    skos:definition "An item that cannot progress and must be actively unblocked within the workflow. The research records it as the inventory concept 'Blocked work'. Sources: (Kanban Guide, 2025)."@en ;
+    doc:contentText "Blocked work is an item that cannot progress and must be actively unblocked within the workflow (Kanban Guide, 2025). It is the nearest human-side counterpart of the agent states that wait."@en ;
+    doc:hasParentSection agdoc:Section_HeldState ;
+    dcterms:source agdev:BlockedWork ;
+    dcterms:source "Domain class Blocked work of the Stage 2 ontology; (Kanban Guide, 2025)" ;
+    rdfs:seeAlso agdev:Ex_BlockedWork ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_InputRequiredState a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Input required state"@en ;
+    skos:definition "A non-terminal agent task state in which the agent needs more information from the requestor before it can continue. The research records it as the inventory concept 'Input required (interrupted task)'. Sources: (A2A Protocol, 2026) (Model Context Protocol, 2025)."@en ;
+    doc:contentText "In the agent task protocol, input required is a non-final state in which the agent needs more information from the requestor before it can continue (A2A Protocol, 2026); the tasks utility of the context protocol has the same state (Model Context Protocol, 2025)."@en ;
+    doc:hasParentSection agdoc:Section_HeldState ;
+    dcterms:source agdev:InputRequiredState ;
+    dcterms:source "Domain class Input required state of the Stage 2 ontology; (A2A Protocol, 2026) (Model Context Protocol, 2025)" ;
+    rdfs:seeAlso agdev:Ex_InputRequiredState ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_AuthRequiredState a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Authentication required state"@en ;
+    skos:definition "A non-terminal agent task state in which the task waits for authentication before it can proceed. The research records it as the inventory concept 'Auth required (interrupted task)'. Sources: (A2A Protocol, 2026)."@en ;
+    doc:contentText "Authentication required is a non-final agent task state in which the task waits for authentication before it can proceed (A2A Protocol, 2026)."@en ;
+    doc:hasParentSection agdoc:Section_HeldState ;
+    dcterms:source agdev:AuthRequiredState ;
+    dcterms:source "Domain class Authentication required state of the Stage 2 ontology; (A2A Protocol, 2026)" ;
+    rdfs:seeAlso agdev:Ex_AuthRequiredState ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_SuspendedProcess a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Suspended process instance"@en ;
+    skos:definition "A workflow instance that is quiescent until it is resumed, kept distinct from terminated and completed. The research records it as the inventory concept 'Process instance suspended'. Sources: (Workflow Management Coalition, 1999) (Russell et al., 2005)."@en ;
+    doc:contentText "In the workflow vocabulary a suspended process instance is quiescent until it is resumed, and is kept distinct from terminated and completed ones (Workflow Management Coalition, 1999). The resource patterns allow suspension during execution (Russell et al., 2005)."@en ;
+    doc:hasParentSection agdoc:Section_HeldState ;
+    dcterms:source agdev:SuspendedProcess ;
+    dcterms:source "Domain class Suspended process instance of the Stage 2 ontology; (Workflow Management Coalition, 1999) (Russell et al., 2005)" ;
+    rdfs:seeAlso agdev:Ex_SuspendedProcess ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_AssignmentState a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Assignment state"@en ;
+    skos:definition "A state that records whether a work item has been committed to a resource. Sources: (Russell et al., 2005)."@en ;
+    doc:contentText "The workflow resource patterns separate offering a work item from allocating it, a step the seven-state human model lacks (Russell et al., 2005)."@en ;
+    doc:hasParentSection agdoc:Section_StatusConcept ;
+    dcterms:source agdev:AssignmentState ;
+    dcterms:source "Domain class Assignment state of the Stage 2 ontology; (Russell et al., 2005)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_OfferedVersusAllocated a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Work item offered versus allocated"@en ;
+    skos:definition "A work item first offered to candidate resources without commitment becomes allocated when one resource is committed to it. The research records it as the inventory concept 'Work item offered versus allocated'. Sources: (Russell et al., 2005)."@en ;
+    doc:contentText "A work item is first offered to candidate resources without commitment and becomes allocated when one resource is committed to it (Russell et al., 2005). The research proposes an allocated or claimed state between ready and in progress."@en ;
+    doc:hasParentSection agdoc:Section_AssignmentState ;
+    dcterms:source agdev:OfferedVersusAllocated ;
+    dcterms:source "Domain class Work item offered versus allocated of the Stage 2 ontology; (Russell et al., 2005)" ;
+    rdfs:seeAlso agdev:Ex_OfferedVersusAllocated ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ClosedState a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Closed state"@en ;
+    skos:definition "A state in which work has ended and does not continue: aborted, terminated, rejected, withdrawn or otherwise terminal. Sources: (A2A Protocol, 2026) (Model Context Protocol, 2025) (BPMN, 2014) (Russell et al., 2005)."@en ;
+    doc:contentText "Work ends in different ways: aborted, terminated, rejected, withdrawn, or in a terminal state that admits no further change. The research argues that failure is an outcome separate from cancellation, as in the agent protocols, the process notation and the resource patterns (A2A Protocol, 2026) (Model Context Protocol, 2025) (BPMN, 2014) (Russell et al., 2005)."@en ;
+    doc:hasParentSection agdoc:Section_StatusConcept ;
+    dcterms:source agdev:ClosedState ;
+    dcterms:source "Domain class Closed state of the Stage 2 ontology; (A2A Protocol, 2026) (Model Context Protocol, 2025) (BPMN, 2014) (Russell et al., 2005)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_AbortedVersusTerminated a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Aborted versus terminated"@en ;
+    skos:definition "Two closed process outcomes: a user aborting enactment is separated from a user terminating it. The research records it as the inventory concept 'Aborted versus terminated'. Sources: (OBE project, 2026) (Workflow Management Coalition, 1999)."@en ;
+    doc:contentText "Two closed process outcomes are told apart: a user aborting enactment and a user terminating it, as an engine's state listing shows (OBE project, 2026), while the coalition's vocabulary lists terminated (Workflow Management Coalition, 1999)."@en ;
+    doc:hasParentSection agdoc:Section_ClosedState ;
+    dcterms:source agdev:AbortedVersusTerminated ;
+    dcterms:source "Domain class Aborted versus terminated of the Stage 2 ontology; (OBE project, 2026) (Workflow Management Coalition, 1999)" ;
+    rdfs:seeAlso agdev:Ex_AbortedVersusTerminated ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_RejectedTask a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Rejected task"@en ;
+    skos:definition "A terminal agent task state recording that the agent chose not to perform the task, at creation or later. The research records it as the inventory concept 'Rejected task'. Sources: (A2A Protocol, 2026) (Schwaber and Sutherland, 2020)."@en ;
+    doc:contentText "A rejected task is a terminal agent task state recording that the agent chose not to perform the task, at creation or later (A2A Protocol, 2026). The Scrum Guide says only that work that fails the definition of done returns to the backlog (Schwaber and Sutherland, 2020); a return path is not a rejected state, and a separate returned state would be a proposal."@en ;
+    doc:hasParentSection agdoc:Section_ClosedState ;
+    dcterms:source agdev:RejectedTask ;
+    dcterms:source "Domain class Rejected task of the Stage 2 ontology; (A2A Protocol, 2026) (Schwaber and Sutherland, 2020)" ;
+    rdfs:seeAlso agdev:Ex_RejectedTask ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_TerminalTaskState a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Terminal task state"@en ;
+    skos:definition "A task state from which no further transition is permitted and which can no longer receive messages. The research records it as the inventory concept 'Terminal task state'. Sources: (Model Context Protocol, 2025) (A2A Protocol, 2026)."@en ;
+    doc:contentText "A terminal task state is one from which no further transition is permitted and which can no longer receive messages (Model Context Protocol, 2025) (A2A Protocol, 2026)."@en ;
+    doc:hasParentSection agdoc:Section_ClosedState ;
+    dcterms:source agdev:TerminalTaskState ;
+    dcterms:source "Domain class Terminal task state of the Stage 2 ontology; (Model Context Protocol, 2025) (A2A Protocol, 2026)" ;
+    rdfs:seeAlso agdev:Ex_TerminalTaskState ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_WithdrawnActivity a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Withdrawn activity"@en ;
+    skos:definition "A BPMN activity that was ready or active but is dropped because another branch won an event-based race. The research records it as the inventory concept 'Withdrawn activity'. Sources: (BPMN, 2014)."@en ;
+    doc:contentText "In the process notation a withdrawn activity was ready or active but is dropped because another branch won an event-based race (BPMN, 2014)."@en ;
+    doc:hasParentSection agdoc:Section_ClosedState ;
+    dcterms:source agdev:WithdrawnActivity ;
+    dcterms:source "Domain class Withdrawn activity of the Stage 2 ontology; (BPMN, 2014)" ;
+    rdfs:seeAlso agdev:Ex_WithdrawnActivity ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_CompletionHandling a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Completion handling"@en ;
+    skos:definition "States around the end of an activity: the handling that finishes before it counts as completed, and the undoing of an activity already completed. Sources: (BPMN, 2014)."@en ;
+    doc:contentText "Around the end of an activity the process notation has handling that finishes before it counts as completed, and a way of undoing an activity already completed (BPMN, 2014)."@en ;
+    doc:hasParentSection agdoc:Section_StatusConcept ;
+    dcterms:source agdev:CompletionHandling ;
+    dcterms:source "Domain class Completion handling of the Stage 2 ontology; (BPMN, 2014)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ActivityCompleting a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Activity completing"@en ;
+    skos:definition "A BPMN state after normal execution ends in which completion handlers finish before the activity is Completed. The research records it as the inventory concept 'Activity Completing'. Sources: (BPMN, 2014)."@en ;
+    doc:contentText "Completing is the state after normal execution ends in which completion handlers finish before the activity is completed (BPMN, 2014)."@en ;
+    doc:hasParentSection agdoc:Section_CompletionHandling ;
+    dcterms:source agdev:ActivityCompleting ;
+    dcterms:source "Domain class Activity completing of the Stage 2 ontology; (BPMN, 2014)" ;
+    rdfs:seeAlso agdev:Ex_ActivityCompleting ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_Compensation a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Compensation"@en ;
+    skos:definition "BPMN's way of undoing a completed activity, via Compensating and Compensated states. The research records it as the inventory concept 'Compensation'. Sources: (BPMN, 2014)."@en ;
+    doc:contentText "Compensation undoes a completed activity, through compensating and compensated states (BPMN, 2014). The research proposes a rolled-back state for completed work later undone."@en ;
+    doc:hasParentSection agdoc:Section_CompletionHandling ;
+    dcterms:source agdev:Compensation ;
+    dcterms:source "Domain class Compensation of the Stage 2 ontology; (BPMN, 2014)" ;
+    rdfs:seeAlso agdev:Ex_Compensation ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_TaskLifetimeAndAuditLogging a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Task lifetime and audit logging"@en ;
+    skos:definition "A task carries creation and update times and a retention lifetime, and receivers and requestors are advised to log lifecycle events for audit. The research records it as the inventory concept 'Task lifetime and audit logging'. Sources: (Model Context Protocol, 2025)."@en ;
+    doc:contentText "A task carries creation and update times and a retention lifetime, and receivers and requestors are advised to log lifecycle events for audit (Model Context Protocol, 2025). The research uses this to support recording agent evidence outside the status field."@en ;
+    doc:hasParentSection agdoc:Section_StatusConcept ;
+    dcterms:source agdev:TaskLifetimeAndAuditLogging ;
+    dcterms:source "Domain class Task lifetime and audit logging of the Stage 2 ontology; (Model Context Protocol, 2025)" ;
+    rdfs:seeAlso agdev:Ex_TaskLifetimeAndAuditLogging ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_AgentEvidenceAndAccountability a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Evidence of agent work and its accountability"@en ;
+    skos:definition "How the work of agents is recorded and held to account: the provenance record of what happened, the measures by which humans oversee agents, and the parties and records through which responsibility is shown. Sources: (A2A Protocol, 2026) (Model Context Protocol, 2025) (EU AI Act, 2024) (Chan et al., 2024) (Farrag and Saber, 2026)."@en ;
+    doc:contentText "Neither agent protocol has a state for human verification or acceptance of the result (A2A Protocol, 2026) (Model Context Protocol, 2025). The research frames that gap as the problem: overseers of a high-risk system must be able to override or halt output (EU AI Act, 2024), visibility needs identifiers and logs (Chan et al., 2024) (a preprint), and records show who acted but not that verification was done (Farrag and Saber, 2026). The research keeps agent evidence in a provenance record and requires a recorded human approval to leave a verification state."@en ;
+    doc:hasParentSection agdoc:Section_StatusConcept ;
+    dcterms:source agdev:AgentEvidenceAndAccountability ;
+    dcterms:source "Domain class Evidence of agent work and its accountability of the Stage 2 ontology; (A2A Protocol, 2026) (Model Context Protocol, 2025) (EU AI Act, 2024) (Chan et al., 2024) (Farrag and Saber, 2026)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ProvenanceConstruct a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Provenance construct"@en ;
+    skos:definition "A construct of the provenance standards by which what happened to a thing, and who was responsible, is recorded. Sources: (Lebo et al., 2013) (PROV-DM, 2013)."@en ;
+    doc:contentText "The provenance standards describe what happened to a thing as activities, agents and successive entities and not as a status field, and they leave the delegating agent partly responsible (Lebo et al., 2013) (PROV-DM, 2013)."@en ;
+    doc:hasParentSection agdoc:Section_AgentEvidenceAndAccountability ;
+    dcterms:source agdev:ProvenanceConstruct ;
+    dcterms:source "Domain class Provenance construct of the Stage 2 ontology; (Lebo et al., 2013) (PROV-DM, 2013)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ProvenanceTriple a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Provenance triple of entity, activity and agent"@en ;
+    skos:definition "The PROV core: things, the occurrences that act on them over time, and the parties responsible. The research records it as the inventory concept 'Provenance triple of Entity, Activity, Agent'. Sources: (Lebo et al., 2013)."@en ;
+    doc:contentText "The core of the provenance model is things, the occurrences that act on them over time, and the parties responsible (Lebo et al., 2013)."@en ;
+    doc:hasParentSection agdoc:Section_ProvenanceConstruct ;
+    dcterms:source agdev:ProvenanceTriple ;
+    dcterms:source "Domain class Provenance triple of entity, activity and agent of the Stage 2 ontology; (Lebo et al., 2013)" ;
+    rdfs:seeAlso agdev:Ex_ProvenanceTriple ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_Delegation a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Delegation"@en ;
+    skos:definition "Authority given to one agent to act for another, where the represented agent keeps some responsibility. The research records it as the inventory concept 'Delegation'. Sources: (PROV-DM, 2013)."@en ;
+    doc:contentText "Delegation is the authority given to one agent to act for another, where the represented agent keeps some responsibility (PROV-DM, 2013)."@en ;
+    doc:hasParentSection agdoc:Section_ProvenanceConstruct ;
+    dcterms:source agdev:Delegation ;
+    dcterms:source "Domain class Delegation of the Stage 2 ontology; (PROV-DM, 2013)" ;
+    rdfs:seeAlso agdev:Ex_Delegation ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_RevisionAndInvalidation a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Revision and invalidation"@en ;
+    skos:definition "A new version of an entity derived from an earlier one, and the instantaneous event at which an entity stops being available. The research records it as the inventory concept 'Revision and invalidation'. Sources: (PROV-DM, 2013)."@en ;
+    doc:contentText "A revision is a new version of an entity derived from an earlier one, and invalidation is the instant at which an entity stops being available (PROV-DM, 2013)."@en ;
+    doc:hasParentSection agdoc:Section_ProvenanceConstruct ;
+    dcterms:source agdev:RevisionAndInvalidation ;
+    dcterms:source "Domain class Revision and invalidation of the Stage 2 ontology; (PROV-DM, 2013)" ;
+    rdfs:seeAlso agdev:Ex_RevisionAndInvalidation ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_OversightMeasure a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Oversight measure"@en ;
+    skos:definition "A means by which humans know what agents do, step in, or are asked to decide. Sources: (Chan et al., 2024) (EU AI Act, 2024) (Grace, 2026) (Sun et al., 2026)."@en ;
+    doc:contentText "Humans know what agents do, step in, or are asked to decide through measures such as identifiers and logging, the power to override or halt, checkpoints for approval and review, and labels for how critical a decision is (Chan et al., 2024) (EU AI Act, 2024) (Grace, 2026) (Sun et al., 2026)."@en ;
+    doc:hasParentSection agdoc:Section_AgentEvidenceAndAccountability ;
+    dcterms:source agdev:OversightMeasure ;
+    dcterms:source "Domain class Oversight measure of the Stage 2 ontology; (Chan et al., 2024) (EU AI Act, 2024) (Grace, 2026) (Sun et al., 2026)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_AgentVisibilityMeasures a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Agent visibility measures"@en ;
+    skos:definition "Agent identifiers, real-time monitoring and activity logging as the means of knowing what agents do. The research records it as the inventory concept 'Agent visibility measures'. Sources: (Chan et al., 2024)."@en ;
+    doc:contentText "Agent identifiers, real-time monitoring and activity logging are the means of knowing what agents do (Chan et al., 2024)."@en ;
+    doc:hasParentSection agdoc:Section_OversightMeasure ;
+    dcterms:source agdev:AgentVisibilityMeasures ;
+    dcterms:source "Domain class Agent visibility measures of the Stage 2 ontology; (Chan et al., 2024)" ;
+    rdfs:seeAlso agdev:Ex_AgentVisibilityMeasures ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_OverrideAndStopCapability a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Override and stop capability"@en ;
+    skos:definition "The requirement that overseers can disregard, override or halt a high-risk AI system's output. The research records it as the inventory concept 'Override and stop capability'. Sources: (EU AI Act, 2024)."@en ;
+    doc:contentText "The overseers of a high-risk system must be able to disregard, override or halt its output (EU AI Act, 2024)."@en ;
+    doc:hasParentSection agdoc:Section_OversightMeasure ;
+    dcterms:source agdev:OverrideAndStopCapability ;
+    dcterms:source "Domain class Override and stop capability of the Stage 2 ontology; (EU AI Act, 2024)" ;
+    rdfs:seeAlso agdev:Ex_OverrideAndStopCapability ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ApprovalReviewEscalationPatterns a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Approval, review and escalation patterns"@en ;
+    skos:definition "Three human checkpoints for agent work: sign-off before irreversible action, check before shipping, and handoff when the agent is uncertain. The research records it as the inventory concept 'Approval, review and escalation patterns'. Sources: (Grace, 2026)."@en ;
+    doc:contentText "A vendor guide names three human checkpoints for agent work: sign-off before an irreversible action, a check before shipping, and a handoff when the agent is uncertain (Grace, 2026)."@en ;
+    doc:hasParentSection agdoc:Section_OversightMeasure ;
+    dcterms:source agdev:ApprovalReviewEscalationPatterns ;
+    dcterms:source "Domain class Approval, review and escalation patterns of the Stage 2 ontology; (Grace, 2026)" ;
+    rdfs:seeAlso agdev:Ex_ApprovalReviewEscalationPatterns ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_DecisionCriticalityLabels a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Decision criticality labels"@en ;
+    skos:definition "Labels that rank agent decisions by how strongly they need a question to the user or disclosure to the user. The research records it as the inventory concept 'Decision criticality labels'. Sources: (Sun et al., 2026)."@en ;
+    doc:contentText "An unreviewed preprint ranks agent decisions by how strongly each needs a question to the user or a disclosure to the user, and organises oversight around evidence linked to consequential decisions (Sun et al., 2026)."@en ;
+    doc:hasParentSection agdoc:Section_OversightMeasure ;
+    dcterms:source agdev:DecisionCriticalityLabels ;
+    dcterms:source "Domain class Decision criticality labels of the Stage 2 ontology; (Sun et al., 2026)" ;
+    rdfs:seeAlso agdev:Ex_DecisionCriticalityLabels ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_OversightPartyAndRecord a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Oversight party and record"@en ;
+    skos:definition "The human party that approves or oversees agent work, and the record that shows it did so. Sources: (Feng et al., 2025) (Farrag and Saber, 2026)."@en ;
+    doc:contentText "The research reads oversight as needing two things: a party who approves or oversees, whose role the autonomy levels describe (Feng et al., 2025), and a record that the required verification was done (Farrag and Saber, 2026). The pairing is the research's own synthesis."@en ;
+    doc:hasParentSection agdoc:Section_AgentEvidenceAndAccountability ;
+    dcterms:source agdev:OversightPartyAndRecord ;
+    dcterms:source "Domain class Oversight party and record of the Stage 2 ontology; (Feng et al., 2025) (Farrag and Saber, 2026)" ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_ApproverRole a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Approver role"@en ;
+    skos:definition "A level of agent autonomy in which the human's part is to approve what the agent proposes. The research records it as the inventory concept 'Approver role'. Sources: (Feng et al., 2025)."@en ;
+    doc:contentText "Approving what the agent proposes is one level of agent autonomy and one human role among five (Feng et al., 2025) (a preprint)."@en ;
+    doc:hasParentSection agdoc:Section_OversightPartyAndRecord ;
+    dcterms:source agdev:ApproverRole ;
+    dcterms:source "Domain class Approver role of the Stage 2 ontology; (Feng et al., 2025)" ;
+    rdfs:seeAlso agdev:Ex_ApproverRole ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_DutyDischargedRecord a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Duty discharged record"@en ;
+    skos:definition "The missing artifact the authors identify: evidence that the responsible human actually performed the required verification. The research records it as the inventory concept 'Duty discharged record'. Sources: (Farrag and Saber, 2026)."@en ;
+    doc:contentText "The missing artifact is evidence that the responsible human actually performed the required verification (Farrag and Saber, 2026). The finding is from a preprint whose authors state it is not peer reviewed."@en ;
+    doc:hasParentSection agdoc:Section_OversightPartyAndRecord ;
+    dcterms:source agdev:DutyDischargedRecord ;
+    dcterms:source "Domain class Duty discharged record of the Stage 2 ontology; (Farrag and Saber, 2026)" ;
+    rdfs:seeAlso agdev:Ex_DutyDischargedRecord ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
+
+agdoc:Section_LimitsOfHumanOversight a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Limits of human oversight"@en ;
+    skos:definition "The finding that people often cannot oversee algorithmic decisions effectively, so approval may lend false assurance. The research records it as the inventory concept 'Limits of human oversight'. Sources: (Green, 2022)."@en ;
+    doc:contentText "A published review of oversight policies finds that people often cannot oversee algorithmic decisions effectively, so approval may lend false assurance (Green, 2022). The research extends this to agent work and does not let an agent's own report move an item to done."@en ;
+    doc:hasParentSection agdoc:Section_AgentEvidenceAndAccountability ;
+    dcterms:source agdev:LimitsOfHumanOversight ;
+    dcterms:source "Domain class Limits of human oversight of the Stage 2 ontology; (Green, 2022)" ;
+    rdfs:seeAlso agdev:Ex_LimitsOfHumanOversight ;
+    dcterms:isPartOf <http://example.org/agentic-sdlc-document> ;
+    rdfs:isDefinedBy <http://example.org/rdodi/document-ontology> .
