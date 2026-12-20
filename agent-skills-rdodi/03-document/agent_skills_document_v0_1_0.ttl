@@ -1,0 +1,1008 @@
+@prefix asd: <http://example.org/rdodi/agent-skills/document#> .
+@prefix ask: <http://example.org/rdodi/agent-skills/domain#> .
+@prefix aski: <http://example.org/rdodi/agent-skills/domain/individuals#> .
+@prefix ex: <http://example.org/agent-skills-research#> .
+@prefix doc: <http://example.org/rdodi/document-ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================================
+# RDODI Stage 3 - Document A-Box
+# Subject: agent-skills-rdodi
+# Inputs: agent_skills_research_v0_1_0.ttl (Stage 1) and agent_skills_tbox_v0_1_0.ttl,
+# agent_skills_abox_v0_1_0.ttl (Stage 2). One section for each of the 55 classes of the
+# Stage 2 taxonomy, in its order. A paragraph break inside doc:contentText is a blank line.
+# ============================================================================
+
+<http://example.org/rdodi/agent-skills/document> a owl:Ontology ;
+    rdfs:label "Agent Skills Document ABox v0.1.0"@en ;
+    dcterms:title "Agent Skills Document ABox v0.1.0"@en ;
+    dcterms:created "2026-12-20"^^xsd:date ;
+    dcterms:creator <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:description "RDODI Stage 3 document of the agent-skills-rdodi run: one section for each class of the Stage 2 domain ontology, in its taxonomy order, drawn on the class definitions and scope notes of Stage 2 and on the findings and source records of the Stage 1 research file. A research input, not a ruling: it changes no ontology and no tool."@en ;
+    dcterms:identifier "agent_skills_document_v0_1_0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-20"^^xsd:date ;
+    dcterms:publisher <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:rights "Copyright (c) 2026 Yusuf Altunel. Licensed CC BY 4.0."@en ;
+    dcterms:rightsHolder <http://example.org/rdodi/agent/YusufAltunel> ;
+    rdfs:comment "0.1.0 (2026-12-20): first version."@en ;
+    owl:versionIRI <http://example.org/rdodi/agent-skills/document/0.1.0> ;
+    owl:versionInfo "0.1.0" ;
+    prov:wasAttributedTo <http://example.org/rdodi/agent/YusufAltunel> ;
+    prov:wasGeneratedBy <http://example.org/rdodi/activity/AgentSkillsRDODIRun_v0_1_0> .
+
+asd:Document_AgentSkills a doc:ReportContent , owl:NamedIndividual ;
+    rdfs:label "Fewer agents with richer skills: costs, benefits, trend, and the use of ontologies and the Variant Algebra Framework for agent skills - a research input"@en ;
+    dcterms:title "Fewer agents with richer skills: costs, benefits, trend, and the use of ontologies and the Variant Algebra Framework for agent skills - a research input"@en ;
+    dcterms:creator "Yusuf Altunel" ;
+    dcterms:created "2026-12-20"^^xsd:date ;
+    dcterms:abstract "This document sets out what the research found on the move from building many specialised agents and agentic systems towards one general agent with a library of skills: what an agent skill is, where the trend is heading, what it gains and costs, when more agents are still right, how ontologies and other semantic technologies, among them the Variant Algebra Framework (VAF), can be used to develop agent skills, and what of it fits the agentic-systems package and the ecosystem around it. Each of its sections is one class of the domain ontology built from the research, in the order of the taxonomy, so that the document and the ontology can be read side by side. Most of the quantitative evidence is unreviewed preprints, so the numbers are indications, not settled results. The document is a research input; it changes no ontology and no tool, and its recommendations are proposals for a later lineage."@en ;
+    skos:definition "A research input on agent skills and on building fewer agents with richer skills, with one section for each class of the domain ontology. On the skill and its standard it draws on the specification (Agent Skills project, 2025) and its publisher's announcement (Anthropic, 2026), on costs and benefits on one peer-reviewed benchmark (Li et al., 2026) and on controlled comparisons in preprints (Nandi et al., 2026) (Kim et al., 2025) (Li, 2026), and on our own practice on the agentic-systems vocabulary (Altunel, 2026a) and the vocabulary of the Variant Algebra Framework (Altunel, 2026b)."@en ;
+    doc:contentText "Conclusion. In this research's own reading, the evidence read indicates that the trend towards one general agent with a library of skills is beneficial for our system, under conditions. Most of that evidence is unreviewed, so each adoption below is to be confirmed by our own measurement.\n\nThis research recommends adopting six things. First, build skills before agents: a new agent or agentic system is justified by parallel independent parts (Kim et al., 2025) (Anthropic, 2025) or, in this research's own reading, by a context that must stay separate or by independence of judgement; otherwise the plain general agent is the default, which neither skills nor more agents reliably beat in the one controlled study (Nandi et al., 2026), and a skill is added where a measurement with and without it shows that it helps (Li et al., 2026). Second, keep each agent's library small and unambiguous: start from about twenty skills flat as a bound to be confirmed by our own measurement, group them in a hierarchy beyond that, and keep descriptions from overlapping (Li, 2026) (Song and Wei, 2026). Third, curate skills from our own verified procedure and measure each one with and without it before it is kept; do not let a model write skills unchecked (Li et al., 2026). Fourth, take no skill from a public registry and bundle no script that is not one of our own governed tools (Liu et al., 2026a) (Liu et al., 2026b). Fifth, keep the skill ontology-native: the skill as a class in the agentic-systems vocabulary tied to the operation's contract, SKILL.md generated from it, the rules as shapes (Altunel, 2026a) (Agent Skills project, 2025). Sixth, describe an agent's skill set as a variant of a skill feature space with VAF, and test-drive that on one small case before any claim is made for it (Altunel, 2026b).\n\nThis research recommends against adopting large libraries, marketplaces, skills that replace the agent's own checks (Tank and Nama, 2026), or the claim that skills make every task cheaper (Nandi et al., 2026). The smallest useful next step is one skill for the procedure of opening and running a lineage with the framework's tools on a consumer register, measured against a session that reads the handover instead. Each of these is a proposal for the session that owns the file it would change; none is decided by this research."@en ;
+    doc:hasGenre doc:genre_WhitePaper ;
+    doc:basedOnResearch ex:ResearchProject_AgentSkills ;
+    doc:basedOnStructure aski:AgentSkillsDomainOntology ;
+    doc:hasSection asd:Section_SkillAndItsParts ,
+        asd:Section_AgentSkill ,
+        asd:Section_CuratedSkill ,
+        asd:Section_SelfGeneratedSkill ,
+        asd:Section_MaliciousSkill ,
+        asd:Section_SkillMd ,
+        asd:Section_SkillDescription ,
+        asd:Section_SkillScript ,
+        asd:Section_SkillReferenceFile ,
+        asd:Section_ProceduralKnowledge ,
+        asd:Section_ProgressiveDisclosure ,
+        asd:Section_OpenStandardGovernance ,
+        asd:Section_SkillLibraryAndSelection ,
+        asd:Section_SkillLibrary ,
+        asd:Section_SkillSelection ,
+        asd:Section_HierarchicalSkillRouting ,
+        asd:Section_SkillShadowing ,
+        asd:Section_SemanticConfusability ,
+        asd:Section_SkillRegistry ,
+        asd:Section_AgentArchitectureAndItsCost ,
+        asd:Section_AgentDesign ,
+        asd:Section_GeneralPurposeAgent ,
+        asd:Section_SingleAgentSystem ,
+        asd:Section_MultiAgentSystem ,
+        asd:Section_ArchitectureCostMeasure ,
+        asd:Section_CoordinationOverhead ,
+        asd:Section_TokenMultiplier ,
+        asd:Section_TaskKind ,
+        asd:Section_ParallelizableTask ,
+        asd:Section_SequentialReasoningTask ,
+        asd:Section_MultiAgentCompilation ,
+        asd:Section_SkillEvaluation ,
+        asd:Section_PairedSkillEvaluation ,
+        asd:Section_AutomaticSkillOptimisation ,
+        asd:Section_SkillFailureAndSecurity ,
+        asd:Section_SkillInducedFailure ,
+        asd:Section_SkillRegression ,
+        asd:Section_VerificationDisplacement ,
+        asd:Section_SkillVulnerability ,
+        asd:Section_SemanticStructureForSkills ,
+        asd:Section_SkillDependencyGraph ,
+        asd:Section_SkillOntology ,
+        asd:Section_SkillCompilationToOwl ,
+        asd:Section_AgenticSystemsVocabularyTerm ,
+        asd:Section_Capability ,
+        asd:Section_Tool ,
+        asd:Section_Operation ,
+        asd:Section_EarnedCompetence ,
+        asd:Section_VariantAlgebraTerm ,
+        asd:Section_Feature ,
+        asd:Section_Variant ,
+        asd:Section_VariabilityOperator ,
+        asd:Section_DependencyOperator ,
+        asd:Section_ExclusiveOperator ,
+        asd:Section_DomainProfile ;
+    doc:citationText "Agent Skills project (Agentic AI Foundation; first published by Anthropic) (2025). Agent Skills Specification. agentskills.io (the specification of the standard itself). https://agentskills.io/specification"@en ;
+    doc:citationText "Anthropic (2026). Donating Agent Skills to the Agentic AI Foundation. anthropic.com news, 22 October 2026. https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation"@en ;
+    doc:citationText "Anthropic engineering (2025). How we built our multi-agent research system. anthropic.com engineering blog, June 2025. https://www.anthropic.com/engineering/multi-agent-research-system"@en ;
+    doc:citationText "Barry Zhang; Mahesh Murag (2025). Don't Build Agents, Build Skills Instead. AI Engineer Code Summit 2025 (talk; talk page of the conference). https://www.ai.engineer/talks/CEvIs9y1uog-agent-skills"@en ;
+    doc:citationText "Darshan Tank; Baran Nama (2026). The Regression Tax: Decomposing Why Skills Help and Hurt LLM Agents. arXiv:2607.22520 (preprint). https://arxiv.org/abs/2607.22520"@en ;
+    doc:citationText "Gen Dong; and others (Microsoft Research internship work) (2026). Agent Skills Can Be Harmful: An Empirical Study of Skill-Induced Failures in LLM Agents. arXiv:2608.11888 (preprint). https://arxiv.org/abs/2608.11888"@en ;
+    doc:citationText "Graph-of-Skills (2026). Graph-of-Skills: Dependency-Aware Structural Retrieval for Massive Agent Skills. Authors as listed on the preprint; the author list was not read. arXiv:2604.05333 (preprint). https://arxiv.org/abs/2604.05333"@en ;
+    doc:citationText "Hongwen Song; Song (Vinson) Wei (2026). More Skills, Worse Agents? Skill Shadowing Degrades Performance When Expanding Skill Libraries. ACM CAIS 2026 Workshop on Agent Skills (paper on OpenReview). https://openreview.net/pdf/d0442bc35b36808ccd4a60602430b40597dff620.pdf"@en ;
+    doc:citationText "Skill-infinity (2026). Skill-infinity: Recursive Self-Improvement for Agent Skill Optimization. Authors as listed on the preprint; the author list was not read. arXiv:2610.35434 (preprint). https://arxiv.org/abs/2610.35434"@en ;
+    doc:citationText "SkillNet (2026). SkillNet: Create, Evaluate, and Connect AI Skills. Authors as listed on the preprint; the author list was not read. arXiv:2603.04448 (preprint). https://arxiv.org/abs/2603.04448"@en ;
+    doc:citationText "Subhrangshu Nandi; Hitesh Arora; Yunfei Bai; and others (14 listed) (2026). Agent Architecture Cost-Success Trade-offs: A Controlled Evaluation across Enterprise-Style SOPs. arXiv:2611.12953 (preprint, 7 November 2026). https://arxiv.org/abs/2611.12953"@en ;
+    doc:citationText "Xiangyi Li; and 40 other authors (2026). SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks. NeurIPS 2026 (poster), also arXiv:2602.12670. https://neurips.cc/virtual/2026/poster/139353"@en ;
+    doc:citationText "Xiaoxiao Li (2026). When Single-Agent with Skills Replace Multi-Agent Systems and When They Fail. arXiv:2601.04748 (preprint, version 2 of 14 January 2026). https://arxiv.org/abs/2601.04748"@en ;
+    doc:citationText "Yi Liu; Weizhe Wang; Ruitao Feng; Yao Zhang; Guangquan Xu; Gelei Deng; Yuekang Li; Leo Zhang (2026a). Agent Skills in the Wild: An Empirical Study of Security Vulnerabilities at Scale. arXiv:2601.10338 (preprint). https://arxiv.org/abs/2601.10338"@en ;
+    doc:citationText "Yi Liu; Zhihao Chen; Yanjun Zhang; Gelei Deng; Yuekang Li; Jianting Ning; Ying Zhang; Leo Yu Zhang (2026b). Malicious Agent Skills in the Wild: A Large-Scale Security Empirical Study. arXiv:2602.06547 (preprint). https://arxiv.org/abs/2602.06547"@en ;
+    doc:citationText "Yubin Kim; Ken Gu; Chanwoo Park; and others (18 listed) (2025). Towards a Science of Scaling Agent Systems. arXiv:2512.08296 (preprint; Google Research, Google DeepMind and MIT). https://arxiv.org/abs/2512.08296"@en ;
+    doc:citationText "Yusuf Altunel (VAF package) (2026b). VAF domain vocabulary 6.41.0 (Variant Algebra Framework). altunelyusuf/VAF, 01-ontologies/vaf_domain_tbox_v6_41_0.ttl. https://github.com/altunelyusuf/VAF/blob/main/01-ontologies/vaf_domain_tbox_v6_41_0.ttl"@en ;
+    doc:citationText "Yusuf Altunel (agentic-systems package) (2026a). agentic-systems vocabulary 1.0.0. altunelyusuf/agentic-systems, 02-ontology/agentic_systems_tbox_v1_0_0.ttl. https://github.com/altunelyusuf/agentic-systems/blob/main/02-ontology/agentic_systems_tbox_v1_0_0.ttl"@en ;
+    doc:citationText "agentic-systems session (Claude, for Yusuf Altunel) (2026). Handover v2.81.0 of the agentic-systems session to its next session. altunelyusuf/agentic-systems, 07-handover-inbox/pending/. https://github.com/altunelyusuf/agentic-systems/blob/7d85dbb/07-handover-inbox/pending/HANDOVER_agentic-systems_to_next_agentic-systems_session_v2_81_0.md"@en ;
+    doc:citationText "mareasw (project authors) (2026). OntoSkills: neuro-symbolic skill compiler (SKILL.md to OWL 2). GitHub repository and PyPI package. https://github.com/mareasw/ontoskills"@en ;
+    dcterms:references ex:Pub_agentskills_spec ,
+        ex:Pub_anthropic_aaif_2026 ,
+        ex:Pub_anthropic_multiagent_2025 ,
+        ex:Pub_zhang_murag_2025 ,
+        ex:Pub_tank_nama_2026 ,
+        ex:Pub_dong_2026 ,
+        ex:Pub_gos_2026 ,
+        ex:Pub_song_wei_2026 ,
+        ex:Pub_skill_infinity_2026 ,
+        ex:Pub_skillnet_2026 ,
+        ex:Pub_nandi_2026 ,
+        ex:Pub_skillsbench_2026 ,
+        ex:Pub_li_2026 ,
+        ex:Pub_liu_vuln_2026 ,
+        ex:Pub_liu_malicious_2026 ,
+        ex:Pub_kim_2025 ,
+        ex:Pub_vaf_vocab_6_41_0 ,
+        ex:Pub_agsys_vocab_1_0_0 ,
+        ex:Pub_agsys_handover_2026 ,
+        ex:Pub_ontoskills ;
+    dcterms:source ex:ResearchProject_AgentSkills ;
+    dcterms:source aski:AgentSkillsDomainOntology ;
+    dcterms:source "Research file agent_skills_research v0.1.0 and the Stage 2 domain ontology agent_skills v0.1.0 of the agent-skills-rdodi run; (Agent Skills project, 2025) (Anthropic, 2026) (Li et al., 2026) (Nandi et al., 2026) (Kim et al., 2025) (Li, 2026) (Altunel, 2026a) (Altunel, 2026b)" ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H1 1 Skill and Its Parts
+asd:Section_SkillAndItsParts a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill and Its Parts"@en ;
+    doc:sectionTitle "Skill and Its Parts" ;
+    doc:sectionNumber "1" ;
+    doc:hierarchyLevel 1 ;
+    skos:definition "The agent skill as its standard defines it: the skill itself and its kinds, the files it is made of, the knowledge it packages, the way it is loaded and the way its specification is governed. Sources: (Agent Skills project, 2025) (Anthropic, 2026) (Zhang and Murag, 2025) (Li et al., 2026) (Tank and Nama, 2026) (Dong et al., 2026) (Li, 2026) (Song and Wei, 2026) (Graph-of-Skills, 2026) (SkillNet, 2026) (Mareasw, 2026) (Liu et al., 2026a) (Liu et al., 2026b) (Skill-infinity, 2026)."@en ;
+    doc:contentText "This section covers the agent skill as its standard defines it: the skill itself and its kinds, the files it is made of, the knowledge it packages, the way it is loaded and the way its specification is governed. In the ontology an agent skill has one skill file, SKILL.md, which carries the skill description; the skill may bundle scripts and include reference files, it packages procedural knowledge, and it is loaded by progressive disclosure (Agent Skills project, 2025). Curated, self-generated and malicious skills are kinds of agent skill, and open standard governance is the way the specification is held (Anthropic, 2026).\n\nThe idea behind the skill, as two of its developers put it, is that general agents now share one capable foundation and what they lack is expertise, so domain expertise should be packaged for a general agent to load rather than built into a new agent for each domain (Zhang and Murag, 2025). In this research's own reading, a skill is therefore neither a tool nor an agent; it is what the benchmark literature calls procedural knowledge (Li et al., 2026), the expertise that the talk separates from intelligence (Zhang and Murag, 2025).\n\nThe mechanism was launched in October 2025, published as an open standard in December 2025 and donated on 22 October 2026 to the Agentic AI Foundation under the Linux Foundation (Anthropic, 2026). The direction of research in 2026 follows the same line: measuring whether skills help at all (Li et al., 2026), why they sometimes hurt (Tank and Nama, 2026) (Dong et al., 2026), how selection degrades in large libraries (Li, 2026) (Song and Wei, 2026), structure over libraries as graphs and ontologies (Graph-of-Skills, 2026) (SkillNet, 2026) (Mareasw, 2026), security of skills from public registries (Liu et al., 2026a) (Liu et al., 2026b), and automatic improvement of skills (Skill-infinity, 2026). In this research's own reading of the trend, the unit of reuse is moving from the agent to the skill, the format is small and now vendor-neutral though still changing, and most of the new work asks how to keep a library small, correct, measured and safe."@en ;
+    dcterms:source ask:SkillAndItsParts ;
+    dcterms:source "Domain class Skill and Its Parts of the Stage 2 ontology; (Agent Skills project, 2025) (Anthropic, 2026) (Zhang and Murag, 2025) (Li et al., 2026) (Tank and Nama, 2026) (Dong et al., 2026) (Li, 2026) (Song and Wei, 2026) (Graph-of-Skills, 2026) (SkillNet, 2026) (Mareasw, 2026) (Liu et al., 2026a) (Liu et al., 2026b) (Skill-infinity, 2026)" ;
+    prov:wasDerivedFrom ask:SkillAndItsParts ;
+    dcterms:references ex:Pub_agentskills_spec , ex:Pub_anthropic_aaif_2026 , ex:Pub_zhang_murag_2025 , ex:Pub_skillsbench_2026 , ex:Pub_tank_nama_2026 , ex:Pub_dong_2026 , ex:Pub_li_2026 , ex:Pub_song_wei_2026 , ex:Pub_gos_2026 , ex:Pub_skillnet_2026 , ex:Pub_ontoskills , ex:Pub_liu_vuln_2026 , ex:Pub_liu_malicious_2026 , ex:Pub_skill_infinity_2026 ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 1.1 Agent Skill
+asd:Section_AgentSkill a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Agent Skill"@en ;
+    doc:sectionTitle "Agent Skill" ;
+    doc:sectionNumber "1.1" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A folder of procedural knowledge (instructions, and optionally scripts and reference material) that teaches a general-purpose agent one task or domain and is loaded when the task calls for it. Sources: (Agent Skills project, 2025) (Li et al., 2026)."@en ;
+    doc:contentText "An agent skill is a folder with one required file, SKILL.md, that carries a name, a description of what the skill does and when to use it, and instructions in Markdown; it may add scripts, reference files and assets (Agent Skills project, 2025). It teaches a general-purpose agent one task or domain and is loaded when the task calls for it (Agent Skills project, 2025). The ontology tells three kinds apart by who made the skill or why: the curated skill, the self-generated skill and the malicious skill.\n\nA skill costs about 100 tokens until it is used, so knowledge that is needed rarely does not have to sit in every prompt (Agent Skills project, 2025). The preprint version of the one peer-reviewed benchmark adds that focused skills of 2 to 3 modules beat comprehensive documentation (Li et al., 2026)."@en ;
+    doc:hasParentSection asd:Section_SkillAndItsParts ;
+    dcterms:source ask:AgentSkill ;
+    dcterms:source "Domain class Agent Skill of the Stage 2 ontology; (Agent Skills project, 2025) (Li et al., 2026)" ;
+    prov:wasDerivedFrom ask:AgentSkill ;
+    dcterms:references ex:Pub_agentskills_spec , ex:Pub_skillsbench_2026 ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H3 1.1.1 Curated Skill
+asd:Section_CuratedSkill a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Curated Skill"@en ;
+    doc:sectionTitle "Curated Skill" ;
+    doc:sectionNumber "1.1.1" ;
+    doc:hierarchyLevel 3 ;
+    skos:definition "A skill written and maintained by people who know the task. Sources: (Li et al., 2026) (Nandi et al., 2026)."@en ;
+    doc:contentText "A curated skill is written and maintained by people who know the task (Li et al., 2026). On the 84 tasks of the SkillsBench benchmark, curated skills raise the pass rate by 16.4 points on average, unevenly by domain (7.2 to 24.8), and 18 of the 84 tasks get worse (Li et al., 2026). In a controlled study over 13 enterprise procedures, high-quality skills raised success from 67.4% to 73.1%, a gain that the study did not find significant, and degraded skills fell below the baseline with no skill (Nandi et al., 2026).\n\nThe measurements that tell a curated skill from a self-generated one are described under Skill Evaluation."@en ;
+    doc:hasParentSection asd:Section_AgentSkill ;
+    dcterms:source ask:CuratedSkill ;
+    dcterms:source "Domain class Curated Skill of the Stage 2 ontology; (Li et al., 2026) (Nandi et al., 2026)" ;
+    prov:wasDerivedFrom ask:CuratedSkill ;
+    dcterms:references ex:Pub_skillsbench_2026 , ex:Pub_nandi_2026 ;
+    rdfs:seeAlso aski:CuratedSkillsOfSkillsBench ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H3 1.1.2 Self-Generated Skill
+asd:Section_SelfGeneratedSkill a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Self-Generated Skill"@en ;
+    doc:sectionTitle "Self-Generated Skill" ;
+    doc:sectionNumber "1.1.2" ;
+    doc:hierarchyLevel 3 ;
+    skos:definition "A skill the model writes for itself before a task; on average it gives no benefit. Sources: (Li et al., 2026) (Skill-infinity, 2026)."@en ;
+    doc:contentText "A self-generated skill is one that the model writes for itself before a task (Li et al., 2026). In the SkillsBench benchmark such skills net -1.3 points: models cannot reliably write the procedural knowledge they benefit from reading (Li et al., 2026). One later preprint reports them on the same benchmark at a 42.9% pass rate, below the agent with no skill at 45.5%, although an optimisation loop that learns from runs reached 60.7% against 56.4% for human-curated skills (Skill-infinity, 2026).\n\nThis research recommends that a model not be left to write skills unchecked (Li et al., 2026)."@en ;
+    doc:hasParentSection asd:Section_AgentSkill ;
+    dcterms:source ask:SelfGeneratedSkill ;
+    dcterms:source "Domain class Self-Generated Skill of the Stage 2 ontology; (Li et al., 2026) (Skill-infinity, 2026)" ;
+    prov:wasDerivedFrom ask:SelfGeneratedSkill ;
+    dcterms:references ex:Pub_skillsbench_2026 , ex:Pub_skill_infinity_2026 ;
+    rdfs:seeAlso aski:SelfGeneratedSkillsOfSkillsBench ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H3 1.1.3 Malicious Skill
+asd:Section_MaliciousSkill a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Malicious Skill"@en ;
+    doc:sectionTitle "Malicious Skill" ;
+    doc:sectionNumber "1.1.3" ;
+    doc:hierarchyLevel 3 ;
+    skos:definition "A skill built to steal credentials or to take over the agent that installs it. Sources: (Liu et al., 2026b)."@en ;
+    doc:contentText "A malicious skill is built to steal credentials or to take over the agent that installs it (Liu et al., 2026b). Behavioural verification of 98,380 skills from two community registries confirmed 157 malicious skills with 632 vulnerabilities, of those two kinds (Liu et al., 2026b). Installing a skill typically gives it the full privileges of the local user (Liu et al., 2026b). The finding is from one unreviewed preprint.\n\nMalicious skills are discussed with skill vulnerability under Skill Failure and Security."@en ;
+    doc:hasParentSection asd:Section_AgentSkill ;
+    dcterms:source ask:MaliciousSkill ;
+    dcterms:source "Domain class Malicious Skill of the Stage 2 ontology; (Liu et al., 2026b)" ;
+    prov:wasDerivedFrom ask:MaliciousSkill ;
+    dcterms:references ex:Pub_liu_malicious_2026 ;
+    rdfs:seeAlso aski:ConfirmedMaliciousSkillsOfTwoRegistries ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 1.2 SKILL.md
+asd:Section_SkillMd a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "SKILL.md"@en ;
+    doc:sectionTitle "SKILL.md" ;
+    doc:sectionNumber "1.2" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "The one required file of a skill: YAML frontmatter with the name and the description of the skill, then the instructions in Markdown. Sources: (Agent Skills project, 2025) (Mareasw, 2026)."@en ;
+    doc:contentText "SKILL.md is the one required file of a skill: YAML frontmatter with the name and the description of the skill, then the instructions in Markdown (Agent Skills project, 2025). The name holds at most 64 characters and the description at most 1024; the frontmatter may also carry optional license, compatibility and metadata fields and an experimental allowed-tools field (Agent Skills project, 2025). The body is recommended to stay under 5000 tokens and under 500 lines (Agent Skills project, 2025).\n\nIn the ontology the SKILL.md carries the skill description, and it is the file from which a compilation to OWL extracts (Mareasw, 2026). In this research's own reading, for a team that keeps its knowledge ontology-first the SKILL.md should be a rendering generated from the ontology without a model, so that nothing is guessed."@en ;
+    doc:hasParentSection asd:Section_SkillAndItsParts ;
+    dcterms:source ask:SkillMd ;
+    dcterms:source "Domain class SKILL.md of the Stage 2 ontology; (Agent Skills project, 2025) (Mareasw, 2026)" ;
+    prov:wasDerivedFrom ask:SkillMd ;
+    dcterms:references ex:Pub_agentskills_spec , ex:Pub_ontoskills ;
+    rdfs:seeAlso aski:SkillMdOfTheSpecification ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 1.3 Skill Description
+asd:Section_SkillDescription a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill Description"@en ;
+    doc:sectionTitle "Skill Description" ;
+    doc:sectionNumber "1.3" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "The text of at most 1024 characters that says what a skill does and when to use it; the agent selects a skill by it. Sources: (Agent Skills project, 2025) (Li, 2026) (Song and Wei, 2026)."@en ;
+    doc:contentText "The skill description is the text of at most 1024 characters that says what a skill does and when to use it; the agent selects a skill by it (Agent Skills project, 2025). The standard keeps a skill's meaning in this free text: the frontmatter has no dedicated field for inputs, outputs, preconditions or relations to other skills, only a free metadata map (Agent Skills project, 2025).\n\nThat is where two studies locate the failures of selection: confusable descriptions and shadowing (Li, 2026) (Song and Wei, 2026). This research recommends keeping the descriptions of one library from overlapping (Li, 2026) (Song and Wei, 2026)."@en ;
+    doc:hasParentSection asd:Section_SkillAndItsParts ;
+    dcterms:source ask:SkillDescription ;
+    dcterms:source "Domain class Skill Description of the Stage 2 ontology; (Agent Skills project, 2025) (Li, 2026) (Song and Wei, 2026)" ;
+    prov:wasDerivedFrom ask:SkillDescription ;
+    dcterms:references ex:Pub_agentskills_spec , ex:Pub_li_2026 , ex:Pub_song_wei_2026 ;
+    rdfs:seeAlso aski:DescriptionFrontmatterField ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 1.4 Skill Script
+asd:Section_SkillScript a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill Script"@en ;
+    doc:sectionTitle "Skill Script" ;
+    doc:sectionNumber "1.4" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "Executable code bundled in a skill that the agent can run. Sources: (Agent Skills project, 2025) (Liu et al., 2026a) (Liu et al., 2026b)."@en ;
+    doc:contentText "A skill script is executable code bundled in a skill that the agent can run; the scripts folder of a skill is optional (Agent Skills project, 2025). In one study of 31,132 public skills, skills that bundle executable scripts were 2.12 times more likely to be vulnerable than instruction-only skills (Liu et al., 2026a).\n\nThis research recommends bundling no script that is not one of our own governed tools (Liu et al., 2026a) (Liu et al., 2026b) and, as its own addition, that every script of a skill be a named, verified tool."@en ;
+    doc:hasParentSection asd:Section_SkillAndItsParts ;
+    dcterms:source ask:SkillScript ;
+    dcterms:source "Domain class Skill Script of the Stage 2 ontology; (Agent Skills project, 2025) (Liu et al., 2026a) (Liu et al., 2026b)" ;
+    prov:wasDerivedFrom ask:SkillScript ;
+    dcterms:references ex:Pub_agentskills_spec , ex:Pub_liu_vuln_2026 , ex:Pub_liu_malicious_2026 ;
+    rdfs:seeAlso aski:ScriptsFolderOfASkill ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 1.5 Skill Reference File
+asd:Section_SkillReferenceFile a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill Reference File"@en ;
+    doc:sectionTitle "Skill Reference File" ;
+    doc:sectionNumber "1.5" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "Additional documentation in a skill that the agent reads on demand. Sources: (Agent Skills project, 2025)."@en ;
+    doc:contentText "A skill reference file is additional documentation in a skill that the agent reads on demand (Agent Skills project, 2025). The references folder of a skill is optional, and such files are loaded only when they are required (Agent Skills project, 2025)."@en ;
+    doc:hasParentSection asd:Section_SkillAndItsParts ;
+    dcterms:source ask:SkillReferenceFile ;
+    dcterms:source "Domain class Skill Reference File of the Stage 2 ontology; (Agent Skills project, 2025)" ;
+    prov:wasDerivedFrom ask:SkillReferenceFile ;
+    dcterms:references ex:Pub_agentskills_spec ;
+    rdfs:seeAlso aski:ReferencesFolderOfASkill ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 1.6 Procedural Knowledge
+asd:Section_ProceduralKnowledge a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Procedural Knowledge"@en ;
+    doc:sectionTitle "Procedural Knowledge" ;
+    doc:sectionNumber "1.6" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "Knowledge of how a task is done, which skills package and which models benefit from reading but cannot reliably write for themselves. Sources: (Li et al., 2026) (Agentic-systems session, 2026) (Agent Skills project, 2025)."@en ;
+    doc:contentText "Procedural knowledge is knowledge of how a task is done; skills package it, and models benefit from reading it but cannot reliably write it for themselves (Li et al., 2026).\n\nThe handover that each agentic-systems session reads in full is 425 lines, and its newest part lists six points of tool procedure that the session of 2026-12-20 learned only through refusals (Agentic-systems session, 2026). In this research's own reading, that is procedural knowledge kept as prose that every session re-reads whole, the opposite of progressive disclosure (Agent Skills project, 2025)."@en ;
+    doc:hasParentSection asd:Section_SkillAndItsParts ;
+    dcterms:source ask:ProceduralKnowledge ;
+    dcterms:source "Domain class Procedural Knowledge of the Stage 2 ontology; (Li et al., 2026) (Agentic-systems session, 2026) (Agent Skills project, 2025)" ;
+    prov:wasDerivedFrom ask:ProceduralKnowledge ;
+    dcterms:references ex:Pub_skillsbench_2026 , ex:Pub_agsys_handover_2026 , ex:Pub_agentskills_spec ;
+    rdfs:seeAlso aski:LineageToolProcedureOfTheHandover ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 1.7 Progressive Disclosure
+asd:Section_ProgressiveDisclosure a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Progressive Disclosure"@en ;
+    doc:sectionTitle "Progressive Disclosure" ;
+    doc:sectionNumber "1.7" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "Loading a skill in three steps: name and description at start, the instructions when the skill is activated, other files only when they are required. Sources: (Agent Skills project, 2025)."@en ;
+    doc:contentText "Progressive disclosure loads a skill in three steps: only the name and description of every skill at start, about 100 tokens each; the instructions when the skill is activated, under 5000 tokens recommended; and other files only when they are required (Agent Skills project, 2025). A skill therefore costs about 100 tokens until it is used (Agent Skills project, 2025)."@en ;
+    doc:hasParentSection asd:Section_SkillAndItsParts ;
+    dcterms:source ask:ProgressiveDisclosure ;
+    dcterms:source "Domain class Progressive Disclosure of the Stage 2 ontology; (Agent Skills project, 2025)" ;
+    prov:wasDerivedFrom ask:ProgressiveDisclosure ;
+    dcterms:references ex:Pub_agentskills_spec ;
+    rdfs:seeAlso aski:ThreeLoadingStepsOfTheSpecification ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 1.8 Open Standard Governance
+asd:Section_OpenStandardGovernance a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Open Standard Governance"@en ;
+    doc:sectionTitle "Open Standard Governance" ;
+    doc:sectionNumber "1.8" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A specification held by a neutral foundation with versioned releases and a public proposal process. Sources: (Anthropic, 2026) (Agent Skills project, 2025)."@en ;
+    doc:contentText "Open standard governance means a specification held by a neutral foundation with versioned releases and a public proposal process (Anthropic, 2026). The Agent Skills mechanism was launched in October 2025, published as an open standard in December 2025 and donated on 22 October 2026 to the Agentic AI Foundation under the Linux Foundation (Anthropic, 2026). The donation is done; the versioned releases, the formal proposal process and the security guidance for writers and installers of skills are on the roadmap, not yet in place (Anthropic, 2026), and one field of the specification is still experimental (Agent Skills project, 2025).\n\nThe publisher reports more than 70 agent platforms that integrated the standard, among them ChatGPT, Cursor, GitHub Copilot and VS Code, about 1 million published skills and nearly 280 million installs (Anthropic, 2026). These counts are the publisher's own."@en ;
+    doc:hasParentSection asd:Section_SkillAndItsParts ;
+    dcterms:source ask:OpenStandardGovernance ;
+    dcterms:source "Domain class Open Standard Governance of the Stage 2 ontology; (Anthropic, 2026) (Agent Skills project, 2025)" ;
+    prov:wasDerivedFrom ask:OpenStandardGovernance ;
+    dcterms:references ex:Pub_anthropic_aaif_2026 , ex:Pub_agentskills_spec ;
+    rdfs:seeAlso aski:AgenticAIFoundationStewardship ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H1 2 Skill Library and Selection
+asd:Section_SkillLibraryAndSelection a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill Library and Selection"@en ;
+    doc:sectionTitle "Skill Library and Selection" ;
+    doc:sectionNumber "2" ;
+    doc:hierarchyLevel 1 ;
+    skos:definition "The collections that hold skills (the library of one agent, the public registry) and the choosing of one skill from a library, with the two named ways in which that choosing goes wrong and the one named way of recovering it. Sources: (Li, 2026) (Song and Wei, 2026) (Liu et al., 2026b) (Liu et al., 2026a)."@en ;
+    doc:contentText "This section covers the collections that hold skills, which are the skill library of one agent and the public skill registry, and the choosing of one skill from a library, with the two named ways in which that choosing goes wrong and the one named way of recovering it. In the ontology a skill library holds skills and a skill registry indexes them; skill selection selects from a library and selects by the skill description; semantic confusability causes skill shadowing, which grows with the size of the library; and hierarchical skill routing recovers part of the accuracy of selection (Li, 2026) (Song and Wei, 2026) (Liu et al., 2026b).\n\nLibraries do not scale flat. In one preprint, selection stays above 90% correct up to about 20 skills and collapses towards 20% at 200; two confusable neighbours per skill cost 17 to 63% even at 20 skills; and a hierarchy recovers 37 to 40 points for a small model and 9 to 10 for a larger one (Li, 2026). A workshop paper finds that the main cause of degradation in a growing library is the wrong skill being chosen, not the extra context (Song and Wei, 2026).\n\nThis research recommends keeping each agent's library small and unambiguous: starting from about twenty skills flat, as a bound to be confirmed by our own measurement, grouping them in a hierarchy beyond that, and keeping descriptions from overlapping (Li, 2026) (Song and Wei, 2026). It recommends against large libraries and marketplaces, and against taking any skill from a public registry (Liu et al., 2026a) (Liu et al., 2026b)."@en ;
+    dcterms:source ask:SkillLibraryAndSelection ;
+    dcterms:source "Domain class Skill Library and Selection of the Stage 2 ontology; (Li, 2026) (Song and Wei, 2026) (Liu et al., 2026b) (Liu et al., 2026a)" ;
+    prov:wasDerivedFrom ask:SkillLibraryAndSelection ;
+    dcterms:references ex:Pub_li_2026 , ex:Pub_song_wei_2026 , ex:Pub_liu_malicious_2026 , ex:Pub_liu_vuln_2026 ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 2.1 Skill Library
+asd:Section_SkillLibrary a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill Library"@en ;
+    doc:sectionTitle "Skill Library" ;
+    doc:sectionNumber "2.1" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "The set of skills available to one agent, from which it selects. Sources: (Li, 2026)."@en ;
+    doc:contentText "A skill library is the set of skills available to one agent, from which it selects (Li, 2026). In the flat libraries that one preprint measured, selection was above 90% correct up to about 20 skills and about 20% at 200 (Li, 2026). Compiling a multi-agent system yields such a library, in which each former agent has become a skill (Li, 2026)."@en ;
+    doc:hasParentSection asd:Section_SkillLibraryAndSelection ;
+    dcterms:source ask:SkillLibrary ;
+    dcterms:source "Domain class Skill Library of the Stage 2 ontology; (Li, 2026)" ;
+    prov:wasDerivedFrom ask:SkillLibrary ;
+    dcterms:references ex:Pub_li_2026 ;
+    rdfs:seeAlso aski:FlatLibrariesMeasuredByLi ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 2.2 Skill Selection
+asd:Section_SkillSelection a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill Selection"@en ;
+    doc:sectionTitle "Skill Selection" ;
+    doc:sectionNumber "2.2" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "The agent choosing which skill of its library to activate for a request. Sources: (Li, 2026) (Agent Skills project, 2025)."@en ;
+    doc:contentText "Skill selection is the agent choosing which skill of its library to activate for a request (Li, 2026). The agent selects a skill by its description (Agent Skills project, 2025). One preprint measured how often the choice from a flat library is correct: above 90% up to about 20 skills, falling to about 20% at 200 (Li, 2026)."@en ;
+    doc:hasParentSection asd:Section_SkillLibraryAndSelection ;
+    dcterms:source ask:SkillSelection ;
+    dcterms:source "Domain class Skill Selection of the Stage 2 ontology; (Li, 2026) (Agent Skills project, 2025)" ;
+    prov:wasDerivedFrom ask:SkillSelection ;
+    dcterms:references ex:Pub_li_2026 , ex:Pub_agentskills_spec ;
+    rdfs:seeAlso aski:SelectionAccuracyMeasuredByLi ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 2.3 Hierarchical Skill Routing
+asd:Section_HierarchicalSkillRouting a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Hierarchical Skill Routing"@en ;
+    doc:sectionTitle "Hierarchical Skill Routing" ;
+    doc:sectionNumber "2.3" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "Routing a request through a hierarchy of skills, which recovers part of the selection accuracy lost in a large flat library. Sources: (Li, 2026)."@en ;
+    doc:contentText "Hierarchical skill routing sends a request through a hierarchy of skills and recovers part of the selection accuracy lost in a large flat library (Li, 2026). At 60 skills or more it recovers 37 to 40 points for a small model and 9 to 10 for a larger one (Li, 2026). The result is from one unreviewed preprint by one author."@en ;
+    doc:hasParentSection asd:Section_SkillLibraryAndSelection ;
+    dcterms:source ask:HierarchicalSkillRouting ;
+    dcterms:source "Domain class Hierarchical Skill Routing of the Stage 2 ontology; (Li, 2026)" ;
+    prov:wasDerivedFrom ask:HierarchicalSkillRouting ;
+    dcterms:references ex:Pub_li_2026 ;
+    rdfs:seeAlso aski:HierarchicalRoutingMeasuredByLi ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 2.4 Skill Shadowing
+asd:Section_SkillShadowing a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill Shadowing"@en ;
+    doc:sectionTitle "Skill Shadowing" ;
+    doc:sectionNumber "2.4" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A skill of the library being selected in place of the right one, the effect of which grows with the size of the library; semantic confusability is one cause of it. Sources: (Song and Wei, 2026) (Mareasw, 2026)."@en ;
+    doc:contentText "Skill shadowing is a skill of the library being selected in place of the right one (Song and Wei, 2026). A workshop paper reports it as the main reason why performance degrades as a skill library grows: the effect grows with the size of the library, while the cost of the extra context stays small (Song and Wei, 2026). The inventory of this research records semantic confusability as one cause of it.\n\nAn open-source compiler of skills into OWL audits its graph for shadowed skills (Mareasw, 2026)."@en ;
+    doc:hasParentSection asd:Section_SkillLibraryAndSelection ;
+    dcterms:source ask:SkillShadowing ;
+    dcterms:source "Domain class Skill Shadowing of the Stage 2 ontology; (Song and Wei, 2026) (Mareasw, 2026)" ;
+    prov:wasDerivedFrom ask:SkillShadowing ;
+    dcterms:references ex:Pub_song_wei_2026 , ex:Pub_ontoskills ;
+    rdfs:seeAlso aski:ShadowingReportedBySongAndWei ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 2.5 Semantic Confusability
+asd:Section_SemanticConfusability a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Semantic Confusability"@en ;
+    doc:sectionTitle "Semantic Confusability" ;
+    doc:sectionNumber "2.5" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "Two or more skills whose descriptions are close enough in meaning that the agent selects the wrong one. Sources: (Li, 2026)."@en ;
+    doc:contentText "Semantic confusability is the state of two or more skills whose descriptions are close enough in meaning that the agent selects the wrong one (Li, 2026). In one preprint, two confusable competitors per skill cost 17 to 63% at only 20 skills (Li, 2026).\n\nIn this research's own reading with the variant algebra, confusability is a relation between skills: two confusable skills that must not be offered together need at most one, a point that the exclusive operator leaves open."@en ;
+    doc:hasParentSection asd:Section_SkillLibraryAndSelection ;
+    dcterms:source ask:SemanticConfusability ;
+    dcterms:source "Domain class Semantic Confusability of the Stage 2 ontology; (Li, 2026)" ;
+    prov:wasDerivedFrom ask:SemanticConfusability ;
+    dcterms:references ex:Pub_li_2026 ;
+    rdfs:seeAlso aski:TwoConfusableCompetitorsPerSkill ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 2.6 Skill Registry
+asd:Section_SkillRegistry a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill Registry"@en ;
+    doc:sectionTitle "Skill Registry" ;
+    doc:sectionNumber "2.6" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A public place where third-party skills are indexed, searched and installed. Sources: (Liu et al., 2026b) (Liu et al., 2026a)."@en ;
+    doc:contentText "A skill registry is a public place where third-party skills are indexed, searched and installed (Liu et al., 2026b). One preprint verified 98,380 skills from two community registries and confirmed 157 of them as malicious (Liu et al., 2026b); another analysed 31,132 public skills and found at least one vulnerability in 26.1% of them (Liu et al., 2026a). The definition is wider than its source record, which speaks of two community registries.\n\nThis research recommends taking no skill from a public registry (Liu et al., 2026a) (Liu et al., 2026b)."@en ;
+    doc:hasParentSection asd:Section_SkillLibraryAndSelection ;
+    dcterms:source ask:SkillRegistry ;
+    dcterms:source "Domain class Skill Registry of the Stage 2 ontology; (Liu et al., 2026b) (Liu et al., 2026a)" ;
+    prov:wasDerivedFrom ask:SkillRegistry ;
+    dcterms:references ex:Pub_liu_malicious_2026 , ex:Pub_liu_vuln_2026 ;
+    rdfs:seeAlso aski:TwoCommunityRegistriesStudied ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H1 3 Agent Architecture and Its Cost
+asd:Section_AgentArchitectureAndItsCost a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Agent Architecture and Its Cost"@en ;
+    doc:sectionTitle "Agent Architecture and Its Cost" ;
+    doc:sectionNumber "3" ;
+    doc:hierarchyLevel 1 ;
+    skos:definition "The ways of arranging one or more agents to do work, the turning of one arrangement into another, the measures of what an arrangement costs and the kinds of task on which the arrangements were compared. Sources: (Zhang and Murag, 2025) (Kim et al., 2025) (Nandi et al., 2026) (Li, 2026) (Anthropic, 2025)."@en ;
+    doc:contentText "This section covers the ways of arranging one or more agents to do work, the turning of one arrangement into another, the measures of what an arrangement costs and the kinds of task on which the arrangements were compared. In the ontology a general-purpose agent is specialised by the skills it loads; coordination overhead is incurred by a multi-agent system and the token multiplier is measured against the single agent; performance on a parallelizable task improved under a multi-agent system and on a sequential reasoning task degraded under one; and multi-agent compilation compiles a multi-agent system and yields a skill library (Zhang and Murag, 2025) (Kim et al., 2025) (Nandi et al., 2026) (Li, 2026).\n\nFewer agents cost less. A production research system used about 15 times the tokens of a chat where a single agent used about 4 times (Anthropic, 2025); in a controlled study every coordinated arm, the skill-augmented arm included, spent 1.4 to 4.7 times the tokens and 2.6 to 5.8 times the latency of the single agent for gains that were usually small and rarely significant (Nandi et al., 2026); on three reasoning benchmarks, compiling a multi-agent system into one agent with skills kept accuracy within a few points while using about 54% fewer tokens and half the latency (Li, 2026); and on tasks whose steps depend on each other every multi-agent variant tested degraded performance by 39 to 70% (Kim et al., 2025).\n\nThe same sources do not say never build a multi-agent system: coordination improved a parallelizable task by 80.9% (Kim et al., 2025), and a lead agent with parallel subagents beat a single agent by 90.2% on an internal evaluation of breadth-first research questions (Anthropic, 2025). This research recommends building skills before agents. A new agent or agentic system is justified by parallel independent parts (Kim et al., 2025) (Anthropic, 2025) or, in this research's own reading, by a context that must stay separate or by independence of judgement, such as a reviewer that did not see the work. A new domain is not a reason for a new agent; it is a reason for a skill. Otherwise the plain general agent is the default, which neither skills nor more agents reliably beat in the one controlled study (Nandi et al., 2026)."@en ;
+    dcterms:source ask:AgentArchitectureAndItsCost ;
+    dcterms:source "Domain class Agent Architecture and Its Cost of the Stage 2 ontology; (Zhang and Murag, 2025) (Kim et al., 2025) (Nandi et al., 2026) (Li, 2026) (Anthropic, 2025)" ;
+    prov:wasDerivedFrom ask:AgentArchitectureAndItsCost ;
+    dcterms:references ex:Pub_zhang_murag_2025 , ex:Pub_kim_2025 , ex:Pub_nandi_2026 , ex:Pub_li_2026 , ex:Pub_anthropic_multiagent_2025 ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 3.1 Agent Design
+asd:Section_AgentDesign a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Agent Design"@en ;
+    doc:sectionTitle "Agent Design" ;
+    doc:sectionNumber "3.1" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A way of arranging one or more agents to do work: one general-purpose agent specialised by skills, one agent doing every step, or several agents under a coordination structure. Sources: (Zhang and Murag, 2025) (Kim et al., 2025) (Anthropic, 2025) (Nandi et al., 2026)."@en ;
+    doc:contentText "An agent design is a way of arranging one or more agents to do work: one general-purpose agent specialised by skills, one agent doing every step, or several agents under a coordination structure (Zhang and Murag, 2025) (Kim et al., 2025) (Anthropic, 2025). It is a grouping class of the ontology, not a concept of the research inventory.\n\nIn one controlled study, implementation quality outweighed the choice of architecture: one multi-agent implementation lost to the single agent, and its targeted redesign was the only arm to beat the single agent significantly, at 75.6% (Nandi et al., 2026)."@en ;
+    doc:hasParentSection asd:Section_AgentArchitectureAndItsCost ;
+    dcterms:source ask:AgentDesign ;
+    dcterms:source "Domain class Agent Design of the Stage 2 ontology; (Zhang and Murag, 2025) (Kim et al., 2025) (Anthropic, 2025) (Nandi et al., 2026)" ;
+    prov:wasDerivedFrom ask:AgentDesign ;
+    dcterms:references ex:Pub_zhang_murag_2025 , ex:Pub_kim_2025 , ex:Pub_anthropic_multiagent_2025 , ex:Pub_nandi_2026 ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H3 3.1.1 General-Purpose Agent
+asd:Section_GeneralPurposeAgent a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "General-Purpose Agent"@en ;
+    doc:sectionTitle "General-Purpose Agent" ;
+    doc:sectionNumber "3.1.1" ;
+    doc:hierarchyLevel 3 ;
+    skos:definition "One agent runtime shared across domains, specialised at run time by the skills it loads rather than by rebuilding it. Sources: (Zhang and Murag, 2025)."@en ;
+    doc:contentText "A general-purpose agent is one agent runtime shared across domains, specialised at run time by the skills it loads rather than by rebuilding it (Zhang and Murag, 2025). The argument of the talk is that agents increasingly share one general foundation and that what they lack is expertise, not intelligence; domain expertise is packaged as reusable folders of instructions, scripts and assets that the agent loads, in place of rebuilding an agent for each domain (Zhang and Murag, 2025). The source is a conference talk by the vendor of the mechanism, not reviewed.\n\nIn this research's own reading with the variant algebra, one general agent plus a skill library is a product line, and an agent for a purpose is a variant of it."@en ;
+    doc:hasParentSection asd:Section_AgentDesign ;
+    dcterms:source ask:GeneralPurposeAgent ;
+    dcterms:source "Domain class General-Purpose Agent of the Stage 2 ontology; (Zhang and Murag, 2025)" ;
+    prov:wasDerivedFrom ask:GeneralPurposeAgent ;
+    dcterms:references ex:Pub_zhang_murag_2025 ;
+    rdfs:seeAlso aski:GeneralAgentOfTheTalk ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H3 3.1.2 Single-Agent System
+asd:Section_SingleAgentSystem a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Single-Agent System"@en ;
+    doc:sectionTitle "Single-Agent System" ;
+    doc:sectionNumber "3.1.2" ;
+    doc:hierarchyLevel 3 ;
+    skos:definition "One agent that performs all reasoning and acting steps in sequence with one memory. Sources: (Kim et al., 2025) (Nandi et al., 2026) (Li, 2026)."@en ;
+    doc:contentText "A single-agent system is one agent that performs all reasoning and acting steps in sequence with one memory (Kim et al., 2025). It is the baseline of the comparisons: over 13 enterprise procedures with model, tasks and tools held fixed, every coordinated arm was compared with the single agent (Nandi et al., 2026), and coordination gives diminishing returns once the single agent is already strong (Kim et al., 2025).\n\nOn three reasoning benchmarks, one agent with a skill library kept accuracy within -2.0 to +4.0 points of the multi-agent system it was compiled from (Li, 2026). In the one controlled study the plain single agent is the default that neither skills nor more agents reliably beat (Nandi et al., 2026)."@en ;
+    doc:hasParentSection asd:Section_AgentDesign ;
+    dcterms:source ask:SingleAgentSystem ;
+    dcterms:source "Domain class Single-Agent System of the Stage 2 ontology; (Kim et al., 2025) (Nandi et al., 2026) (Li, 2026)" ;
+    prov:wasDerivedFrom ask:SingleAgentSystem ;
+    dcterms:references ex:Pub_kim_2025 , ex:Pub_nandi_2026 , ex:Pub_li_2026 ;
+    rdfs:seeAlso aski:SingleAgentBaselineOfTheSopEvaluation ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H3 3.1.3 Multi-Agent System
+asd:Section_MultiAgentSystem a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Multi-Agent System"@en ;
+    doc:sectionTitle "Multi-Agent System" ;
+    doc:sectionNumber "3.1.3" ;
+    doc:hierarchyLevel 3 ;
+    skos:definition "Several agents (models using tools in a loop) that work together under some coordination structure. Sources: (Anthropic, 2025) (Kim et al., 2025)."@en ;
+    doc:contentText "A multi-agent system is several agents, each a model using tools in a loop, that work together under some coordination structure (Anthropic, 2025). In a company's report on its own production research system, a lead agent with parallel subagents, each with its own context window, outperformed a single agent by 90.2% on an internal evaluation of breadth-first questions; token use alone explained 80% of the variance in performance, and the subagents condense what they find for the lead agent (Anthropic, 2025). Multi-agent systems use about 15 times the tokens of a chat and are economically viable only where the value of the task pays for it (Anthropic, 2025).\n\nA controlled evaluation of 180 configurations of one single-agent and four multi-agent architectures on four benchmarks found that centralized coordination improved a parallelizable financial task by 80.9% over the single agent, while on sequential reasoning tasks every multi-agent variant degraded performance by 39 to 70% (Kim et al., 2025).\n\nIn this research's own reading, a second agent is justified by independent parts that can run in parallel, which the sources measure (Kim et al., 2025) (Anthropic, 2025), and, as this research's own addition, by a context that must stay separate or by independence of judgement. Our own use of a second agent, an independent reviewer that did not see the work, is of that kind."@en ;
+    doc:hasParentSection asd:Section_AgentDesign ;
+    dcterms:source ask:MultiAgentSystem ;
+    dcterms:source "Domain class Multi-Agent System of the Stage 2 ontology; (Anthropic, 2025) (Kim et al., 2025)" ;
+    prov:wasDerivedFrom ask:MultiAgentSystem ;
+    dcterms:references ex:Pub_anthropic_multiagent_2025 , ex:Pub_kim_2025 ;
+    rdfs:seeAlso aski:AnthropicMultiAgentResearchSystem ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 3.2 Architecture Cost Measure
+asd:Section_ArchitectureCostMeasure a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Architecture Cost Measure"@en ;
+    doc:sectionTitle "Architecture Cost Measure" ;
+    doc:sectionNumber "3.2" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A measure of what an agent architecture spends beyond the work itself, stated against the single agent. Sources: (Kim et al., 2025) (Nandi et al., 2026) (Li, 2026)."@en ;
+    doc:contentText "An architecture cost measure states what an agent architecture spends beyond the work itself, against the single agent. It is a grouping class of the ontology for two measures of the research inventory: coordination overhead (Kim et al., 2025) and the token multiplier (Nandi et al., 2026).\n\nLatency is reported in the same way: every coordinated arm of one controlled study spent 2.6 to 5.8 times the latency of the single agent (Nandi et al., 2026), and compiling a multi-agent system into one agent used 49.5% less latency on average (Li, 2026)."@en ;
+    doc:hasParentSection asd:Section_AgentArchitectureAndItsCost ;
+    dcterms:source ask:ArchitectureCostMeasure ;
+    dcterms:source "Domain class Architecture Cost Measure of the Stage 2 ontology; (Kim et al., 2025) (Nandi et al., 2026) (Li, 2026)" ;
+    prov:wasDerivedFrom ask:ArchitectureCostMeasure ;
+    dcterms:references ex:Pub_kim_2025 , ex:Pub_nandi_2026 , ex:Pub_li_2026 ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H3 3.2.1 Coordination Overhead
+asd:Section_CoordinationOverhead a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Coordination Overhead"@en ;
+    doc:sectionTitle "Coordination Overhead" ;
+    doc:sectionNumber "3.2.1" ;
+    doc:hierarchyLevel 3 ;
+    skos:definition "The tokens and time a multi-agent system spends on communication between its agents rather than on the task. Sources: (Kim et al., 2025)."@en ;
+    doc:contentText "Coordination overhead is the tokens and time a multi-agent system spends on communication between its agents rather than on the task (Kim et al., 2025). Under a fixed budget, tool-heavy tasks suffer most from it, and coordination gives diminishing returns once the single agent is already strong (Kim et al., 2025)."@en ;
+    doc:hasParentSection asd:Section_ArchitectureCostMeasure ;
+    dcterms:source ask:CoordinationOverhead ;
+    dcterms:source "Domain class Coordination Overhead of the Stage 2 ontology; (Kim et al., 2025)" ;
+    prov:wasDerivedFrom ask:CoordinationOverhead ;
+    dcterms:references ex:Pub_kim_2025 ;
+    rdfs:seeAlso aski:CoordinationOverheadOnToolHeavyTasks ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H3 3.2.2 Token Multiplier
+asd:Section_TokenMultiplier a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Token Multiplier"@en ;
+    doc:sectionTitle "Token Multiplier" ;
+    doc:sectionNumber "3.2.2" ;
+    doc:hierarchyLevel 3 ;
+    skos:definition "The ratio of the tokens an architecture spends to those of the single agent on the same work. Sources: (Nandi et al., 2026) (Anthropic, 2025)."@en ;
+    doc:contentText "The token multiplier is the ratio of the tokens an architecture spends to those of the single agent on the same work (Nandi et al., 2026). With model, tasks and tools held fixed over 13 enterprise procedures, every coordinated arm, multi-agent or skill-augmented, spent 1.4 to 4.7 times the tokens of the single agent (Nandi et al., 2026). A company's engineering report gives agents about 4 times the tokens of a chat and multi-agent systems about 15 times (Anthropic, 2025).\n\nSkills are therefore not free, and this research does not adopt the claim that skills make every task cheaper (Nandi et al., 2026)."@en ;
+    doc:hasParentSection asd:Section_ArchitectureCostMeasure ;
+    dcterms:source ask:TokenMultiplier ;
+    dcterms:source "Domain class Token Multiplier of the Stage 2 ontology; (Nandi et al., 2026) (Anthropic, 2025)" ;
+    prov:wasDerivedFrom ask:TokenMultiplier ;
+    dcterms:references ex:Pub_nandi_2026 , ex:Pub_anthropic_multiagent_2025 ;
+    rdfs:seeAlso aski:TokenMultiplierOfTheCoordinatedArms ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 3.3 Task Kind
+asd:Section_TaskKind a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Task Kind"@en ;
+    doc:sectionTitle "Task Kind" ;
+    doc:sectionNumber "3.3" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A kind of task, told apart by whether its parts are independent or depend on each other in order, on which single-agent and multi-agent designs were compared. Sources: (Kim et al., 2025)."@en ;
+    doc:contentText "A task kind tells tasks apart by whether their parts are independent or depend on each other in order. It is a grouping class of the ontology for the two kinds of task on which single-agent and multi-agent designs were compared: the parallelizable task and the sequential reasoning task (Kim et al., 2025). In the ontology, performance on the first improved under a multi-agent system and on the second degraded under one (Kim et al., 2025)."@en ;
+    doc:hasParentSection asd:Section_AgentArchitectureAndItsCost ;
+    dcterms:source ask:TaskKind ;
+    dcterms:source "Domain class Task Kind of the Stage 2 ontology; (Kim et al., 2025)" ;
+    prov:wasDerivedFrom ask:TaskKind ;
+    dcterms:references ex:Pub_kim_2025 ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H3 3.3.1 Parallelizable Task
+asd:Section_ParallelizableTask a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Parallelizable Task"@en ;
+    doc:sectionTitle "Parallelizable Task" ;
+    doc:sectionNumber "3.3.1" ;
+    doc:hierarchyLevel 3 ;
+    skos:definition "A task that divides into independent parts; on the one such task reported, centralized coordination improved performance. Sources: (Kim et al., 2025) (Anthropic, 2025)."@en ;
+    doc:contentText "A parallelizable task divides into independent parts (Kim et al., 2025). On the one such task reported, a financial task, centralized coordination improved performance by 80.9% over the single agent (Kim et al., 2025). In a company's report on breadth-first research questions, subagents work in parallel with their own context windows (Anthropic, 2025). The result on the financial task is from one preprint."@en ;
+    doc:hasParentSection asd:Section_TaskKind ;
+    dcterms:source ask:ParallelizableTask ;
+    dcterms:source "Domain class Parallelizable Task of the Stage 2 ontology; (Kim et al., 2025) (Anthropic, 2025)" ;
+    prov:wasDerivedFrom ask:ParallelizableTask ;
+    dcterms:references ex:Pub_kim_2025 , ex:Pub_anthropic_multiagent_2025 ;
+    rdfs:seeAlso aski:ParallelizableFinancialTask ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H3 3.3.2 Sequential Reasoning Task
+asd:Section_SequentialReasoningTask a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Sequential Reasoning Task"@en ;
+    doc:sectionTitle "Sequential Reasoning Task" ;
+    doc:sectionNumber "3.3.2" ;
+    doc:hierarchyLevel 3 ;
+    skos:definition "A task whose steps depend on each other in order, where every multi-agent variant tested degraded performance. Sources: (Kim et al., 2025)."@en ;
+    doc:contentText "A sequential reasoning task is one whose steps depend on each other in order (Kim et al., 2025). On such tasks every multi-agent variant tested degraded performance by 39 to 70% (Kim et al., 2025). The result is from one preprint."@en ;
+    doc:hasParentSection asd:Section_TaskKind ;
+    dcterms:source ask:SequentialReasoningTask ;
+    dcterms:source "Domain class Sequential Reasoning Task of the Stage 2 ontology; (Kim et al., 2025)" ;
+    prov:wasDerivedFrom ask:SequentialReasoningTask ;
+    dcterms:references ex:Pub_kim_2025 ;
+    rdfs:seeAlso aski:SequentialReasoningTasksOfKim ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 3.4 Multi-Agent Compilation
+asd:Section_MultiAgentCompilation a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Multi-Agent Compilation"@en ;
+    doc:sectionTitle "Multi-Agent Compilation" ;
+    doc:sectionNumber "3.4" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "Turning a multi-agent system into one agent with a skill library, each former agent becoming a skill. Sources: (Li, 2026)."@en ;
+    doc:contentText "Multi-agent compilation turns a multi-agent system into one agent with a skill library, each former agent becoming a skill (Li, 2026). On three reasoning benchmarks it kept accuracy within -2.0 to +4.0 points while using 53.7% fewer tokens and 49.5% less latency on average (Li, 2026). The result is from one unreviewed preprint by one author."@en ;
+    doc:hasParentSection asd:Section_AgentArchitectureAndItsCost ;
+    dcterms:source ask:MultiAgentCompilation ;
+    dcterms:source "Domain class Multi-Agent Compilation of the Stage 2 ontology; (Li, 2026)" ;
+    prov:wasDerivedFrom ask:MultiAgentCompilation ;
+    dcterms:references ex:Pub_li_2026 ;
+    rdfs:seeAlso aski:CompilationOnThreeReasoningBenchmarks ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H1 4 Skill Evaluation
+asd:Section_SkillEvaluation a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill Evaluation"@en ;
+    doc:sectionTitle "Skill Evaluation" ;
+    doc:sectionNumber "4" ;
+    doc:hierarchyLevel 1 ;
+    skos:definition "A way of finding out what a skill adds or costs, or of improving a skill from the results of its runs. Sources: (Li et al., 2026) (Skill-infinity, 2026) (Tank and Nama, 2026)."@en ;
+    doc:contentText "This section covers the ways of finding out what a skill adds or costs and of improving a skill from the results of its runs. In the ontology a paired skill evaluation evaluates a skill by running the same task with and without it (Li et al., 2026), and automatic skill optimisation optimises a skill from the results of its own runs (Skill-infinity, 2026).\n\nThe one peer-reviewed benchmark among the sources finds that curated skills raise the pass rate by 16.4 points on average and that self-generated skills net -1.3 points; its preprint version adds that a smaller model with skills can match a larger one without them (Li et al., 2026). Another preprint finds that average improvement hides the runs that a skill makes worse (Tank and Nama, 2026).\n\nThis research recommends curating skills from our own verified procedure and measuring each one with and without it before it is kept; a skill is added where such a measurement shows that it helps (Li et al., 2026)."@en ;
+    dcterms:source ask:SkillEvaluation ;
+    dcterms:source "Domain class Skill Evaluation of the Stage 2 ontology; (Li et al., 2026) (Skill-infinity, 2026) (Tank and Nama, 2026)" ;
+    prov:wasDerivedFrom ask:SkillEvaluation ;
+    dcterms:references ex:Pub_skillsbench_2026 , ex:Pub_skill_infinity_2026 , ex:Pub_tank_nama_2026 ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 4.1 Paired Skill Evaluation
+asd:Section_PairedSkillEvaluation a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Paired Skill Evaluation"@en ;
+    doc:sectionTitle "Paired Skill Evaluation" ;
+    doc:sectionNumber "4.1" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "Running the same task with and without a skill, with a deterministic verifier, to measure what the skill adds or costs. Sources: (Li et al., 2026) (Tank and Nama, 2026)."@en ;
+    doc:contentText "A paired skill evaluation runs the same task with and without a skill, with a deterministic verifier, to measure what the skill adds or costs (Li et al., 2026). The SkillsBench benchmark does so for 84 tasks in 8 domains, each run with no skills, curated skills and skills the model wrote for itself, on 7 agent and model configurations and 7,326 trajectories (Li et al., 2026). Another preprint, over nearly 6,000 runs, finds that average improvement hides the runs a skill makes worse (Tank and Nama, 2026)."@en ;
+    doc:hasParentSection asd:Section_SkillEvaluation ;
+    dcterms:source ask:PairedSkillEvaluation ;
+    dcterms:source "Domain class Paired Skill Evaluation of the Stage 2 ontology; (Li et al., 2026) (Tank and Nama, 2026)" ;
+    prov:wasDerivedFrom ask:PairedSkillEvaluation ;
+    dcterms:references ex:Pub_skillsbench_2026 , ex:Pub_tank_nama_2026 ;
+    rdfs:seeAlso aski:SkillsBenchPairedRuns ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 4.2 Automatic Skill Optimisation
+asd:Section_AutomaticSkillOptimisation a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Automatic Skill Optimisation"@en ;
+    doc:sectionTitle "Automatic Skill Optimisation" ;
+    doc:sectionNumber "4.2" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A loop that improves a skill from the results of its own runs. Sources: (Skill-infinity, 2026)."@en ;
+    doc:contentText "Automatic skill optimisation is a loop that improves a skill from the results of its own runs (Skill-infinity, 2026). On SkillsBench one such loop reached a 60.7% pass rate against 56.4% for human-curated skills, while skills a model simply wrote for itself, at 42.9%, stayed below the agent with no skill, at 45.5% (Skill-infinity, 2026). The result is from one unreviewed preprint."@en ;
+    doc:hasParentSection asd:Section_SkillEvaluation ;
+    dcterms:source ask:AutomaticSkillOptimisation ;
+    dcterms:source "Domain class Automatic Skill Optimisation of the Stage 2 ontology; (Skill-infinity, 2026)" ;
+    prov:wasDerivedFrom ask:AutomaticSkillOptimisation ;
+    dcterms:references ex:Pub_skill_infinity_2026 ;
+    rdfs:seeAlso aski:SkillInfinityOptimisationLoop ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H1 5 Skill Failure and Security
+asd:Section_SkillFailureAndSecurity a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill Failure and Security"@en ;
+    doc:sectionTitle "Skill Failure and Security" ;
+    doc:sectionNumber "5" ;
+    doc:hierarchyLevel 1 ;
+    skos:definition "A way in which a loaded skill makes a run worse or exposes the system that runs it, and a named cause of such harm. Sources: (Dong et al., 2026) (Tank and Nama, 2026) (Liu et al., 2026a) (Li et al., 2026) (Nandi et al., 2026) (Liu et al., 2026b)."@en ;
+    doc:contentText "This section covers the ways in which a loaded skill makes a run worse or exposes the system that runs it, and the named causes of such harm. In the ontology a skill-induced failure is caused by a skill, and a skill regression is a kind of such failure; verification displacement causes regression; and a skill vulnerability is a weakness in a skill (Dong et al., 2026) (Tank and Nama, 2026) (Liu et al., 2026a).\n\nSkills are not always better. Of 84 benchmark tasks, 18 get worse with a curated skill (Li et al., 2026); degraded skills fall below the baseline with no skill (Nandi et al., 2026); a skill can suppress the checks the agent would otherwise make (Tank and Nama, 2026); and because a skill is reused, a harmful one biases every later run (Dong et al., 2026). On security, 26.1% of 31,132 public skills had at least one vulnerability (Liu et al., 2026a), and 157 confirmed malicious skills were found among 98,380 skills of two registries (Liu et al., 2026b).\n\nThis research recommends taking no skill from a public registry and bundling no script that is not one of our own governed tools (Liu et al., 2026a) (Liu et al., 2026b), and it does not adopt skills that replace the agent's own checks (Tank and Nama, 2026)."@en ;
+    dcterms:source ask:SkillFailureAndSecurity ;
+    dcterms:source "Domain class Skill Failure and Security of the Stage 2 ontology; (Dong et al., 2026) (Tank and Nama, 2026) (Liu et al., 2026a) (Li et al., 2026) (Nandi et al., 2026) (Liu et al., 2026b)" ;
+    prov:wasDerivedFrom ask:SkillFailureAndSecurity ;
+    dcterms:references ex:Pub_dong_2026 , ex:Pub_tank_nama_2026 , ex:Pub_liu_vuln_2026 , ex:Pub_skillsbench_2026 , ex:Pub_nandi_2026 , ex:Pub_liu_malicious_2026 ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 5.1 Skill-Induced Failure
+asd:Section_SkillInducedFailure a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill-Induced Failure"@en ;
+    doc:sectionTitle "Skill-Induced Failure" ;
+    doc:sectionNumber "5.1" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A failure of an agent run that is caused by the skill it loaded; a skill regression is such a failure on a task that passed without the skill. Sources: (Dong et al., 2026)."@en ;
+    doc:contentText "A skill-induced failure is a failure of an agent run that is caused by the skill it loaded (Dong et al., 2026). A loaded skill enters the context and shapes planning, edits, commands, validation and stopping decisions; because a skill is reused, a harmful one biases every later run; and skills can help, harm or waste resources depending on the task and on the content of the skill (Dong et al., 2026). The source is an unreviewed preprint.\n\nA skill regression is such a failure on a task that passed without the skill."@en ;
+    doc:hasParentSection asd:Section_SkillFailureAndSecurity ;
+    dcterms:source ask:SkillInducedFailure ;
+    dcterms:source "Domain class Skill-Induced Failure of the Stage 2 ontology; (Dong et al., 2026)" ;
+    prov:wasDerivedFrom ask:SkillInducedFailure ;
+    dcterms:references ex:Pub_dong_2026 ;
+    rdfs:seeAlso aski:ReusedHarmfulSkillOfDong ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H3 5.1.1 Skill Regression
+asd:Section_SkillRegression a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill Regression"@en ;
+    doc:sectionTitle "Skill Regression" ;
+    doc:sectionNumber "5.1.1" ;
+    doc:hierarchyLevel 3 ;
+    skos:definition "A task that a skill makes worse than it was without the skill. Sources: (Tank and Nama, 2026) (Li et al., 2026)."@en ;
+    doc:contentText "A skill regression is a task that a skill makes worse than it was without the skill (Tank and Nama, 2026). In the SkillsBench benchmark, 18 of 84 tasks get worse with a curated skill (Li et al., 2026). Many regressions are recoverable through better grounding and verification (Tank and Nama, 2026).\n\nThe ontology models a regression as a kind of skill-induced failure, although the research inventory defines it as a task."@en ;
+    doc:hasParentSection asd:Section_SkillInducedFailure ;
+    dcterms:source ask:SkillRegression ;
+    dcterms:source "Domain class Skill Regression of the Stage 2 ontology; (Tank and Nama, 2026) (Li et al., 2026)" ;
+    prov:wasDerivedFrom ask:SkillRegression ;
+    dcterms:references ex:Pub_tank_nama_2026 , ex:Pub_skillsbench_2026 ;
+    rdfs:seeAlso aski:EighteenWorsenedTasksOfSkillsBench ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 5.2 Verification Displacement
+asd:Section_VerificationDisplacement a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Verification Displacement"@en ;
+    doc:sectionTitle "Verification Displacement" ;
+    doc:sectionNumber "5.2" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A procedure in a skill suppressing the checks the agent would otherwise make on its own output. Sources: (Tank and Nama, 2026)."@en ;
+    doc:contentText "Verification displacement is a procedure in a skill suppressing the checks the agent would otherwise make on its own output (Tank and Nama, 2026). One preprint names it, over nearly 6,000 runs, as one cause of the runs that a skill makes worse (Tank and Nama, 2026).\n\nThis research does not adopt skills that replace the agent's own checks (Tank and Nama, 2026)."@en ;
+    doc:hasParentSection asd:Section_SkillFailureAndSecurity ;
+    dcterms:source ask:VerificationDisplacement ;
+    dcterms:source "Domain class Verification Displacement of the Stage 2 ontology; (Tank and Nama, 2026)" ;
+    prov:wasDerivedFrom ask:VerificationDisplacement ;
+    dcterms:references ex:Pub_tank_nama_2026 ;
+    rdfs:seeAlso aski:VerificationDisplacementInTheRegressionTax ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 5.3 Skill Vulnerability
+asd:Section_SkillVulnerability a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill Vulnerability"@en ;
+    doc:sectionTitle "Skill Vulnerability" ;
+    doc:sectionNumber "5.3" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A weakness in a skill that enables prompt injection, data exfiltration, privilege escalation or a supply-chain attack. Sources: (Liu et al., 2026a)."@en ;
+    doc:contentText "A skill vulnerability is a weakness in a skill that enables prompt injection, data exfiltration, privilege escalation or a supply-chain attack (Liu et al., 2026a). Of 31,132 public skills analysed, 26.1% contain at least one vulnerability in 14 patterns of those four kinds, and 5.2% show patterns that suggest malicious intent (Liu et al., 2026a). Skills that bundle executable scripts are 2.12 times more likely to be vulnerable than instruction-only skills (Liu et al., 2026a). The figures are from one unreviewed preprint."@en ;
+    doc:hasParentSection asd:Section_SkillFailureAndSecurity ;
+    dcterms:source ask:SkillVulnerability ;
+    dcterms:source "Domain class Skill Vulnerability of the Stage 2 ontology; (Liu et al., 2026a)" ;
+    prov:wasDerivedFrom ask:SkillVulnerability ;
+    dcterms:references ex:Pub_liu_vuln_2026 ;
+    rdfs:seeAlso aski:DataExfiltrationVulnerability , aski:PrivilegeEscalationVulnerability , aski:PromptInjectionVulnerability , aski:SupplyChainVulnerability ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H1 6 Semantic Structure for Skills
+asd:Section_SemanticStructureForSkills a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Semantic Structure for Skills"@en ;
+    doc:sectionTitle "Semantic Structure for Skills" ;
+    doc:sectionNumber "6" ;
+    doc:hierarchyLevel 1 ;
+    skos:definition "A formal structure laid over skills (a graph, an ontology, a compilation into OWL) so that they are retrieved, organised or checked by their relations and not only by the free text of their descriptions. Sources: (Graph-of-Skills, 2026) (SkillNet, 2026) (Mareasw, 2026) (Agent Skills project, 2025) (Li, 2026) (Song and Wei, 2026) (Liu et al., 2026a)."@en ;
+    doc:contentText "This section covers the formal structures laid over skills, which are a graph, an ontology and a compilation into OWL, so that skills are retrieved, organised or checked by their relations and not only by the free text of their descriptions. In the ontology a skill dependency graph has skills as its nodes (Graph-of-Skills, 2026), a skill ontology organises skills (SkillNet, 2026), and a skill compilation to OWL extracts from the SKILL.md (Mareasw, 2026).\n\nThe standard keeps a skill's meaning in free text (Agent Skills project, 2025), and that is where two studies locate the failures of selection (Li, 2026) (Song and Wei, 2026). The three semantic directions answer it. The third extracts the ontology from text with a language model, so in this research's own reading the formal layer inherits the uncertainty of the extraction; its benefits are claimed by the project (Mareasw, 2026) and were not found measured in a reviewed source.\n\nIn this research's own reading, for a team that already keeps its knowledge ontology-first the direction should be reversed: the ontology is the source and SKILL.md is a rendering generated from it without a model, so nothing is guessed. The rules that the studies point to, which are distinct descriptions (Li, 2026), dependencies between skills (Graph-of-Skills, 2026), a bound on a flat library (Li, 2026) and caution with scripts (Liu et al., 2026a), and, as our own addition, exclusions and a named, verified tool for every script, are shapes that refuse a faulty skill before it is published."@en ;
+    dcterms:source ask:SemanticStructureForSkills ;
+    dcterms:source "Domain class Semantic Structure for Skills of the Stage 2 ontology; (Graph-of-Skills, 2026) (SkillNet, 2026) (Mareasw, 2026) (Agent Skills project, 2025) (Li, 2026) (Song and Wei, 2026) (Liu et al., 2026a)" ;
+    prov:wasDerivedFrom ask:SemanticStructureForSkills ;
+    dcterms:references ex:Pub_gos_2026 , ex:Pub_skillnet_2026 , ex:Pub_ontoskills , ex:Pub_agentskills_spec , ex:Pub_li_2026 , ex:Pub_song_wei_2026 , ex:Pub_liu_vuln_2026 ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 6.1 Skill Dependency Graph
+asd:Section_SkillDependencyGraph a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill Dependency Graph"@en ;
+    doc:sectionTitle "Skill Dependency Graph" ;
+    doc:sectionNumber "6.1" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A directed graph whose nodes are skills and whose edges say which skill another needs first or follows in a workflow. Sources: (Graph-of-Skills, 2026)."@en ;
+    doc:contentText "A skill dependency graph is a directed graph whose nodes are skills and whose edges say which skill another needs first or follows in a workflow (Graph-of-Skills, 2026). In the Graph-of-Skills preprint, made for large skill libraries, a query finds a few seed skills by meaning and then follows the graph to recover the skills that execution needs, because closeness in meaning does not imply that a skill is sufficient to execute (Graph-of-Skills, 2026). The source is an unreviewed preprint whose author list was not read."@en ;
+    doc:hasParentSection asd:Section_SemanticStructureForSkills ;
+    dcterms:source ask:SkillDependencyGraph ;
+    dcterms:source "Domain class Skill Dependency Graph of the Stage 2 ontology; (Graph-of-Skills, 2026)" ;
+    prov:wasDerivedFrom ask:SkillDependencyGraph ;
+    dcterms:references ex:Pub_gos_2026 ;
+    rdfs:seeAlso aski:GraphOfSkills ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 6.2 Skill Ontology
+asd:Section_SkillOntology a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill Ontology"@en ;
+    doc:sectionTitle "Skill Ontology" ;
+    doc:sectionNumber "6.2" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A formal structure that organises skills by taxonomy, by the relations between them and by the packages that hold them. Sources: (SkillNet, 2026)."@en ;
+    doc:contentText "A skill ontology is a formal structure that organises skills by taxonomy, by the relations between them and by the packages that hold them (SkillNet, 2026). The SkillNet preprint describes it in three layers: a taxonomy of skills by category and tag, a graph of relations between skills, and packages that hold skills for release (SkillNet, 2026). The source is an unreviewed preprint whose author list was not read."@en ;
+    doc:hasParentSection asd:Section_SemanticStructureForSkills ;
+    dcterms:source ask:SkillOntology ;
+    dcterms:source "Domain class Skill Ontology of the Stage 2 ontology; (SkillNet, 2026)" ;
+    prov:wasDerivedFrom ask:SkillOntology ;
+    dcterms:references ex:Pub_skillnet_2026 ;
+    rdfs:seeAlso aski:SkillNetOntology ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 6.3 Skill Compilation to OWL
+asd:Section_SkillCompilationToOwl a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Skill Compilation to OWL"@en ;
+    doc:sectionTitle "Skill Compilation to OWL" ;
+    doc:sectionNumber "6.3" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "Extracting the dependencies, inputs, intents and operations of a skill from its text into an OWL ontology that is validated and queried. Sources: (Mareasw, 2026)."@en ;
+    doc:contentText "Skill compilation to OWL extracts the dependencies, inputs, intents and operations of a skill from its text into an OWL ontology that is validated and queried (Mareasw, 2026). The OntoSkills compiler uses a language model to extract them from SKILL.md files into OWL 2 files in Turtle, validates them with SHACL, and lets an agent select skills by SPARQL query in place of reading every file; it also audits the graph for conflicting intents, missing dependencies and shadowed skills (Mareasw, 2026). It is an open-source project without review, and its claims of benefit are its own.\n\nIn this research's own reading, the formal layer inherits the uncertainty of the extraction, and a team that keeps its knowledge ontology-first should reverse the direction: keep the skill in the ontology and generate SKILL.md from it."@en ;
+    doc:hasParentSection asd:Section_SemanticStructureForSkills ;
+    dcterms:source ask:SkillCompilationToOwl ;
+    dcterms:source "Domain class Skill Compilation to OWL of the Stage 2 ontology; (Mareasw, 2026)" ;
+    prov:wasDerivedFrom ask:SkillCompilationToOwl ;
+    dcterms:references ex:Pub_ontoskills ;
+    rdfs:seeAlso aski:OntoSkillsCompiler ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H1 7 Agentic-Systems Vocabulary Term
+asd:Section_AgenticSystemsVocabularyTerm a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Agentic-Systems Vocabulary Term"@en ;
+    doc:sectionTitle "Agentic-Systems Vocabulary Term" ;
+    doc:sectionNumber "7" ;
+    doc:hierarchyLevel 1 ;
+    skos:definition "A term defined by the agentic-systems vocabulary 1.0.0 that the research reads beside the agent skill; that vocabulary has no class for a skill. Sources: (Altunel, 2026a) (Agent Skills project, 2025) (Agentic-systems session, 2026)."@en ;
+    doc:contentText "This section covers the terms of the agentic-systems vocabulary 1.0.0 that the research reads beside the agent skill: capability, tool, operation and earned competence. In that vocabulary a tool implements a capability and an earned competence is a standing in one operation (Altunel, 2026a). The vocabulary has no class for a skill; the word occurs only where a scope note separates a capability from a competency of the backlog framework, which it calls one of 24 closed software-development skills (Altunel, 2026a).\n\nIn this research's own reading, the gap is narrow: one class for the skill, linked to the operations whose procedure it carries, the capability it realises and the tools it may call, with its description and its relations to other skills as links; and it must say how it relates to the competency of the backlog framework, which is a skill of the worker, where an agent skill is a package of procedure. The vocabulary also has practice reuse, the record that an enhancement of an agent applied a best practice published elsewhere (Altunel, 2026a); in this research's own reading it is the nearest existing term to taking over a skill. This research recommends keeping the skill ontology-native: the skill as a class in the agentic-systems vocabulary tied to the operation's contract, SKILL.md generated from it, the rules as shapes (Altunel, 2026a) (Agent Skills project, 2025).\n\nOur own sessions already show both the need and the cure. The handover that each agentic-systems session reads in full is 425 lines, and its newest part lists six points of tool procedure that a session learned only through refusals (Agentic-systems session, 2026). In this research's own reading, the steps of running a lineage with the framework's tools, of the OE ceremony, of a release and of handling an inbox are the first candidates for skills in our ecosystem, each small, each owned by the package whose tools it describes, and each replacing a part of a handover or a discipline that is now read in full. The smallest useful next step is one skill for the procedure of opening and running a lineage with the framework's tools on a consumer register, measured against a session that reads the handover instead."@en ;
+    dcterms:source ask:AgenticSystemsVocabularyTerm ;
+    dcterms:source "Domain class Agentic-Systems Vocabulary Term of the Stage 2 ontology; (Altunel, 2026a) (Agent Skills project, 2025) (Agentic-systems session, 2026)" ;
+    prov:wasDerivedFrom ask:AgenticSystemsVocabularyTerm ;
+    dcterms:references ex:Pub_agsys_vocab_1_0_0 , ex:Pub_agentskills_spec , ex:Pub_agsys_handover_2026 ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 7.1 Capability
+asd:Section_Capability a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Capability"@en ;
+    doc:sectionTitle "Capability" ;
+    doc:sectionNumber "7.1" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A named class of action an agent can perform, independent of the tool that implements it. Sources: (Altunel, 2026a)."@en ;
+    doc:contentText "A capability is a named class of action an agent can perform, independent of the tool that implements it (Altunel, 2026a). A scope note of the vocabulary says that a capability is deliberately not mapped to a competency of the backlog framework, which it calls one of 24 closed software-development skills (Altunel, 2026a).\n\nThis research proposes one class for the skill in the agentic-systems vocabulary, linked to the capability it realises. No such class or link exists in the vocabulary 1.0.0; this is a proposal, not an existing relation."@en ;
+    doc:hasParentSection asd:Section_AgenticSystemsVocabularyTerm ;
+    dcterms:source ask:Capability ;
+    dcterms:source "Domain class Capability of the Stage 2 ontology; (Altunel, 2026a)" ;
+    prov:wasDerivedFrom ask:Capability ;
+    dcterms:references ex:Pub_agsys_vocab_1_0_0 ;
+    rdfs:seeAlso aski:CapabilityTermOfAgenticSystems ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 7.2 Tool
+asd:Section_Tool a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Tool"@en ;
+    doc:sectionTitle "Tool" ;
+    doc:sectionNumber "7.2" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A concrete, invocable implementation of one or more capabilities. Sources: (Altunel, 2026a)."@en ;
+    doc:contentText "A tool is a concrete, invocable implementation of one or more capabilities (Altunel, 2026a).\n\nThis research proposes that a skill be linked to the tools it may call and, as its own addition, that every script of a skill be a named, verified tool. No such link exists in the vocabulary 1.0.0. In this research's own reading, a skill is neither a tool nor an agent."@en ;
+    doc:hasParentSection asd:Section_AgenticSystemsVocabularyTerm ;
+    dcterms:source ask:Tool ;
+    dcterms:source "Domain class Tool of the Stage 2 ontology; (Altunel, 2026a)" ;
+    prov:wasDerivedFrom ask:Tool ;
+    dcterms:references ex:Pub_agsys_vocab_1_0_0 ;
+    rdfs:seeAlso aski:ToolTermOfAgenticSystems ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 7.3 Operation
+asd:Section_Operation a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Operation"@en ;
+    doc:sectionTitle "Operation" ;
+    doc:sectionNumber "7.3" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A unit of work with a declared contract: what it takes, what it gives, what must hold before and after, and the check that proves it worked. Sources: (Altunel, 2026a) (Agent Skills project, 2025)."@en ;
+    doc:contentText "An operation is a unit of work with a declared contract: what it takes, what it gives, what must hold before and after, and the check that proves it worked (Altunel, 2026a). That contract is what the skill standard leaves to prose: the frontmatter of SKILL.md has no dedicated field for inputs, outputs or preconditions (Agent Skills project, 2025).\n\nThis research proposes that a skill be linked to the operations whose procedure it carries. No such link exists in the vocabulary 1.0.0."@en ;
+    doc:hasParentSection asd:Section_AgenticSystemsVocabularyTerm ;
+    dcterms:source ask:Operation ;
+    dcterms:source "Domain class Operation of the Stage 2 ontology; (Altunel, 2026a) (Agent Skills project, 2025)" ;
+    prov:wasDerivedFrom ask:Operation ;
+    dcterms:references ex:Pub_agsys_vocab_1_0_0 , ex:Pub_agentskills_spec ;
+    rdfs:seeAlso aski:OperationTermOfAgenticSystems ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 7.4 Earned Competence
+asd:Section_EarnedCompetence a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Earned Competence"@en ;
+    doc:sectionTitle "Earned Competence" ;
+    doc:sectionNumber "7.4" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A standing of one agent in one operation that rests on recorded experience of that agent in that operation. Sources: (Altunel, 2026a)."@en ;
+    doc:contentText "An earned competence is a standing of one agent in one operation that rests on recorded experience of that agent in that operation (Altunel, 2026a).\n\nIn this research's own reading, earned competence resembles a measured standing of a skill. The vocabulary 1.0.0 states no such relation."@en ;
+    doc:hasParentSection asd:Section_AgenticSystemsVocabularyTerm ;
+    dcterms:source ask:EarnedCompetence ;
+    dcterms:source "Domain class Earned Competence of the Stage 2 ontology; (Altunel, 2026a)" ;
+    prov:wasDerivedFrom ask:EarnedCompetence ;
+    dcterms:references ex:Pub_agsys_vocab_1_0_0 ;
+    rdfs:seeAlso aski:EarnedCompetenceTermOfAgenticSystems ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H1 8 Variant Algebra Term
+asd:Section_VariantAlgebraTerm a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Variant Algebra Term"@en ;
+    doc:sectionTitle "Variant Algebra Term" ;
+    doc:sectionNumber "8" ;
+    doc:hierarchyLevel 1 ;
+    skos:definition "A term defined by the domain vocabulary 6.41.0 of the Variant Algebra Framework (VAF) that the research proposes, as its own unproven reading, for describing sets of skills. Sources: (Altunel, 2026b) (Li, 2026)."@en ;
+    doc:contentText "This section covers the terms of the domain vocabulary 6.41.0 of the Variant Algebra Framework, known as VAF, that the research proposes, as its own unproven reading, for describing sets of skills: feature, variant, variability operator with its dependency and exclusive operators, and domain profile. VAF describes a feature space and the variants that are admissible selections of features; in its vocabulary a variant selects features and a variability operator governs the admissibility of variants (Altunel, 2026b).\n\nWhat follows is this research's own reading; none of the sources read applies a variant or feature algebra to agent skills, and no search was made for one. Read with skills as features, the algebra says precisely what the trend says informally: one general agent plus a skill library is a product line, and an agent for a purpose is a variant, an admissible selection of skills, not a separately built agent. The algebra could then enumerate and count the admissible variants, check a proposed skill set before it is deployed, and keep each variant within the size at which flat selection still worked in the one study that measured it (Li, 2026).\n\nThis research recommends describing an agent's skill set as a variant of a skill feature space with VAF, and test-driving that on one small case before any claim is made for it (Altunel, 2026b). This is a possible contribution of our own and is unproven until it is test-driven."@en ;
+    dcterms:source ask:VariantAlgebraTerm ;
+    dcterms:source "Domain class Variant Algebra Term of the Stage 2 ontology; (Altunel, 2026b) (Li, 2026)" ;
+    prov:wasDerivedFrom ask:VariantAlgebraTerm ;
+    dcterms:references ex:Pub_vaf_vocab_6_41_0 , ex:Pub_li_2026 ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 8.1 Feature
+asd:Section_Feature a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Feature"@en ;
+    doc:sectionTitle "Feature" ;
+    doc:sectionNumber "8.1" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "A unit of a feature space from which variants are composed. Sources: (Altunel, 2026b) (Agent Skills project, 2025)."@en ;
+    doc:contentText "A feature is a unit of a feature space from which variants are composed (Altunel, 2026b).\n\nIn this research's own reading, a skill is read as a feature. Inside a skill the same operators describe its parts: the instructions are mandatory; scripts, reference files and assets are optional (Agent Skills project, 2025). The reading is unproven until it is test-driven."@en ;
+    doc:hasParentSection asd:Section_VariantAlgebraTerm ;
+    dcterms:source ask:Feature ;
+    dcterms:source "Domain class Feature of the Stage 2 ontology; (Altunel, 2026b) (Agent Skills project, 2025)" ;
+    prov:wasDerivedFrom ask:Feature ;
+    dcterms:references ex:Pub_vaf_vocab_6_41_0 , ex:Pub_agentskills_spec ;
+    rdfs:seeAlso aski:FeatureTermOfVaf ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 8.2 Variant
+asd:Section_Variant a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Variant"@en ;
+    doc:sectionTitle "Variant" ;
+    doc:sectionNumber "8.2" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "One valid selection of features produced by applying the operators of the algebra. Sources: (Altunel, 2026b)."@en ;
+    doc:contentText "A variant is one valid selection of features produced by applying the operators of the algebra (Altunel, 2026b).\n\nIn this research's own reading, an agent for a purpose is a variant, an admissible selection of skills from the library of one general agent, not a separately built agent. The reading is unproven until it is test-driven."@en ;
+    doc:hasParentSection asd:Section_VariantAlgebraTerm ;
+    dcterms:source ask:Variant ;
+    dcterms:source "Domain class Variant of the Stage 2 ontology; (Altunel, 2026b)" ;
+    prov:wasDerivedFrom ask:Variant ;
+    dcterms:references ex:Pub_vaf_vocab_6_41_0 ;
+    rdfs:seeAlso aski:VariantTermOfVaf ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 8.3 Variability Operator
+asd:Section_VariabilityOperator a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Variability Operator"@en ;
+    doc:sectionTitle "Variability Operator" ;
+    doc:sectionNumber "8.3" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "An operator that governs which variants are admissible: mandatory, optional, exclusive, or, dependency, repetition. Sources: (Altunel, 2026b)."@en ;
+    doc:contentText "A variability operator governs which variants are admissible; the vocabulary names six: mandatory, optional, exclusive, or, dependency and repetition (Altunel, 2026b). Under the or operator one operand, the other or both appear in a variant, and the vocabulary keeps a separate Boolean exclusive-or of conditions and a composition operator (Altunel, 2026b).\n\nIn this research's own reading, a skill every variant needs is mandatory, one loaded on demand is optional, a skill that needs another is a dependency, and a group of skills of which one is to be chosen is exclusive. The reading is unproven until it is test-driven."@en ;
+    doc:hasParentSection asd:Section_VariantAlgebraTerm ;
+    dcterms:source ask:VariabilityOperator ;
+    dcterms:source "Domain class Variability Operator of the Stage 2 ontology; (Altunel, 2026b)" ;
+    prov:wasDerivedFrom ask:VariabilityOperator ;
+    dcterms:references ex:Pub_vaf_vocab_6_41_0 ;
+    rdfs:seeAlso aski:MandatoryOperatorOfVaf , aski:OptionalOperatorOfVaf , aski:OrOperatorOfVaf , aski:RepetitionOperatorOfVaf ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H3 8.3.1 Dependency Operator
+asd:Section_DependencyOperator a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Dependency Operator"@en ;
+    doc:sectionTitle "Dependency Operator" ;
+    doc:sectionNumber "8.3.1" ;
+    doc:hierarchyLevel 3 ;
+    skos:definition "A variability operator that brings one feature with another: a variant that holds the first holds the second. Sources: (Altunel, 2026b) (Graph-of-Skills, 2026)."@en ;
+    doc:contentText "The dependency operator is a variability operator that brings one feature with another: a variant that holds the first holds the second (Altunel, 2026b).\n\nIn this research's own reading, a skill that needs another skill is a dependency, the relation that one source uses for retrieval (Graph-of-Skills, 2026). The reading is unproven until it is test-driven."@en ;
+    doc:hasParentSection asd:Section_VariabilityOperator ;
+    dcterms:source ask:DependencyOperator ;
+    dcterms:source "Domain class Dependency Operator of the Stage 2 ontology; (Altunel, 2026b) (Graph-of-Skills, 2026)" ;
+    prov:wasDerivedFrom ask:DependencyOperator ;
+    dcterms:references ex:Pub_vaf_vocab_6_41_0 , ex:Pub_gos_2026 ;
+    rdfs:seeAlso aski:DependencyOperatorOfVaf ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H3 8.3.2 Exclusive Operator
+asd:Section_ExclusiveOperator a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Exclusive Operator"@en ;
+    doc:sectionTitle "Exclusive Operator" ;
+    doc:sectionNumber "8.3.2" ;
+    doc:hierarchyLevel 3 ;
+    skos:definition "A variability operator under which exactly one of its operands appears in a variant. Sources: (Altunel, 2026b) (Li, 2026)."@en ;
+    doc:contentText "The exclusive operator is a variability operator under which exactly one of its operands appears in a variant (Altunel, 2026b).\n\nIn this research's own reading, a group of skills of which one is to be chosen is exclusive, and confusability is the relation that one study measures (Li, 2026). One point is open: two confusable skills that must not be offered together need at most one, where the exclusive operator says exactly one; whether that is written as an optional exclusive choice is left to the test drive."@en ;
+    doc:hasParentSection asd:Section_VariabilityOperator ;
+    dcterms:source ask:ExclusiveOperator ;
+    dcterms:source "Domain class Exclusive Operator of the Stage 2 ontology; (Altunel, 2026b) (Li, 2026)" ;
+    prov:wasDerivedFrom ask:ExclusiveOperator ;
+    dcterms:references ex:Pub_vaf_vocab_6_41_0 , ex:Pub_li_2026 ;
+    rdfs:seeAlso aski:ExclusiveOperatorOfVaf ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
+
+# H2 8.4 Domain Profile
+asd:Section_DomainProfile a doc:TaxonomicSection , owl:NamedIndividual ;
+    rdfs:label "Domain Profile"@en ;
+    doc:sectionTitle "Domain Profile" ;
+    doc:sectionNumber "8.4" ;
+    doc:hierarchyLevel 2 ;
+    skos:definition "The declaration of a domain in which the variant algebra is used. Sources: (Altunel, 2026b)."@en ;
+    doc:contentText "A domain profile is the declaration of a domain in which the variant algebra is used (Altunel, 2026b).\n\nA domain profile for agent skills would declare skills as a domain in which the algebra is used. None exists; this research names the class only."@en ;
+    doc:hasParentSection asd:Section_VariantAlgebraTerm ;
+    dcterms:source ask:DomainProfile ;
+    dcterms:source "Domain class Domain Profile of the Stage 2 ontology; (Altunel, 2026b)" ;
+    prov:wasDerivedFrom ask:DomainProfile ;
+    dcterms:references ex:Pub_vaf_vocab_6_41_0 ;
+    rdfs:seeAlso aski:DomainProfileTermOfVaf ;
+    dcterms:isPartOf <http://example.org/rdodi/agent-skills/document> .
