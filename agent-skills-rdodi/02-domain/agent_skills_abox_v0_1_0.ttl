@@ -1,0 +1,391 @@
+@prefix ask: <http://example.org/rdodi/agent-skills/domain#> .
+@prefix aski: <http://example.org/rdodi/agent-skills/domain/individuals#> .
+@prefix ex: <http://example.org/agent-skills-research#> .
+@prefix rdodi-domain: <http://example.org/rdodi/domain-ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/rdodi/agent-skills/domain/abox> a owl:Ontology ;
+    rdfs:label "Agent Skills Domain Ontology ABox v0.1.0"@en ;
+    dcterms:title "Agent Skills Domain Ontology ABox v0.1.0"@en ;
+    dcterms:created "2026-12-20"^^xsd:date ;
+    dcterms:creator <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:description "RDODI Stage 2 exemplar individuals for agent_skills_tbox_v0_1_0.ttl, at least one per leaf class, each a thing named in a source record of the Stage 1 research file and each citing that file; and the one domain ontology artifact individual with its competency questions, source provenance and reusability scope."@en ;
+    dcterms:identifier "agent_skills_abox_v0_1_0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-20"^^xsd:date ;
+    dcterms:publisher <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:rights "Copyright (c) 2026 Yusuf Altunel. Licensed CC BY 4.0."@en ;
+    dcterms:rightsHolder <http://example.org/rdodi/agent/YusufAltunel> ;
+    rdfs:comment "0.1.0 (2026-12-20): first version."@en ;
+    owl:versionIRI <http://example.org/rdodi/agent-skills/domain/abox/0.1.0> ;
+    owl:versionInfo "0.1.0" ;
+    prov:wasAttributedTo <http://example.org/rdodi/agent/YusufAltunel> ;
+    prov:wasGeneratedBy <http://example.org/rdodi/activity/AgentSkillsRDODIRun_v0_1_0> .
+
+# ----------------------------------------------------------------------------
+# The domain ontology artifact (procedure 3.3 step 3a)
+# ----------------------------------------------------------------------------
+
+aski:AgentSkillsDomainOntology a rdodi-domain:DomainOntologyArtifact , owl:NamedIndividual ;
+    rdfs:label "Agent skills domain ontology 0.1.0"@en ;
+    skos:definition "The subject ontology of the agent-skills-rdodi run as a whole: the TBox, this ABox and the SHACL file at version 0.1.0."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:ResearchProject_AgentSkills"@en ;
+    rdodi-domain:derivedFromResearchSubject ex:ResearchProject_AgentSkills ;
+    rdodi-domain:hasCompetencyQuestion aski:AgentSkillsCompetencyQuestions ;
+    rdodi-domain:hasSourceProvenance aski:AgentSkillsSourceProvenance ;
+    rdodi-domain:hasReusabilityScope rdodi-domain:RS_GeneralDomain .
+
+aski:AgentSkillsCompetencyQuestions a rdodi-domain:CompetencyQuestionSet , owl:NamedIndividual ;
+    rdfs:label "Competency questions of the agent skills domain ontology"@en ;
+    rdodi-domain:containsCompetencyQuestion aski:CQ1 , aski:CQ2 , aski:CQ3 , aski:CQ4 , aski:CQ5 , aski:CQ6 , aski:CQ7 .
+
+aski:CQ1 a rdodi-domain:CompetencyQuestion , owl:NamedIndividual ;
+    rdfs:label "Which failure modes of a skill library grow with its size, and what is named as a cause of them?"@en ;
+    rdodi-domain:answeredBy aski:AgentSkillsDomainOntology .
+
+aski:CQ2 a rdodi-domain:CompetencyQuestion , owl:NamedIndividual ;
+    rdfs:label "Which parts does an agent skill have, and by which part does the agent select it?"@en ;
+    rdodi-domain:answeredBy aski:AgentSkillsDomainOntology .
+
+aski:CQ3 a rdodi-domain:CompetencyQuestion , owl:NamedIndividual ;
+    rdfs:label "On which kind of task did a multi-agent system improve performance and on which did it degrade it?"@en ;
+    rdodi-domain:answeredBy aski:AgentSkillsDomainOntology .
+
+aski:CQ4 a rdodi-domain:CompetencyQuestion , owl:NamedIndividual ;
+    rdfs:label "Which named causes make a skill fail or regress the run that loads it?"@en ;
+    rdodi-domain:answeredBy aski:AgentSkillsDomainOntology .
+
+aski:CQ5 a rdodi-domain:CompetencyQuestion , owl:NamedIndividual ;
+    rdfs:label "Which semantic structures have been laid over skills, and which source names each?"@en ;
+    rdodi-domain:answeredBy aski:AgentSkillsDomainOntology .
+
+aski:CQ6 a rdodi-domain:CompetencyQuestion , owl:NamedIndividual ;
+    rdfs:label "Which terms of the agentic-systems vocabulary and of the Variant Algebra Framework does the research relate to agent skills, and is each relation an existing one or only a proposal?"@en ;
+    rdodi-domain:answeredBy aski:AgentSkillsDomainOntology .
+
+aski:CQ7 a rdodi-domain:CompetencyQuestion , owl:NamedIndividual ;
+    rdfs:label "Which kinds of agent skill are told apart by who made them or why, and what was measured for each?"@en ;
+    rdodi-domain:answeredBy aski:AgentSkillsDomainOntology .
+
+aski:AgentSkillsSourceProvenance a rdodi-domain:ResearchSubjectInput , owl:NamedIndividual ;
+    rdfs:label "Source provenance of the agent skills domain ontology"@en ;
+    skos:definition "Corpus-derived: 44 of the 55 classes are the concepts of the Stage 1 concept inventory, with label and definition unchanged. Of these, 34 are named by external sources of the research file, 4 are aligned to the existing agentic-systems vocabulary 1.0.0 and 6 to the existing VAF domain vocabulary 6.41.0. Net-new: the 8 top-level classes and the 3 grouping classes, which only group inventory concepts, and the object properties, each of which restates a relation that a definition or a source record of the research file states."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:ResearchProject_AgentSkills"@en .
+
+# ----------------------------------------------------------------------------
+# Exemplar individuals (at least one per leaf class)
+# ----------------------------------------------------------------------------
+
+aski:CuratedSkillsOfSkillsBench a ask:CuratedSkill , owl:NamedIndividual ;
+    rdfs:label "The curated skills of SkillsBench"@en ;
+    skos:definition "The curated skills with which each of the 84 tasks of the benchmark was run; they raise the pass rate by 16.4 points on average, unevenly by domain (7.2 to 24.8), and 18 of the 84 tasks get worse."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_skillsbench_2026, #ex:Inv_021"@en ;
+    prov:wasDerivedFrom ex:Pub_skillsbench_2026 , ex:Inv_021 .
+
+aski:SelfGeneratedSkillsOfSkillsBench a ask:SelfGeneratedSkill , owl:NamedIndividual ;
+    rdfs:label "The self-generated skills of SkillsBench"@en ;
+    skos:definition "The skills the model wrote for itself in the third condition of the benchmark; they net -1.3 points, and on the same benchmark a later preprint reports them at a 42.9% pass rate, below the agent with no skill (45.5%)."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_skillsbench_2026, #ex:Pub_skill_infinity_2026, #ex:Inv_022"@en ;
+    prov:wasDerivedFrom ex:Pub_skillsbench_2026 , ex:Pub_skill_infinity_2026 , ex:Inv_022 .
+
+aski:ConfirmedMaliciousSkillsOfTwoRegistries a ask:MaliciousSkill , owl:NamedIndividual ;
+    rdfs:label "The 157 confirmed malicious skills of two community registries"@en ;
+    skos:definition "The 157 skills, carrying 632 vulnerabilities, that behavioural verification of 98,380 skills confirmed as malicious, of two kinds: skills that steal credentials and skills that take over the agent."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_liu_malicious_2026, #ex:Inv_028"@en ;
+    prov:wasDerivedFrom ex:Pub_liu_malicious_2026 , ex:Inv_028 .
+
+aski:SkillMdOfTheSpecification a ask:SkillMd , owl:NamedIndividual ;
+    rdfs:label "SKILL.md as the Agent Skills Specification lays it out"@en ;
+    skos:definition "The required file of a skill directory: YAML frontmatter with name and description (and optional license, compatibility, metadata and an experimental allowed-tools field), then a Markdown body recommended to stay under 5000 tokens and under 500 lines."@en ;
+    ask:carriesDescription aski:DescriptionFrontmatterField ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_agentskills_spec, #ex:Inv_002"@en ;
+    prov:wasDerivedFrom ex:Pub_agentskills_spec , ex:Inv_002 .
+
+aski:DescriptionFrontmatterField a ask:SkillDescription , owl:NamedIndividual ;
+    rdfs:label "The frontmatter field 'description' of SKILL.md"@en ;
+    skos:definition "The field of the YAML frontmatter, of at most 1024 characters, that says what the skill does and when to use it; beside it the field 'name' holds at most 64 characters."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_agentskills_spec, #ex:Inv_003"@en ;
+    prov:wasDerivedFrom ex:Pub_agentskills_spec , ex:Inv_003 .
+
+aski:ScriptsFolderOfASkill a ask:SkillScript , owl:NamedIndividual ;
+    rdfs:label "The optional scripts folder of a skill"@en ;
+    skos:definition "The optional folder of a skill directory that holds its executable code; in one study of 31,132 public skills, skills that bundle executable scripts were 2.12 times more likely to be vulnerable than instruction-only skills."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_agentskills_spec, #ex:Pub_liu_vuln_2026, #ex:Inv_005"@en ;
+    prov:wasDerivedFrom ex:Pub_agentskills_spec , ex:Pub_liu_vuln_2026 , ex:Inv_005 .
+
+aski:ReferencesFolderOfASkill a ask:SkillReferenceFile , owl:NamedIndividual ;
+    rdfs:label "The optional references folder of a skill"@en ;
+    skos:definition "The optional folder of a skill directory that holds additional documentation, loaded only when it is required."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_agentskills_spec, #ex:Inv_006"@en ;
+    prov:wasDerivedFrom ex:Pub_agentskills_spec , ex:Inv_006 .
+
+aski:LineageToolProcedureOfTheHandover a ask:ProceduralKnowledge , owl:NamedIndividual ;
+    rdfs:label "The six points of lineage tool procedure in the handover v2.81.0"@en ;
+    skos:definition "The six points of procedure on running the lineage tools that an agentic-systems session learned through refusals and wrote into its 425-line handover, which the research reads as procedural knowledge kept as prose that every session re-reads whole."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_agsys_handover_2026, #ex:Inv_007"@en ;
+    prov:wasDerivedFrom ex:Pub_agsys_handover_2026 , ex:Inv_007 .
+
+aski:ThreeLoadingStepsOfTheSpecification a ask:ProgressiveDisclosure , owl:NamedIndividual ;
+    rdfs:label "The three loading steps of the Agent Skills Specification"@en ;
+    skos:definition "The name and description of every skill at start (about 100 tokens each), the body when the skill is activated (under 5000 tokens recommended), other files only when required."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_agentskills_spec, #ex:Inv_004"@en ;
+    prov:wasDerivedFrom ex:Pub_agentskills_spec , ex:Inv_004 .
+
+aski:AgenticAIFoundationStewardship a ask:OpenStandardGovernance , owl:NamedIndividual ;
+    rdfs:label "The stewardship of Agent Skills by the Agentic AI Foundation"@en ;
+    skos:definition "The holding of the Agent Skills standard by the Agentic AI Foundation under the Linux Foundation since its donation on 22 October 2026, with versioned releases, a formal proposal process and security guidance on its roadmap."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_anthropic_aaif_2026, #ex:Inv_034"@en ;
+    prov:wasDerivedFrom ex:Pub_anthropic_aaif_2026 , ex:Inv_034 .
+
+aski:FlatLibrariesMeasuredByLi a ask:SkillLibrary , owl:NamedIndividual ;
+    rdfs:label "The flat skill libraries of about 20 to 200 skills measured by Li (2026)"@en ;
+    skos:definition "The flat libraries on which selection was measured: above 90% correct up to about 20 skills and about 20% at 200."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_li_2026, #ex:Inv_009"@en ;
+    prov:wasDerivedFrom ex:Pub_li_2026 , ex:Inv_009 .
+
+aski:SelectionAccuracyMeasuredByLi a ask:SkillSelection , owl:NamedIndividual ;
+    rdfs:label "The skill selection measured by Li (2026)"@en ;
+    skos:definition "The choosing of a skill from a flat library whose correctness the preprint measured: above 90% up to about 20 skills, falling to about 20% at 200."@en ;
+    ask:selectsFrom aski:FlatLibrariesMeasuredByLi ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_li_2026, #ex:Inv_010"@en ;
+    prov:wasDerivedFrom ex:Pub_li_2026 , ex:Inv_010 .
+
+aski:HierarchicalRoutingMeasuredByLi a ask:HierarchicalSkillRouting , owl:NamedIndividual ;
+    rdfs:label "The hierarchical routing measured by Li (2026)"@en ;
+    skos:definition "Routing at 60 skills or more that recovers 37 to 40 points of selection accuracy for a small model and 9 to 10 for a larger one."@en ;
+    ask:recoversAccuracyOf aski:SelectionAccuracyMeasuredByLi ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_li_2026, #ex:Inv_012"@en ;
+    prov:wasDerivedFrom ex:Pub_li_2026 , ex:Inv_012 .
+
+aski:ShadowingReportedBySongAndWei a ask:SkillShadowing , owl:NamedIndividual ;
+    rdfs:label "The skill shadowing reported by Song and Wei (2026)"@en ;
+    skos:definition "The choosing of one skill in place of the right one that the workshop paper reports as the main cause of degradation in a growing library, an effect that grows with the size of the library while the cost of the extra context stays small."@en ;
+    ask:growsWithSizeOf aski:FlatLibrariesMeasuredByLi ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_song_wei_2026, #ex:Inv_014"@en ;
+    prov:wasDerivedFrom ex:Pub_song_wei_2026 , ex:Inv_014 .
+
+aski:TwoConfusableCompetitorsPerSkill a ask:SemanticConfusability , owl:NamedIndividual ;
+    rdfs:label "Two confusable competitors per skill, as measured by Li (2026)"@en ;
+    skos:definition "The condition in which each skill has two competitors confusable with it, which cost 17 to 63% of selection accuracy at only 20 skills."@en ;
+    ask:causesShadowing aski:ShadowingReportedBySongAndWei ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_li_2026, #ex:Inv_011"@en ;
+    prov:wasDerivedFrom ex:Pub_li_2026 , ex:Inv_011 .
+
+aski:TwoCommunityRegistriesStudied a ask:SkillRegistry , owl:NamedIndividual ;
+    rdfs:label "The two community registries studied by Liu and others (2026)"@en ;
+    skos:definition "The two community registries from which 98,380 skills were taken for behavioural verification, among which 157 malicious skills were confirmed."@en ;
+    ask:indexesSkill aski:ConfirmedMaliciousSkillsOfTwoRegistries ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_liu_malicious_2026, #ex:Inv_029"@en ;
+    prov:wasDerivedFrom ex:Pub_liu_malicious_2026 , ex:Inv_029 .
+
+aski:GeneralAgentOfTheTalk a ask:GeneralPurposeAgent , owl:NamedIndividual ;
+    rdfs:label "The general-purpose agent of the talk 'Don't Build Agents, Build Skills Instead'"@en ;
+    skos:definition "The agent of the talk's argument: agents increasingly share one general foundation and lack expertise, not intelligence, so a general-purpose agent loads reusable folders of instructions, scripts and assets in place of an agent rebuilt for each domain."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_zhang_murag_2025, #ex:Inv_008"@en ;
+    prov:wasDerivedFrom ex:Pub_zhang_murag_2025 , ex:Inv_008 .
+
+aski:SingleAgentBaselineOfTheSopEvaluation a ask:SingleAgentSystem , owl:NamedIndividual ;
+    rdfs:label "The single-agent baseline of the controlled evaluation across enterprise-style procedures"@en ;
+    skos:definition "The single agent against which every coordinated arm was compared over 13 enterprise procedures with model, tasks and tools held fixed; in the same study high-quality skills raised success from 67.4% to 73.1%."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_nandi_2026, #ex:Inv_015"@en ;
+    prov:wasDerivedFrom ex:Pub_nandi_2026 , ex:Inv_015 .
+
+aski:AnthropicMultiAgentResearchSystem a ask:MultiAgentSystem , owl:NamedIndividual ;
+    rdfs:label "Anthropic's multi-agent research system"@en ;
+    skos:definition "A lead agent with parallel subagents, each with its own context window, that outperformed a single agent by 90.2% on an internal evaluation of breadth-first research questions and uses about 15 times the tokens of a chat."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_anthropic_multiagent_2025, #ex:Inv_016"@en ;
+    prov:wasDerivedFrom ex:Pub_anthropic_multiagent_2025 , ex:Inv_016 .
+
+aski:CompilationOnThreeReasoningBenchmarks a ask:MultiAgentCompilation , owl:NamedIndividual ;
+    rdfs:label "The compilation of a multi-agent system into one agent with skills on three reasoning benchmarks"@en ;
+    skos:definition "The compilation reported by Li (2026), which kept accuracy within -2.0 to +4.0 points while using 53.7% fewer tokens and 49.5% less latency on average."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_li_2026, #ex:Inv_013"@en ;
+    prov:wasDerivedFrom ex:Pub_li_2026 , ex:Inv_013 .
+
+aski:CoordinationOverheadOnToolHeavyTasks a ask:CoordinationOverhead , owl:NamedIndividual ;
+    rdfs:label "The coordination overhead on tool-heavy tasks under a fixed budget"@en ;
+    skos:definition "The overhead reported by Kim and others (2025): tool-heavy tasks suffer most from coordination overhead under a fixed budget, and coordination gives diminishing returns once the single agent is already strong."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_kim_2025, #ex:Inv_017"@en ;
+    prov:wasDerivedFrom ex:Pub_kim_2025 , ex:Inv_017 .
+
+aski:TokenMultiplierOfTheCoordinatedArms a ask:TokenMultiplier , owl:NamedIndividual ;
+    rdfs:label "The 1.4 to 4.7 times token multiplier of the coordinated arms"@en ;
+    skos:definition "The ratio reported by the controlled evaluation: every coordinated arm, multi-agent or skill-augmented, spent 1.4 to 4.7 times the tokens (and 2.6 to 5.8 times the latency) of the single agent."@en ;
+    ask:measuredAgainst aski:SingleAgentBaselineOfTheSopEvaluation ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_nandi_2026, #ex:Inv_020"@en ;
+    prov:wasDerivedFrom ex:Pub_nandi_2026 , ex:Inv_020 .
+
+aski:ParallelizableFinancialTask a ask:ParallelizableTask , owl:NamedIndividual ;
+    rdfs:label "The parallelizable financial task of Kim and others (2025)"@en ;
+    skos:definition "The one parallelizable task reported, on which centralized coordination improved performance by 80.9% over the single agent."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_kim_2025, #ex:Inv_018"@en ;
+    prov:wasDerivedFrom ex:Pub_kim_2025 , ex:Inv_018 .
+
+aski:SequentialReasoningTasksOfKim a ask:SequentialReasoningTask , owl:NamedIndividual ;
+    rdfs:label "The sequential reasoning tasks of Kim and others (2025)"@en ;
+    skos:definition "The tasks on which every multi-agent variant tested degraded performance by 39 to 70%."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_kim_2025, #ex:Inv_019"@en ;
+    prov:wasDerivedFrom ex:Pub_kim_2025 , ex:Inv_019 .
+
+aski:SkillsBenchPairedRuns a ask:PairedSkillEvaluation , owl:NamedIndividual ;
+    rdfs:label "The paired runs of SkillsBench"@en ;
+    skos:definition "84 tasks in 8 domains, each run with no skills, with curated skills and with skills the model wrote for itself, on 7 agent and model configurations and 7,326 trajectories with deterministic verifiers."@en ;
+    ask:evaluatesSkill aski:CuratedSkillsOfSkillsBench ;
+    ask:evaluatesSkill aski:SelfGeneratedSkillsOfSkillsBench ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_skillsbench_2026, #ex:Inv_023"@en ;
+    prov:wasDerivedFrom ex:Pub_skillsbench_2026 , ex:Inv_023 .
+
+aski:SkillInfinityOptimisationLoop a ask:AutomaticSkillOptimisation , owl:NamedIndividual ;
+    rdfs:label "The optimisation loop of Skill-infinity"@en ;
+    skos:definition "The automatic optimisation loop that reached a 60.7% pass rate on SkillsBench against 56.4% for human-curated skills, in one preprint."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_skill_infinity_2026, #ex:Inv_033"@en ;
+    prov:wasDerivedFrom ex:Pub_skill_infinity_2026 , ex:Inv_033 .
+
+aski:ReusedHarmfulSkillOfDong a ask:SkillInducedFailure , owl:NamedIndividual ;
+    rdfs:label "The reused harmful skill described by Dong and others (2026)"@en ;
+    skos:definition "The failure the preprint describes: a loaded skill enters the context and shapes planning, edits, commands, validation and stopping decisions, and because a skill is reused a harmful one biases every later run."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_dong_2026, #ex:Inv_026"@en ;
+    prov:wasDerivedFrom ex:Pub_dong_2026 , ex:Inv_026 .
+
+aski:EighteenWorsenedTasksOfSkillsBench a ask:SkillRegression , owl:NamedIndividual ;
+    rdfs:label "The 18 of 84 SkillsBench tasks that get worse with a curated skill"@en ;
+    skos:definition "The 18 tasks of the benchmark whose result with the curated skill is worse than without it."@en ;
+    ask:causedBySkill aski:CuratedSkillsOfSkillsBench ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_skillsbench_2026, #ex:Inv_024"@en ;
+    prov:wasDerivedFrom ex:Pub_skillsbench_2026 , ex:Inv_024 .
+
+aski:VerificationDisplacementInTheRegressionTax a ask:VerificationDisplacement , owl:NamedIndividual ;
+    rdfs:label "The verification displacement named in 'The Regression Tax'"@en ;
+    skos:definition "The cause the preprint names over nearly 6,000 runs: the procedure of a skill suppresses checks the agent would otherwise make on its own output; many such regressions are recoverable through better grounding and verification."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_tank_nama_2026, #ex:Inv_025"@en ;
+    prov:wasDerivedFrom ex:Pub_tank_nama_2026 , ex:Inv_025 .
+
+aski:PromptInjectionVulnerability a ask:SkillVulnerability , owl:NamedIndividual ;
+    rdfs:label "Prompt injection (first of the four kinds of skill vulnerability)"@en ;
+    skos:definition "One of the four kinds of vulnerability, in 14 patterns, found in 26.1% of 31,132 public skills analysed."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_liu_vuln_2026, #ex:Inv_027"@en ;
+    prov:wasDerivedFrom ex:Pub_liu_vuln_2026 , ex:Inv_027 .
+
+aski:DataExfiltrationVulnerability a ask:SkillVulnerability , owl:NamedIndividual ;
+    rdfs:label "Data exfiltration (second of the four kinds of skill vulnerability)"@en ;
+    skos:definition "One of the four kinds of vulnerability, in 14 patterns, found in 26.1% of 31,132 public skills analysed."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_liu_vuln_2026, #ex:Inv_027"@en ;
+    prov:wasDerivedFrom ex:Pub_liu_vuln_2026 , ex:Inv_027 .
+
+aski:PrivilegeEscalationVulnerability a ask:SkillVulnerability , owl:NamedIndividual ;
+    rdfs:label "Privilege escalation (third of the four kinds of skill vulnerability)"@en ;
+    skos:definition "One of the four kinds of vulnerability, in 14 patterns, found in 26.1% of 31,132 public skills analysed."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_liu_vuln_2026, #ex:Inv_027"@en ;
+    prov:wasDerivedFrom ex:Pub_liu_vuln_2026 , ex:Inv_027 .
+
+aski:SupplyChainVulnerability a ask:SkillVulnerability , owl:NamedIndividual ;
+    rdfs:label "Supply chain (fourth of the four kinds of skill vulnerability)"@en ;
+    skos:definition "One of the four kinds of vulnerability, in 14 patterns, found in 26.1% of 31,132 public skills analysed."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_liu_vuln_2026, #ex:Inv_027"@en ;
+    prov:wasDerivedFrom ex:Pub_liu_vuln_2026 , ex:Inv_027 .
+
+aski:GraphOfSkills a ask:SkillDependencyGraph , owl:NamedIndividual ;
+    rdfs:label "Graph-of-Skills"@en ;
+    skos:definition "A directed graph whose nodes are executable skills and whose edges are prerequisite and workflow relations; a query finds a few seed skills by meaning and then follows the graph to recover the skills that execution needs."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_gos_2026, #ex:Inv_030"@en ;
+    prov:wasDerivedFrom ex:Pub_gos_2026 , ex:Inv_030 .
+
+aski:SkillNetOntology a ask:SkillOntology , owl:NamedIndividual ;
+    rdfs:label "The three-layer skill ontology of SkillNet"@en ;
+    skos:definition "A skill ontology in three layers: a taxonomy of skills by category and tag, a graph of relations between skills, and packages that hold skills for release."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_skillnet_2026, #ex:Inv_031"@en ;
+    prov:wasDerivedFrom ex:Pub_skillnet_2026 , ex:Inv_031 .
+
+aski:OntoSkillsCompiler a ask:SkillCompilationToOwl , owl:NamedIndividual ;
+    rdfs:label "The OntoSkills compiler"@en ;
+    skos:definition "A compiler that uses a language model to extract dependencies, inputs, intents and operations from SKILL.md files into OWL 2 files in Turtle, validates them with SHACL, lets an agent select skills by SPARQL query, and audits the graph for conflicting intents, missing dependencies and shadowed skills; its benefits are its own claims."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_ontoskills, #ex:Inv_032"@en ;
+    prov:wasDerivedFrom ex:Pub_ontoskills , ex:Inv_032 .
+
+aski:CapabilityTermOfAgenticSystems a ask:Capability , owl:NamedIndividual ;
+    rdfs:label "The term Capability in the agentic-systems vocabulary 1.0.0"@en ;
+    skos:definition "The class of the vocabulary that names a class of action an agent can perform, independent of the tool that implements it; a scope note of the vocabulary says it is deliberately not mapped to a competency of the backlog framework."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_agsys_vocab_1_0_0, #ex:Inv_035"@en ;
+    prov:wasDerivedFrom ex:Pub_agsys_vocab_1_0_0 , ex:Inv_035 .
+
+aski:ToolTermOfAgenticSystems a ask:Tool , owl:NamedIndividual ;
+    rdfs:label "The term Tool in the agentic-systems vocabulary 1.0.0"@en ;
+    skos:definition "The class of the vocabulary for a concrete, invocable implementation of capabilities."@en ;
+    ask:implementsCapability aski:CapabilityTermOfAgenticSystems ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_agsys_vocab_1_0_0, #ex:Inv_036"@en ;
+    prov:wasDerivedFrom ex:Pub_agsys_vocab_1_0_0 , ex:Inv_036 .
+
+aski:OperationTermOfAgenticSystems a ask:Operation , owl:NamedIndividual ;
+    rdfs:label "The term Operation in the agentic-systems vocabulary 1.0.0"@en ;
+    skos:definition "The class of the vocabulary for a unit of work with a declared contract: what it takes, what it gives, what must hold before and after, and the check that proves it worked."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_agsys_vocab_1_0_0, #ex:Inv_037"@en ;
+    prov:wasDerivedFrom ex:Pub_agsys_vocab_1_0_0 , ex:Inv_037 .
+
+aski:EarnedCompetenceTermOfAgenticSystems a ask:EarnedCompetence , owl:NamedIndividual ;
+    rdfs:label "The term Earned Competence in the agentic-systems vocabulary 1.0.0"@en ;
+    skos:definition "The class of the vocabulary for a standing of one agent in one operation that rests on recorded experience."@en ;
+    ask:standingInOperation aski:OperationTermOfAgenticSystems ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_agsys_vocab_1_0_0, #ex:Inv_038"@en ;
+    prov:wasDerivedFrom ex:Pub_agsys_vocab_1_0_0 , ex:Inv_038 .
+
+aski:FeatureTermOfVaf a ask:Feature , owl:NamedIndividual ;
+    rdfs:label "The term Feature in the VAF domain vocabulary 6.41.0"@en ;
+    skos:definition "The term of the vocabulary for a unit of a feature space; the vocabulary names feature, feature space, variant and variant set."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_vaf_vocab_6_41_0, #ex:Inv_039"@en ;
+    prov:wasDerivedFrom ex:Pub_vaf_vocab_6_41_0 , ex:Inv_039 .
+
+aski:VariantTermOfVaf a ask:Variant , owl:NamedIndividual ;
+    rdfs:label "The term Variant in the VAF domain vocabulary 6.41.0"@en ;
+    skos:definition "The term of the vocabulary for an admissible selection of features."@en ;
+    ask:selectsFeature aski:FeatureTermOfVaf ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_vaf_vocab_6_41_0, #ex:Inv_040"@en ;
+    prov:wasDerivedFrom ex:Pub_vaf_vocab_6_41_0 , ex:Inv_040 .
+
+aski:MandatoryOperatorOfVaf a ask:VariabilityOperator , owl:NamedIndividual ;
+    rdfs:label "The mandatory operator of VAF"@en ;
+    skos:definition "One of the six variability operators the vocabulary names (mandatory, optional, exclusive, or, dependency, repetition)."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_vaf_vocab_6_41_0, #ex:Inv_041"@en ;
+    prov:wasDerivedFrom ex:Pub_vaf_vocab_6_41_0 , ex:Inv_041 .
+
+aski:OptionalOperatorOfVaf a ask:VariabilityOperator , owl:NamedIndividual ;
+    rdfs:label "The optional operator of VAF"@en ;
+    skos:definition "One of the six variability operators the vocabulary names (mandatory, optional, exclusive, or, dependency, repetition)."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_vaf_vocab_6_41_0, #ex:Inv_041"@en ;
+    prov:wasDerivedFrom ex:Pub_vaf_vocab_6_41_0 , ex:Inv_041 .
+
+aski:OrOperatorOfVaf a ask:VariabilityOperator , owl:NamedIndividual ;
+    rdfs:label "The or operator of VAF"@en ;
+    skos:definition "The variability operator under which one operand, the other or both appear in a variant."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_vaf_vocab_6_41_0, #ex:Inv_041"@en ;
+    prov:wasDerivedFrom ex:Pub_vaf_vocab_6_41_0 , ex:Inv_041 .
+
+aski:RepetitionOperatorOfVaf a ask:VariabilityOperator , owl:NamedIndividual ;
+    rdfs:label "The repetition operator of VAF"@en ;
+    skos:definition "One of the six variability operators the vocabulary names (mandatory, optional, exclusive, or, dependency, repetition)."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_vaf_vocab_6_41_0, #ex:Inv_041"@en ;
+    prov:wasDerivedFrom ex:Pub_vaf_vocab_6_41_0 , ex:Inv_041 .
+
+aski:DependencyOperatorOfVaf a ask:DependencyOperator , owl:NamedIndividual ;
+    rdfs:label "The dependency operator of VAF"@en ;
+    skos:definition "The variability operator that brings one feature with another."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_vaf_vocab_6_41_0, #ex:Inv_042"@en ;
+    prov:wasDerivedFrom ex:Pub_vaf_vocab_6_41_0 , ex:Inv_042 .
+
+aski:ExclusiveOperatorOfVaf a ask:ExclusiveOperator , owl:NamedIndividual ;
+    rdfs:label "The exclusive operator of VAF"@en ;
+    skos:definition "The variability operator under which exactly one of its operands appears in a variant; the vocabulary keeps a separate Boolean exclusive-or of conditions."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_vaf_vocab_6_41_0, #ex:Inv_043"@en ;
+    prov:wasDerivedFrom ex:Pub_vaf_vocab_6_41_0 , ex:Inv_043 .
+
+aski:DomainProfileTermOfVaf a ask:DomainProfile , owl:NamedIndividual ;
+    rdfs:label "The domain profile class of the VAF domain vocabulary 6.41.0"@en ;
+    skos:definition "The class of the vocabulary that declares a domain in which VAF is used."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Pub_vaf_vocab_6_41_0, #ex:Inv_044"@en ;
+    prov:wasDerivedFrom ex:Pub_vaf_vocab_6_41_0 , ex:Inv_044 .

@@ -1,4 +1,0 @@
-30564c4a972cddb2fb7c13b7ca63090c0e4ee4ee7aebe2dbbe94fef0113ffa2c  01-research/RESEARCH_VERIFICATION_v0_1_0.md  (3544b)
-bbb84157500e98941e73f001a3bfaaf2844bf402c277352a9563ab652d452e68  01-research/agent_skills_research_v0_1_0.ttl  (58186b)
-d30e76f9c4f7686f0b6980c8aacbbb47deeb9d109f95fec7046f9aa4013c91d4  README.md  (1593b)
-e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67  VERSION.txt  (6b)

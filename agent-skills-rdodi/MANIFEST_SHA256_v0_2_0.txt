@@ -1,0 +1,8 @@
+30564c4a972cddb2fb7c13b7ca63090c0e4ee4ee7aebe2dbbe94fef0113ffa2c  01-research/RESEARCH_VERIFICATION_v0_1_0.md  (3544b)
+bbb84157500e98941e73f001a3bfaaf2844bf402c277352a9563ab652d452e68  01-research/agent_skills_research_v0_1_0.ttl  (58186b)
+96a1b73767ea95d892a4fe06fadf184d9c3d68b1eb93ea491f2fc97427865f0b  02-domain/DOMAIN_VERIFICATION_v0_1_0.md  (2473b)
+6a71952c0501edba45fbf4409b13f262c7616c16e9e1961d011bb7939920967d  02-domain/agent_skills_abox_v0_1_0.ttl  (31441b)
+3f8f0a6792e37b46178862bfaf58c09f3237c432f2ae699219dc7c51917f191b  02-domain/agent_skills_shacl_v0_1_0.ttl  (8362b)
+d5a388d1569295b10c55eddc46da508ebc4142a0b0944b17a971ed9bb348980a  02-domain/agent_skills_tbox_v0_1_0.ttl  (44098b)
+d30e76f9c4f7686f0b6980c8aacbbb47deeb9d109f95fec7046f9aa4013c91d4  README.md  (1593b)
+1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9  VERSION.txt  (6b)

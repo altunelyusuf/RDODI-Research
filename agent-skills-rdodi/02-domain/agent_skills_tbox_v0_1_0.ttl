@@ -1,0 +1,740 @@
+@prefix ask: <http://example.org/rdodi/agent-skills/domain#> .
+@prefix aski: <http://example.org/rdodi/agent-skills/domain/individuals#> .
+@prefix ex: <http://example.org/agent-skills-research#> .
+@prefix rdodi-domain: <http://example.org/rdodi/domain-ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================================
+# RDODI Stage 2 - Domain Ontology TBox (subject-specific)
+# Subject: agent-skills-rdodi
+# Input: Stage 1 concept inventory (44 concepts, agent_skills_research_v0_1_0.ttl)
+# This is a SUBJECT ontology, distinct from RDODI's generic domain-ontology
+# methodology vocabulary (rdodi-domain:*).
+# ============================================================================
+
+<http://example.org/rdodi/agent-skills/domain> a owl:Ontology ;
+    rdfs:label "Agent Skills Domain Ontology TBox v0.1.0"@en ;
+    dcterms:title "Agent Skills Domain Ontology TBox v0.1.0"@en ;
+    dcterms:created "2026-12-20"^^xsd:date ;
+    dcterms:creator <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:description "RDODI Stage 2 subject taxonomy for the agent-skills-rdodi run: 8 top-level classes, 3 grouping classes and the 44 concepts of the Stage 1 concept inventory as classes, with the object properties for the relations that the research file states."@en ;
+    dcterms:identifier "agent_skills_tbox_v0_1_0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-20"^^xsd:date ;
+    dcterms:publisher <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:rights "Copyright (c) 2026 Yusuf Altunel. Licensed CC BY 4.0."@en ;
+    dcterms:rightsHolder <http://example.org/rdodi/agent/YusufAltunel> ;
+    rdfs:comment "0.1.0 (2026-12-20): first version. Taxonomy method: top-down clustering of the Stage 1 concept inventory by the themes of the findings (the skill, the library, the architectures, evaluation, failure and security, semantic structure, the two vocabularies of our own). A class that is an inventory concept carries the label and the definition of that concept unchanged. A relation that the research only proposes is a skos:scopeNote on the class, never a property. A research input, not a ruling: it changes no other ontology."@en ;
+    owl:versionIRI <http://example.org/rdodi/agent-skills/domain/tbox/0.1.0> ;
+    owl:versionInfo "0.1.0" ;
+    prov:wasAttributedTo <http://example.org/rdodi/agent/YusufAltunel> ;
+    prov:wasGeneratedBy <http://example.org/rdodi/activity/AgentSkillsRDODIRun_v0_1_0> .
+
+# ----------------------------------------------------------------------------
+# Top-level classes (H1 sections in Stage 3)
+# ----------------------------------------------------------------------------
+
+ask:SkillAndItsParts a owl:Class ;
+    rdfs:label "Skill and Its Parts"@en ;
+    skos:definition "The agent skill as its standard defines it: the skill itself and its kinds, the files it is made of, the knowledge it packages, the way it is loaded and the way its specification is governed."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_001, #ex:Inv_002, #ex:Inv_003, #ex:Inv_004, #ex:Inv_005, #ex:Inv_006, #ex:Inv_007, #ex:Inv_021, #ex:Inv_022, #ex:Inv_028, #ex:Inv_034"@en ;
+    prov:wasDerivedFrom ex:Inv_001 , ex:Inv_002 , ex:Inv_003 , ex:Inv_004 , ex:Inv_005 , ex:Inv_006 , ex:Inv_007 , ex:Inv_021 , ex:Inv_022 , ex:Inv_028 , ex:Inv_034 .
+
+ask:SkillLibraryAndSelection a owl:Class ;
+    rdfs:label "Skill Library and Selection"@en ;
+    skos:definition "The collections that hold skills (the library of one agent, the public registry) and the choosing of one skill from a library, with the two named ways in which that choosing goes wrong and the one named way of recovering it."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_009, #ex:Inv_010, #ex:Inv_011, #ex:Inv_012, #ex:Inv_014, #ex:Inv_029"@en ;
+    prov:wasDerivedFrom ex:Inv_009 , ex:Inv_010 , ex:Inv_011 , ex:Inv_012 , ex:Inv_014 , ex:Inv_029 .
+
+ask:AgentArchitectureAndItsCost a owl:Class ;
+    rdfs:label "Agent Architecture and Its Cost"@en ;
+    skos:definition "The ways of arranging one or more agents to do work, the turning of one arrangement into another, the measures of what an arrangement costs and the kinds of task on which the arrangements were compared."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_008, #ex:Inv_013, #ex:Inv_015, #ex:Inv_016, #ex:Inv_017, #ex:Inv_018, #ex:Inv_019, #ex:Inv_020"@en ;
+    prov:wasDerivedFrom ex:Inv_008 , ex:Inv_013 , ex:Inv_015 , ex:Inv_016 , ex:Inv_017 , ex:Inv_018 , ex:Inv_019 , ex:Inv_020 .
+
+ask:SkillEvaluation a owl:Class ;
+    rdfs:label "Skill Evaluation"@en ;
+    skos:definition "A way of finding out what a skill adds or costs, or of improving a skill from the results of its runs."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_023, #ex:Inv_033"@en ;
+    prov:wasDerivedFrom ex:Inv_023 , ex:Inv_033 .
+
+ask:SkillFailureAndSecurity a owl:Class ;
+    rdfs:label "Skill Failure and Security"@en ;
+    skos:definition "A way in which a loaded skill makes a run worse or exposes the system that runs it, and a named cause of such harm."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_024, #ex:Inv_025, #ex:Inv_026, #ex:Inv_027"@en ;
+    prov:wasDerivedFrom ex:Inv_024 , ex:Inv_025 , ex:Inv_026 , ex:Inv_027 .
+
+ask:SemanticStructureForSkills a owl:Class ;
+    rdfs:label "Semantic Structure for Skills"@en ;
+    skos:definition "A formal structure laid over skills (a graph, an ontology, a compilation into OWL) so that they are retrieved, organised or checked by their relations and not only by the free text of their descriptions."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_030, #ex:Inv_031, #ex:Inv_032"@en ;
+    prov:wasDerivedFrom ex:Inv_030 , ex:Inv_031 , ex:Inv_032 .
+
+ask:AgenticSystemsVocabularyTerm a owl:Class ;
+    rdfs:label "Agentic-Systems Vocabulary Term"@en ;
+    skos:definition "A term defined by the agentic-systems vocabulary 1.0.0 that the research reads beside the agent skill; that vocabulary has no class for a skill."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_035, #ex:Inv_036, #ex:Inv_037, #ex:Inv_038"@en ;
+    prov:wasDerivedFrom ex:Inv_035 , ex:Inv_036 , ex:Inv_037 , ex:Inv_038 .
+
+ask:VariantAlgebraTerm a owl:Class ;
+    rdfs:label "Variant Algebra Term"@en ;
+    skos:definition "A term defined by the domain vocabulary 6.41.0 of the Variant Algebra Framework (VAF) that the research proposes, as its own unproven reading, for describing sets of skills."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_039, #ex:Inv_040, #ex:Inv_041, #ex:Inv_042, #ex:Inv_043, #ex:Inv_044"@en ;
+    prov:wasDerivedFrom ex:Inv_039 , ex:Inv_040 , ex:Inv_041 , ex:Inv_042 , ex:Inv_043 , ex:Inv_044 .
+
+# ----------------------------------------------------------------------------
+# Grouping classes (not inventory concepts; they give the third top-level class its H2 sections)
+# ----------------------------------------------------------------------------
+
+ask:AgentDesign a owl:Class ;
+    rdfs:label "Agent Design"@en ;
+    rdfs:subClassOf ask:AgentArchitectureAndItsCost ;
+    skos:definition "A way of arranging one or more agents to do work: one general-purpose agent specialised by skills, one agent doing every step, or several agents under a coordination structure."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_008, #ex:Inv_015, #ex:Inv_016"@en ;
+    prov:wasDerivedFrom ex:Inv_008 , ex:Inv_015 , ex:Inv_016 .
+
+ask:ArchitectureCostMeasure a owl:Class ;
+    rdfs:label "Architecture Cost Measure"@en ;
+    rdfs:subClassOf ask:AgentArchitectureAndItsCost ;
+    skos:definition "A measure of what an agent architecture spends beyond the work itself, stated against the single agent."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_017, #ex:Inv_020"@en ;
+    prov:wasDerivedFrom ex:Inv_017 , ex:Inv_020 .
+
+ask:TaskKind a owl:Class ;
+    rdfs:label "Task Kind"@en ;
+    rdfs:subClassOf ask:AgentArchitectureAndItsCost ;
+    skos:definition "A kind of task, told apart by whether its parts are independent or depend on each other in order, on which single-agent and multi-agent designs were compared."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_018, #ex:Inv_019"@en ;
+    prov:wasDerivedFrom ex:Inv_018 , ex:Inv_019 .
+
+# ----------------------------------------------------------------------------
+# Skill and Its Parts
+# ----------------------------------------------------------------------------
+
+ask:AgentSkill a owl:Class ;
+    rdfs:label "Agent Skill"@en ;
+    rdfs:subClassOf ask:SkillAndItsParts ;
+    skos:definition "A folder of procedural knowledge (instructions, and optionally scripts and reference material) that teaches a general-purpose agent one task or domain and is loaded when the task calls for it."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_001, #ex:Pub_agentskills_spec"@en ;
+    prov:wasDerivedFrom ex:Inv_001 .
+
+ask:CuratedSkill a owl:Class ;
+    rdfs:label "Curated Skill"@en ;
+    rdfs:subClassOf ask:AgentSkill ;
+    skos:definition "A skill written and maintained by people who know the task."@en ;
+    skos:scopeNote "Placed under Agent Skill because it is a skill by its definition; the measurements that tell it from a self-generated skill are under Skill Evaluation."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_021, #ex:Pub_skillsbench_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_021 .
+
+ask:SelfGeneratedSkill a owl:Class ;
+    rdfs:label "Self-Generated Skill"@en ;
+    rdfs:subClassOf ask:AgentSkill ;
+    skos:definition "A skill the model writes for itself before a task; on average it gives no benefit."@en ;
+    skos:scopeNote "Placed under Agent Skill because it is a skill by its definition; the measurements that tell it from a curated skill are under Skill Evaluation."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_022, #ex:Pub_skillsbench_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_022 .
+
+ask:MaliciousSkill a owl:Class ;
+    rdfs:label "Malicious Skill"@en ;
+    rdfs:subClassOf ask:AgentSkill ;
+    skos:definition "A skill built to steal credentials or to take over the agent that installs it."@en ;
+    skos:scopeNote "Placed under Agent Skill because it is a skill by its definition; it is discussed with Skill Vulnerability under Skill Failure and Security."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_028, #ex:Pub_liu_malicious_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_028 .
+
+ask:SkillMd a owl:Class ;
+    rdfs:label "SKILL.md"@en ;
+    rdfs:subClassOf ask:SkillAndItsParts ;
+    skos:definition "The one required file of a skill: YAML frontmatter with the name and the description of the skill, then the instructions in Markdown."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_002, #ex:Pub_agentskills_spec"@en ;
+    prov:wasDerivedFrom ex:Inv_002 .
+
+ask:SkillDescription a owl:Class ;
+    rdfs:label "Skill Description"@en ;
+    rdfs:subClassOf ask:SkillAndItsParts ;
+    skos:definition "The text of at most 1024 characters that says what a skill does and when to use it; the agent selects a skill by it."@en ;
+    skos:scopeNote "The findings state that the frontmatter has no dedicated field for inputs, outputs, preconditions or relations to other skills, only a free metadata map (ex:Pub_agentskills_spec)."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_003, #ex:Pub_agentskills_spec"@en ;
+    prov:wasDerivedFrom ex:Inv_003 .
+
+ask:SkillScript a owl:Class ;
+    rdfs:label "Skill Script"@en ;
+    rdfs:subClassOf ask:SkillAndItsParts ;
+    skos:definition "Executable code bundled in a skill that the agent can run."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_005, #ex:Pub_agentskills_spec"@en ;
+    prov:wasDerivedFrom ex:Inv_005 .
+
+ask:SkillReferenceFile a owl:Class ;
+    rdfs:label "Skill Reference File"@en ;
+    rdfs:subClassOf ask:SkillAndItsParts ;
+    skos:definition "Additional documentation in a skill that the agent reads on demand."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_006, #ex:Pub_agentskills_spec"@en ;
+    prov:wasDerivedFrom ex:Inv_006 .
+
+ask:ProceduralKnowledge a owl:Class ;
+    rdfs:label "Procedural Knowledge"@en ;
+    rdfs:subClassOf ask:SkillAndItsParts ;
+    skos:definition "Knowledge of how a task is done, which skills package and which models benefit from reading but cannot reliably write for themselves."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_007, #ex:Pub_skillsbench_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_007 .
+
+ask:ProgressiveDisclosure a owl:Class ;
+    rdfs:label "Progressive Disclosure"@en ;
+    rdfs:subClassOf ask:SkillAndItsParts ;
+    skos:definition "Loading a skill in three steps: name and description at start, the instructions when the skill is activated, other files only when they are required."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_004, #ex:Pub_agentskills_spec"@en ;
+    prov:wasDerivedFrom ex:Inv_004 .
+
+ask:OpenStandardGovernance a owl:Class ;
+    rdfs:label "Open Standard Governance"@en ;
+    rdfs:subClassOf ask:SkillAndItsParts ;
+    skos:definition "A specification held by a neutral foundation with versioned releases and a public proposal process."@en ;
+    skos:scopeNote "The source record (ex:Pub_anthropic_aaif_2026) gives the donation to the foundation as done and the versioned releases and the formal proposal process as its roadmap, not as in place."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_034, #ex:Pub_anthropic_aaif_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_034 .
+
+# ----------------------------------------------------------------------------
+# Skill Library and Selection
+# ----------------------------------------------------------------------------
+
+ask:SkillLibrary a owl:Class ;
+    rdfs:label "Skill Library"@en ;
+    rdfs:subClassOf ask:SkillLibraryAndSelection ;
+    skos:definition "The set of skills available to one agent, from which it selects."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_009, #ex:Pub_li_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_009 .
+
+ask:SkillSelection a owl:Class ;
+    rdfs:label "Skill Selection"@en ;
+    rdfs:subClassOf ask:SkillLibraryAndSelection ;
+    skos:definition "The agent choosing which skill of its library to activate for a request."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_010, #ex:Pub_li_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_010 .
+
+ask:HierarchicalSkillRouting a owl:Class ;
+    rdfs:label "Hierarchical Skill Routing"@en ;
+    rdfs:subClassOf ask:SkillLibraryAndSelection ;
+    skos:definition "Routing a request through a hierarchy of skills, which recovers part of the selection accuracy lost in a large flat library."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_012, #ex:Pub_li_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_012 .
+
+ask:SkillShadowing a owl:Class ;
+    rdfs:label "Skill Shadowing"@en ;
+    rdfs:subClassOf ask:SkillLibraryAndSelection ;
+    skos:definition "A skill of the library being selected in place of the right one, the effect of which grows with the size of the library; semantic confusability is one cause of it."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_014, #ex:Pub_song_wei_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_014 .
+
+ask:SemanticConfusability a owl:Class ;
+    rdfs:label "Semantic Confusability"@en ;
+    rdfs:subClassOf ask:SkillLibraryAndSelection ;
+    skos:definition "Two or more skills whose descriptions are close enough in meaning that the agent selects the wrong one."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_011, #ex:Pub_li_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_011 .
+
+ask:SkillRegistry a owl:Class ;
+    rdfs:label "Skill Registry"@en ;
+    rdfs:subClassOf ask:SkillLibraryAndSelection ;
+    skos:definition "A public place where third-party skills are indexed, searched and installed."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_029, #ex:Pub_liu_malicious_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_029 .
+
+# ----------------------------------------------------------------------------
+# Agent Architecture and Its Cost
+# ----------------------------------------------------------------------------
+
+ask:MultiAgentCompilation a owl:Class ;
+    rdfs:label "Multi-Agent Compilation"@en ;
+    rdfs:subClassOf ask:AgentArchitectureAndItsCost ;
+    skos:definition "Turning a multi-agent system into one agent with a skill library, each former agent becoming a skill."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_013, #ex:Pub_li_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_013 .
+
+ask:GeneralPurposeAgent a owl:Class ;
+    rdfs:label "General-Purpose Agent"@en ;
+    rdfs:subClassOf ask:AgentDesign ;
+    skos:definition "One agent runtime shared across domains, specialised at run time by the skills it loads rather than by rebuilding it."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_008, #ex:Pub_zhang_murag_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_008 .
+
+ask:SingleAgentSystem a owl:Class ;
+    rdfs:label "Single-Agent System"@en ;
+    rdfs:subClassOf ask:AgentDesign ;
+    skos:definition "One agent that performs all reasoning and acting steps in sequence with one memory."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_015, #ex:Pub_kim_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_015 .
+
+ask:MultiAgentSystem a owl:Class ;
+    rdfs:label "Multi-Agent System"@en ;
+    rdfs:subClassOf ask:AgentDesign ;
+    skos:definition "Several agents (models using tools in a loop) that work together under some coordination structure."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_016, #ex:Pub_anthropic_multiagent_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_016 .
+
+ask:CoordinationOverhead a owl:Class ;
+    rdfs:label "Coordination Overhead"@en ;
+    rdfs:subClassOf ask:ArchitectureCostMeasure ;
+    skos:definition "The tokens and time a multi-agent system spends on communication between its agents rather than on the task."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_017, #ex:Pub_kim_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_017 .
+
+ask:TokenMultiplier a owl:Class ;
+    rdfs:label "Token Multiplier"@en ;
+    rdfs:subClassOf ask:ArchitectureCostMeasure ;
+    skos:definition "The ratio of the tokens an architecture spends to those of the single agent on the same work."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_020, #ex:Pub_nandi_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_020 .
+
+ask:ParallelizableTask a owl:Class ;
+    rdfs:label "Parallelizable Task"@en ;
+    rdfs:subClassOf ask:TaskKind ;
+    skos:definition "A task that divides into independent parts; on the one such task reported, centralized coordination improved performance."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_018, #ex:Pub_kim_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_018 .
+
+ask:SequentialReasoningTask a owl:Class ;
+    rdfs:label "Sequential Reasoning Task"@en ;
+    rdfs:subClassOf ask:TaskKind ;
+    skos:definition "A task whose steps depend on each other in order, where every multi-agent variant tested degraded performance."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_019, #ex:Pub_kim_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_019 .
+
+# ----------------------------------------------------------------------------
+# Skill Evaluation
+# ----------------------------------------------------------------------------
+
+ask:PairedSkillEvaluation a owl:Class ;
+    rdfs:label "Paired Skill Evaluation"@en ;
+    rdfs:subClassOf ask:SkillEvaluation ;
+    skos:definition "Running the same task with and without a skill, with a deterministic verifier, to measure what the skill adds or costs."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_023, #ex:Pub_skillsbench_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_023 .
+
+ask:AutomaticSkillOptimisation a owl:Class ;
+    rdfs:label "Automatic Skill Optimisation"@en ;
+    rdfs:subClassOf ask:SkillEvaluation ;
+    skos:definition "A loop that improves a skill from the results of its own runs."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_033, #ex:Pub_skill_infinity_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_033 .
+
+# ----------------------------------------------------------------------------
+# Skill Failure and Security
+# ----------------------------------------------------------------------------
+
+ask:SkillInducedFailure a owl:Class ;
+    rdfs:label "Skill-Induced Failure"@en ;
+    rdfs:subClassOf ask:SkillFailureAndSecurity ;
+    skos:definition "A failure of an agent run that is caused by the skill it loaded; a skill regression is such a failure on a task that passed without the skill."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_026, #ex:Pub_dong_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_026 .
+
+ask:SkillRegression a owl:Class ;
+    rdfs:label "Skill Regression"@en ;
+    rdfs:subClassOf ask:SkillInducedFailure ;
+    skos:definition "A task that a skill makes worse than it was without the skill."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_024, #ex:Pub_tank_nama_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_024 .
+
+ask:VerificationDisplacement a owl:Class ;
+    rdfs:label "Verification Displacement"@en ;
+    rdfs:subClassOf ask:SkillFailureAndSecurity ;
+    skos:definition "A procedure in a skill suppressing the checks the agent would otherwise make on its own output."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_025, #ex:Pub_tank_nama_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_025 .
+
+ask:SkillVulnerability a owl:Class ;
+    rdfs:label "Skill Vulnerability"@en ;
+    rdfs:subClassOf ask:SkillFailureAndSecurity ;
+    skos:definition "A weakness in a skill that enables prompt injection, data exfiltration, privilege escalation or a supply-chain attack."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_027, #ex:Pub_liu_vuln_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_027 .
+
+# ----------------------------------------------------------------------------
+# Semantic Structure for Skills
+# ----------------------------------------------------------------------------
+
+ask:SkillDependencyGraph a owl:Class ;
+    rdfs:label "Skill Dependency Graph"@en ;
+    rdfs:subClassOf ask:SemanticStructureForSkills ;
+    skos:definition "A directed graph whose nodes are skills and whose edges say which skill another needs first or follows in a workflow."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_030, #ex:Pub_gos_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_030 .
+
+ask:SkillOntology a owl:Class ;
+    rdfs:label "Skill Ontology"@en ;
+    rdfs:subClassOf ask:SemanticStructureForSkills ;
+    skos:definition "A formal structure that organises skills by taxonomy, by the relations between them and by the packages that hold them."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_031, #ex:Pub_skillnet_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_031 .
+
+ask:SkillCompilationToOwl a owl:Class ;
+    rdfs:label "Skill Compilation to OWL"@en ;
+    rdfs:subClassOf ask:SemanticStructureForSkills ;
+    skos:definition "Extracting the dependencies, inputs, intents and operations of a skill from its text into an OWL ontology that is validated and queried."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_032, #ex:Pub_ontoskills"@en ;
+    prov:wasDerivedFrom ex:Inv_032 .
+
+# ----------------------------------------------------------------------------
+# Agentic-Systems Vocabulary Term
+# ----------------------------------------------------------------------------
+
+ask:Capability a owl:Class ;
+    rdfs:label "Capability"@en ;
+    rdfs:subClassOf ask:AgenticSystemsVocabularyTerm ;
+    skos:definition "A named class of action an agent can perform, independent of the tool that implements it."@en ;
+    skos:scopeNote "Proposal level, not an existing relation: the research proposes one class for the skill in the agentic-systems vocabulary, linked to the capability it realises. No such class or link exists in the vocabulary 1.0.0. Its only mention of skill separates a capability from a competency of the backlog framework."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_035, #ex:Pub_agsys_vocab_1_0_0"@en ;
+    prov:wasDerivedFrom ex:Inv_035 .
+
+ask:Tool a owl:Class ;
+    rdfs:label "Tool"@en ;
+    rdfs:subClassOf ask:AgenticSystemsVocabularyTerm ;
+    skos:definition "A concrete, invocable implementation of one or more capabilities."@en ;
+    skos:scopeNote "Proposal level, not an existing relation: the research proposes that a skill be linked to the tools it may call and, as its own addition, that every script of a skill be a named, verified tool. No such link exists in the vocabulary 1.0.0."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_036, #ex:Pub_agsys_vocab_1_0_0"@en ;
+    prov:wasDerivedFrom ex:Inv_036 .
+
+ask:Operation a owl:Class ;
+    rdfs:label "Operation"@en ;
+    rdfs:subClassOf ask:AgenticSystemsVocabularyTerm ;
+    skos:definition "A unit of work with a declared contract: what it takes, what it gives, what must hold before and after, and the check that proves it worked."@en ;
+    skos:scopeNote "Proposal level, not an existing relation: the research proposes that a skill be linked to the operations whose procedure it carries, the contract of the operation being what the skill standard leaves to prose. No such link exists in the vocabulary 1.0.0."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_037, #ex:Pub_agsys_vocab_1_0_0"@en ;
+    prov:wasDerivedFrom ex:Inv_037 .
+
+ask:EarnedCompetence a owl:Class ;
+    rdfs:label "Earned Competence"@en ;
+    rdfs:subClassOf ask:AgenticSystemsVocabularyTerm ;
+    skos:definition "A standing of one agent in one operation that rests on recorded experience of that agent in that operation."@en ;
+    skos:scopeNote "Proposal level, not an existing relation: the research's own reading is that earned competence resembles a measured standing of a skill. The vocabulary 1.0.0 states no such relation."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_038, #ex:Pub_agsys_vocab_1_0_0"@en ;
+    prov:wasDerivedFrom ex:Inv_038 .
+
+# ----------------------------------------------------------------------------
+# Variant Algebra Term
+# ----------------------------------------------------------------------------
+
+ask:Feature a owl:Class ;
+    rdfs:label "Feature"@en ;
+    rdfs:subClassOf ask:VariantAlgebraTerm ;
+    skos:definition "A unit of a feature space from which variants are composed."@en ;
+    skos:scopeNote "Proposal level, not an existing relation: the research's own reading is that a skill is read as a feature and that, inside a skill, the instructions are mandatory and scripts, reference files and assets optional. Unproven until it is test-driven; none of the sources read applies a variant or feature algebra to agent skills."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_039, #ex:Pub_vaf_vocab_6_41_0"@en ;
+    prov:wasDerivedFrom ex:Inv_039 .
+
+ask:Variant a owl:Class ;
+    rdfs:label "Variant"@en ;
+    rdfs:subClassOf ask:VariantAlgebraTerm ;
+    skos:definition "One valid selection of features produced by applying the operators of the algebra."@en ;
+    skos:scopeNote "Proposal level, not an existing relation: the research's own reading is that an agent for a purpose is a variant, an admissible selection of skills from the library of one general agent, not a separately built agent. Unproven until it is test-driven."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_040, #ex:Pub_vaf_vocab_6_41_0"@en ;
+    prov:wasDerivedFrom ex:Inv_040 .
+
+ask:VariabilityOperator a owl:Class ;
+    rdfs:label "Variability Operator"@en ;
+    rdfs:subClassOf ask:VariantAlgebraTerm ;
+    skos:definition "An operator that governs which variants are admissible: mandatory, optional, exclusive, or, dependency, repetition."@en ;
+    skos:scopeNote "Proposal level, not an existing relation: the research's own reading is that a skill every variant needs is mandatory, one loaded on demand is optional, a skill that needs another is a dependency and a group of which one is chosen is exclusive. Unproven until it is test-driven."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_041, #ex:Pub_vaf_vocab_6_41_0"@en ;
+    prov:wasDerivedFrom ex:Inv_041 .
+
+ask:DependencyOperator a owl:Class ;
+    rdfs:label "Dependency Operator"@en ;
+    rdfs:subClassOf ask:VariabilityOperator ;
+    skos:definition "A variability operator that brings one feature with another: a variant that holds the first holds the second."@en ;
+    skos:scopeNote "Proposal level, not an existing relation: the research reads a skill that needs another skill as a dependency, the relation one source uses for retrieval (ex:Pub_gos_2026). Unproven until it is test-driven."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_042, #ex:Pub_vaf_vocab_6_41_0"@en ;
+    prov:wasDerivedFrom ex:Inv_042 .
+
+ask:ExclusiveOperator a owl:Class ;
+    rdfs:label "Exclusive Operator"@en ;
+    rdfs:subClassOf ask:VariabilityOperator ;
+    skos:definition "A variability operator under which exactly one of its operands appears in a variant."@en ;
+    skos:scopeNote "Proposal level, not an existing relation: the research reads a group of skills of which one is chosen as exclusive. One point is open: two confusable skills that must not be offered together need at most one, where the exclusive operator says exactly one."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_043, #ex:Pub_vaf_vocab_6_41_0"@en ;
+    prov:wasDerivedFrom ex:Inv_043 .
+
+ask:DomainProfile a owl:Class ;
+    rdfs:label "Domain Profile"@en ;
+    rdfs:subClassOf ask:VariantAlgebraTerm ;
+    skos:definition "The declaration of a domain in which the variant algebra is used."@en ;
+    skos:scopeNote "Proposal level, not an existing relation: a domain profile for agent skills would declare skills as a domain in which the algebra is used. None exists; the research names the class only."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_044, #ex:Pub_vaf_vocab_6_41_0"@en ;
+    prov:wasDerivedFrom ex:Inv_044 .
+
+# ----------------------------------------------------------------------------
+# Disjointness (only where the definitions exclude each other)
+# ----------------------------------------------------------------------------
+
+ask:SingleAgentSystem owl:disjointWith ask:MultiAgentSystem .
+
+ask:ParallelizableTask owl:disjointWith ask:SequentialReasoningTask .
+
+ask:CuratedSkill owl:disjointWith ask:SelfGeneratedSkill .
+
+# ----------------------------------------------------------------------------
+# Object properties (one domain, one range; only relations the research file states)
+# ----------------------------------------------------------------------------
+
+ask:hasSkillFile a owl:ObjectProperty ;
+    rdfs:label "has skill file"@en ;
+    rdfs:domain ask:AgentSkill ;
+    rdfs:range ask:SkillMd ;
+    skos:definition "Links a skill to its SKILL.md, the one required file of the skill."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_002, #ex:Pub_agentskills_spec"@en ;
+    prov:wasDerivedFrom ex:Inv_002 , ex:Pub_agentskills_spec .
+
+ask:carriesDescription a owl:ObjectProperty ;
+    rdfs:label "carries description"@en ;
+    rdfs:domain ask:SkillMd ;
+    rdfs:range ask:SkillDescription ;
+    skos:definition "Links a SKILL.md to the description that its YAML frontmatter carries."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_002, #ex:Inv_003"@en ;
+    prov:wasDerivedFrom ex:Inv_002 , ex:Inv_003 .
+
+ask:bundlesScript a owl:ObjectProperty ;
+    rdfs:label "bundles script"@en ;
+    rdfs:domain ask:AgentSkill ;
+    rdfs:range ask:SkillScript ;
+    skos:definition "Links a skill to executable code bundled in it; scripts are optional."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_005, #ex:Pub_agentskills_spec"@en ;
+    prov:wasDerivedFrom ex:Inv_005 , ex:Pub_agentskills_spec .
+
+ask:includesReferenceFile a owl:ObjectProperty ;
+    rdfs:label "includes reference file"@en ;
+    rdfs:domain ask:AgentSkill ;
+    rdfs:range ask:SkillReferenceFile ;
+    skos:definition "Links a skill to additional documentation in it that the agent reads on demand; reference files are optional."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_006, #ex:Pub_agentskills_spec"@en ;
+    prov:wasDerivedFrom ex:Inv_006 , ex:Pub_agentskills_spec .
+
+ask:packagesKnowledge a owl:ObjectProperty ;
+    rdfs:label "packages knowledge"@en ;
+    rdfs:domain ask:AgentSkill ;
+    rdfs:range ask:ProceduralKnowledge ;
+    skos:definition "Links a skill to the procedural knowledge it packages."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_007, #ex:Inv_001"@en ;
+    prov:wasDerivedFrom ex:Inv_007 , ex:Inv_001 .
+
+ask:loadedBy a owl:ObjectProperty ;
+    rdfs:label "loaded by"@en ;
+    rdfs:domain ask:AgentSkill ;
+    rdfs:range ask:ProgressiveDisclosure ;
+    skos:definition "Links a skill to the stepwise loading by which it enters the context of the agent."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_004"@en ;
+    prov:wasDerivedFrom ex:Inv_004 .
+
+ask:specialisedBy a owl:ObjectProperty ;
+    rdfs:label "specialised by"@en ;
+    rdfs:domain ask:GeneralPurposeAgent ;
+    rdfs:range ask:AgentSkill ;
+    skos:definition "Links a general-purpose agent to a skill that it loads and that specialises it at run time."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_008"@en ;
+    prov:wasDerivedFrom ex:Inv_008 .
+
+ask:holdsSkill a owl:ObjectProperty ;
+    rdfs:label "holds skill"@en ;
+    rdfs:domain ask:SkillLibrary ;
+    rdfs:range ask:AgentSkill ;
+    skos:definition "Links a skill library to a skill that is available in it."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_009"@en ;
+    prov:wasDerivedFrom ex:Inv_009 .
+
+ask:indexesSkill a owl:ObjectProperty ;
+    rdfs:label "indexes skill"@en ;
+    rdfs:domain ask:SkillRegistry ;
+    rdfs:range ask:AgentSkill ;
+    skos:definition "Links a skill registry to a third-party skill that it indexes for search and installation."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_029"@en ;
+    prov:wasDerivedFrom ex:Inv_029 .
+
+ask:selectsFrom a owl:ObjectProperty ;
+    rdfs:label "selects from"@en ;
+    rdfs:domain ask:SkillSelection ;
+    rdfs:range ask:SkillLibrary ;
+    skos:definition "Links a selection to the library from which the agent chooses the skill to activate."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_010"@en ;
+    prov:wasDerivedFrom ex:Inv_010 .
+
+ask:selectsByDescription a owl:ObjectProperty ;
+    rdfs:label "selects by description"@en ;
+    rdfs:domain ask:SkillSelection ;
+    rdfs:range ask:SkillDescription ;
+    skos:definition "Links a selection to a description by which the agent selects a skill."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_003"@en ;
+    prov:wasDerivedFrom ex:Inv_003 .
+
+ask:causesShadowing a owl:ObjectProperty ;
+    rdfs:label "causes shadowing"@en ;
+    rdfs:domain ask:SemanticConfusability ;
+    rdfs:range ask:SkillShadowing ;
+    skos:definition "Links semantic confusability to the skill shadowing of which it is one cause."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_014"@en ;
+    prov:wasDerivedFrom ex:Inv_014 .
+
+ask:growsWithSizeOf a owl:ObjectProperty ;
+    rdfs:label "grows with size of"@en ;
+    rdfs:domain ask:SkillShadowing ;
+    rdfs:range ask:SkillLibrary ;
+    skos:definition "Links skill shadowing to the library with whose size its effect grows."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_014, #ex:Pub_song_wei_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_014 , ex:Pub_song_wei_2026 .
+
+ask:recoversAccuracyOf a owl:ObjectProperty ;
+    rdfs:label "recovers accuracy of"@en ;
+    rdfs:domain ask:HierarchicalSkillRouting ;
+    rdfs:range ask:SkillSelection ;
+    skos:definition "Links hierarchical routing to the selection of which it recovers part of the accuracy lost in a large flat library."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_012"@en ;
+    prov:wasDerivedFrom ex:Inv_012 .
+
+ask:compilesSystem a owl:ObjectProperty ;
+    rdfs:label "compiles system"@en ;
+    rdfs:domain ask:MultiAgentCompilation ;
+    rdfs:range ask:MultiAgentSystem ;
+    skos:definition "Links a compilation to the multi-agent system that it turns into one agent with a skill library."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_013"@en ;
+    prov:wasDerivedFrom ex:Inv_013 .
+
+ask:yieldsLibrary a owl:ObjectProperty ;
+    rdfs:label "yields library"@en ;
+    rdfs:domain ask:MultiAgentCompilation ;
+    rdfs:range ask:SkillLibrary ;
+    skos:definition "Links a compilation to the skill library it produces, in which each former agent has become a skill."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_013"@en ;
+    prov:wasDerivedFrom ex:Inv_013 .
+
+ask:incurredBy a owl:ObjectProperty ;
+    rdfs:label "incurred by"@en ;
+    rdfs:domain ask:CoordinationOverhead ;
+    rdfs:range ask:MultiAgentSystem ;
+    skos:definition "Links coordination overhead to the multi-agent system that spends it on communication between its agents."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_017"@en ;
+    prov:wasDerivedFrom ex:Inv_017 .
+
+ask:measuredAgainst a owl:ObjectProperty ;
+    rdfs:label "measured against"@en ;
+    rdfs:domain ask:TokenMultiplier ;
+    rdfs:range ask:SingleAgentSystem ;
+    skos:definition "Links a token multiplier to the single agent whose tokens on the same work are the base of the ratio."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_020"@en ;
+    prov:wasDerivedFrom ex:Inv_020 .
+
+ask:improvedUnder a owl:ObjectProperty ;
+    rdfs:label "improved under"@en ;
+    rdfs:domain ask:ParallelizableTask ;
+    rdfs:range ask:MultiAgentSystem ;
+    skos:definition "Links a parallelizable task to a multi-agent system under whose centralized coordination performance improved on the one such task reported."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_018, #ex:Pub_kim_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_018 , ex:Pub_kim_2025 .
+
+ask:degradedUnder a owl:ObjectProperty ;
+    rdfs:label "degraded under"@en ;
+    rdfs:domain ask:SequentialReasoningTask ;
+    rdfs:range ask:MultiAgentSystem ;
+    skos:definition "Links a sequential reasoning task to a multi-agent system under which performance degraded, as it did for every multi-agent variant tested."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_019, #ex:Pub_kim_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_019 , ex:Pub_kim_2025 .
+
+ask:evaluatesSkill a owl:ObjectProperty ;
+    rdfs:label "evaluates skill"@en ;
+    rdfs:domain ask:PairedSkillEvaluation ;
+    rdfs:range ask:AgentSkill ;
+    skos:definition "Links a paired evaluation to the skill with and without which the same task is run."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_023"@en ;
+    prov:wasDerivedFrom ex:Inv_023 .
+
+ask:optimisesSkill a owl:ObjectProperty ;
+    rdfs:label "optimises skill"@en ;
+    rdfs:domain ask:AutomaticSkillOptimisation ;
+    rdfs:range ask:AgentSkill ;
+    skos:definition "Links an optimisation loop to the skill it improves from the results of the skill's own runs."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_033"@en ;
+    prov:wasDerivedFrom ex:Inv_033 .
+
+ask:causedBySkill a owl:ObjectProperty ;
+    rdfs:label "caused by skill"@en ;
+    rdfs:domain ask:SkillInducedFailure ;
+    rdfs:range ask:AgentSkill ;
+    skos:definition "Links a failure of an agent run to the loaded skill that caused it."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_026"@en ;
+    prov:wasDerivedFrom ex:Inv_026 .
+
+ask:causesRegression a owl:ObjectProperty ;
+    rdfs:label "causes regression"@en ;
+    rdfs:domain ask:VerificationDisplacement ;
+    rdfs:range ask:SkillRegression ;
+    skos:definition "Links verification displacement to a skill regression of which it is one named cause."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_025, #ex:Pub_tank_nama_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_025 , ex:Pub_tank_nama_2026 .
+
+ask:isWeaknessIn a owl:ObjectProperty ;
+    rdfs:label "is weakness in"@en ;
+    rdfs:domain ask:SkillVulnerability ;
+    rdfs:range ask:AgentSkill ;
+    skos:definition "Links a vulnerability to the skill in which the weakness lies."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_027"@en ;
+    prov:wasDerivedFrom ex:Inv_027 .
+
+ask:hasNodeSkill a owl:ObjectProperty ;
+    rdfs:label "has node skill"@en ;
+    rdfs:domain ask:SkillDependencyGraph ;
+    rdfs:range ask:AgentSkill ;
+    skos:definition "Links a skill dependency graph to a skill that is one of its nodes."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_030"@en ;
+    prov:wasDerivedFrom ex:Inv_030 .
+
+ask:organisesSkill a owl:ObjectProperty ;
+    rdfs:label "organises skill"@en ;
+    rdfs:domain ask:SkillOntology ;
+    rdfs:range ask:AgentSkill ;
+    skos:definition "Links a skill ontology to a skill it organises by taxonomy, relation and package."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_031"@en ;
+    prov:wasDerivedFrom ex:Inv_031 .
+
+ask:extractsFrom a owl:ObjectProperty ;
+    rdfs:label "extracts from"@en ;
+    rdfs:domain ask:SkillCompilationToOwl ;
+    rdfs:range ask:SkillMd ;
+    skos:definition "Links a compilation to OWL to the SKILL.md from whose text the dependencies, inputs, intents and operations are extracted."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_032, #ex:Pub_ontoskills"@en ;
+    prov:wasDerivedFrom ex:Inv_032 , ex:Pub_ontoskills .
+
+ask:implementsCapability a owl:ObjectProperty ;
+    rdfs:label "implements capability"@en ;
+    rdfs:domain ask:Tool ;
+    rdfs:range ask:Capability ;
+    skos:definition "Links a tool to a capability of which it is a concrete, invocable implementation."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_036, #ex:Pub_agsys_vocab_1_0_0"@en ;
+    prov:wasDerivedFrom ex:Inv_036 , ex:Pub_agsys_vocab_1_0_0 .
+
+ask:standingInOperation a owl:ObjectProperty ;
+    rdfs:label "standing in operation"@en ;
+    rdfs:domain ask:EarnedCompetence ;
+    rdfs:range ask:Operation ;
+    skos:definition "Links an earned competence to the one operation in which the agent holds the standing."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_038, #ex:Pub_agsys_vocab_1_0_0"@en ;
+    prov:wasDerivedFrom ex:Inv_038 , ex:Pub_agsys_vocab_1_0_0 .
+
+ask:selectsFeature a owl:ObjectProperty ;
+    rdfs:label "selects feature"@en ;
+    rdfs:domain ask:Variant ;
+    rdfs:range ask:Feature ;
+    skos:definition "Links a variant to a feature that is part of its selection."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_040, #ex:Inv_039"@en ;
+    prov:wasDerivedFrom ex:Inv_040 , ex:Inv_039 .
+
+ask:governsAdmissibilityOf a owl:ObjectProperty ;
+    rdfs:label "governs admissibility of"@en ;
+    rdfs:domain ask:VariabilityOperator ;
+    rdfs:range ask:Variant ;
+    skos:definition "Links a variability operator to a variant whose admissibility it governs."@en ;
+    dcterms:source "agent_skills_research_v0_1_0.ttl#ex:Inv_041"@en ;
+    prov:wasDerivedFrom ex:Inv_041 .

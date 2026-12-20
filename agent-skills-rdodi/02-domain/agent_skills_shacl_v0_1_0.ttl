@@ -1,0 +1,102 @@
+@prefix ask: <http://example.org/rdodi/agent-skills/domain#> .
+@prefix aski: <http://example.org/rdodi/agent-skills/domain/individuals#> .
+@prefix ex: <http://example.org/agent-skills-research#> .
+@prefix rdodi-domain: <http://example.org/rdodi/domain-ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/rdodi/agent-skills/domain/shacl> a owl:Ontology ;
+    rdfs:label "Agent Skills Domain Ontology SHACL v0.1.0"@en ;
+    dcterms:title "Agent Skills Domain Ontology SHACL v0.1.0"@en ;
+    dcterms:created "2026-12-20"^^xsd:date ;
+    dcterms:creator <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:description "Constrains agent_skills_abox_v0_1_0.ttl to the structure of agent_skills_tbox_v0_1_0.ttl: every class and property is labelled, defined and sourced; every exemplar individual is labelled, defined and sourced from Stage 1; every class has an exemplar; no individual falls into two unrelated classes, which a relation with a subject or object outside its declared domain or range would cause; exactly one domain ontology artifact. The shapes target by class and are run on the merged TBox and ABox with RDFS inference, as the Stage 2 SHACL gate runs them."@en ;
+    dcterms:identifier "agent_skills_shacl_v0_1_0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-20"^^xsd:date ;
+    dcterms:publisher <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:rights "Copyright (c) 2026 Yusuf Altunel. Licensed CC BY 4.0."@en ;
+    dcterms:rightsHolder <http://example.org/rdodi/agent/YusufAltunel> ;
+    rdfs:comment "0.1.0 (2026-12-20): first version."@en ;
+    owl:versionIRI <http://example.org/rdodi/agent-skills/domain/shacl/0.1.0> ;
+    owl:versionInfo "0.1.0" ;
+    prov:wasAttributedTo <http://example.org/rdodi/agent/YusufAltunel> ;
+    prov:wasGeneratedBy <http://example.org/rdodi/activity/AgentSkillsRDODIRun_v0_1_0> .
+
+ask:SubjectClassShape a sh:NodeShape ;
+    rdfs:label "Every class of the subject is labelled, defined, sourced, linked to the research file and exemplified"@en ;
+    sh:targetClass owl:Class ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:severity sh:Violation ;
+        sh:message "Every agent-skills domain class MUST have an rdfs:label."@en ] ;
+    sh:property [ sh:path skos:definition ; sh:minCount 1 ; sh:severity sh:Violation ;
+        sh:message "Every agent-skills domain class MUST have a skos:definition."@en ] ;
+    sh:property [ sh:path dcterms:source ; sh:minCount 1 ; sh:severity sh:Violation ;
+        sh:message "Every agent-skills domain class MUST have a dcterms:source citing the Stage 1 research artifact."@en ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:severity sh:Violation ;
+        sh:message "Every agent-skills domain class MUST link to the inventory concept or publication of the Stage 1 research file it comes from."@en ] ;
+    sh:property [ sh:path [ sh:inversePath rdf:type ] ; sh:minCount 1 ; sh:severity sh:Violation ;
+        sh:message "Every agent-skills domain class MUST have at least one exemplar individual, its own or one of a subclass (Stage2.E)."@en ] .
+
+ask:SubjectPropertyShape a sh:NodeShape ;
+    rdfs:label "Every object property of the subject is labelled, defined, sourced and has exactly one domain and one range"@en ;
+    sh:targetClass owl:ObjectProperty ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:severity sh:Violation ;
+        sh:message "Every agent-skills domain property MUST have an rdfs:label."@en ] ;
+    sh:property [ sh:path skos:definition ; sh:minCount 1 ; sh:severity sh:Violation ;
+        sh:message "Every agent-skills domain property MUST have a skos:definition."@en ] ;
+    sh:property [ sh:path dcterms:source ; sh:minCount 1 ; sh:severity sh:Violation ;
+        sh:message "Every agent-skills domain property MUST have a dcterms:source citing the Stage 1 research artifact."@en ] ;
+    sh:property [ sh:path rdfs:domain ; sh:minCount 1 ; sh:maxCount 1 ; sh:severity sh:Violation ;
+        sh:message "Every agent-skills domain property MUST have exactly one rdfs:domain."@en ] ;
+    sh:property [ sh:path rdfs:range ; sh:minCount 1 ; sh:maxCount 1 ; sh:severity sh:Violation ;
+        sh:message "Every agent-skills domain property MUST have exactly one rdfs:range."@en ] .
+
+ask:ExemplarIndividualShape a sh:NodeShape ;
+    rdfs:label "Every exemplar individual is labelled, defined and sourced from Stage 1"@en ;
+    sh:targetClass ask:SkillAndItsParts , ask:SkillLibraryAndSelection , ask:AgentArchitectureAndItsCost , ask:SkillEvaluation , ask:SkillFailureAndSecurity , ask:SemanticStructureForSkills , ask:AgenticSystemsVocabularyTerm , ask:VariantAlgebraTerm ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:severity sh:Violation ;
+        sh:message "Every exemplar individual MUST have an rdfs:label."@en ] ;
+    sh:property [ sh:path skos:definition ; sh:minCount 1 ; sh:severity sh:Violation ;
+        sh:message "Every exemplar individual MUST have a skos:definition."@en ] ;
+    sh:property [ sh:path dcterms:source ; sh:minCount 1 ; sh:severity sh:Violation ;
+        sh:message "Every exemplar individual MUST have a dcterms:source linking back to Stage 1."@en ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:severity sh:Violation ;
+        sh:message "Every exemplar individual MUST link to the inventory concept or publication of the Stage 1 research file it comes from."@en ] .
+
+ask:SingleArtifactShape a sh:NodeShape ;
+    rdfs:label "Exactly one domain ontology artifact individual"@en ;
+    sh:targetNode rdodi-domain:DomainOntologyArtifact ;
+    sh:property [ sh:path [ sh:inversePath rdf:type ] ; sh:minCount 1 ; sh:maxCount 1 ; sh:severity sh:Violation ;
+        sh:message "The ABox MUST declare exactly one rdodi-domain:DomainOntologyArtifact individual."@en ] .
+
+ask:CompetencyQuestionSetShape a sh:NodeShape ;
+    rdfs:label "The competency question set holds at least five questions"@en ;
+    sh:targetClass rdodi-domain:CompetencyQuestionSet ;
+    sh:property [ sh:path rdodi-domain:containsCompetencyQuestion ; sh:minCount 5 ; sh:class rdodi-domain:CompetencyQuestion ; sh:severity sh:Violation ;
+        sh:message "The competency question set MUST contain at least five competency questions."@en ] .
+
+# Relation shape. The gate runs with RDFS inference, under which a relation gives its subject the class of
+# its domain and its object the class of its range; a shape that only compared the two with the declared
+# classes could therefore never fire. What a wrong relation does produce is an individual in two classes
+# of which neither is a subclass of the other, and that is what this shape refuses.
+ask:OneLineOfClassesShape a sh:NodeShape ;
+    rdfs:label "The classes of an exemplar individual lie on one line of the taxonomy"@en ;
+    sh:targetClass ask:SkillAndItsParts , ask:SkillLibraryAndSelection , ask:AgentArchitectureAndItsCost , ask:SkillEvaluation , ask:SkillFailureAndSecurity , ask:SemanticStructureForSkills , ask:AgenticSystemsVocabularyTerm , ask:VariantAlgebraTerm ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:severity sh:Violation ;
+        sh:message "An exemplar individual MUST NOT belong to two subject classes of which neither is a subclass of the other; a relation whose subject or object is not of its declared domain or range causes this."@en ;
+        sh:select """
+            SELECT $this ?c1 ?c2 WHERE {
+                $this a ?c1 , ?c2 .
+                FILTER(STRSTARTS(STR(?c1), "http://example.org/rdodi/agent-skills/domain#"))
+                FILTER(STRSTARTS(STR(?c2), "http://example.org/rdodi/agent-skills/domain#"))
+                FILTER(STR(?c1) < STR(?c2))
+                FILTER NOT EXISTS { ?c1 <http://www.w3.org/2000/01/rdf-schema#subClassOf>* ?c2 }
+                FILTER NOT EXISTS { ?c2 <http://www.w3.org/2000/01/rdf-schema#subClassOf>* ?c1 }
+            }
+        """ ] .
