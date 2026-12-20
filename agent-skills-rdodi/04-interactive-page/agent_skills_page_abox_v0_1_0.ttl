@@ -1,0 +1,1069 @@
+@prefix asd: <http://example.org/rdodi/agent-skills/document#> .
+@prefix ask: <http://example.org/rdodi/agent-skills/domain#> .
+@prefix asp: <http://example.org/rdodi/agent-skills/page#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ds: <http://example.org/rdodi/discourse-selection#> .
+@prefix ex: <http://example.org/agent-skills-research#> .
+@prefix ipo: <http://example.org/rdodi/interactive-page-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix psel: <http://example.org/rdodi/page-selection#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdodi-domain: <http://example.org/rdodi/domain-ontology#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix wp: <http://example.org/widget-primitives#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/rdodi/agent-skills/page> a owl:Ontology ;
+    rdfs:label "Agent Skills Interactive Page ABox v0.1.0"@en ;
+    dcterms:created "2026-12-20"^^xsd:date ;
+    dcterms:creator <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:description "RDODI Stage 4 page A-Box of the agent-skills-rdodi run: the interactive page built from the Stage 3 document with the corpus shell mechanism (instantiate_corpus_v1_5_0.py on lcw_kb_interactive_v0_109_0.html), one content region for each of the 55 sections of the document, four instructional widgets with their warrants, grounding, domain constraints and design tests, and the learning objectives they cover. A research input, not a ruling."@en ;
+    dcterms:identifier "agent_skills_page_abox_v0_1_0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-20"^^xsd:date ;
+    dcterms:publisher <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:rights "Copyright (c) 2026 Yusuf Altunel. Licensed CC BY 4.0."@en ;
+    dcterms:rightsHolder <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:title "Agent Skills Interactive Page ABox v0.1.0"@en ;
+    rdfs:comment "0.1.0 (2026-12-20): first version."@en ;
+    owl:versionIRI <http://example.org/rdodi/agent-skills/page/0.1.0> ;
+    owl:versionInfo "0.1.0" ;
+    prov:wasAttributedTo <http://example.org/rdodi/agent/YusufAltunel> ;
+    prov:wasGeneratedBy <http://example.org/rdodi/activity/AgentSkillsRDODIRun_v0_1_0> .
+
+asp:Widget_AgentOrSkill a ipo:InstructionalWidget,
+        owl:NamedIndividual ;
+    rdfs:label "Agent or skill decision helper"@en ;
+    ds:selectionWarrant "Primitive: multi-class selector with a distinct response for each class. Discourse feature: enumeration of categories (three grounds; judged by the builder, because the grounds are enumerated in a sentence and not in a list). Span of the conclusion: 'a new agent or agentic system is justified by parallel independent parts ... or, in this research's own reading, by a context that must stay separate or by independence of judgement; otherwise the plain general agent is the default'."@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    ipo:coversLearningObjective asp:LO_AgentOrSkill ;
+    ipo:demonstratesSubject ask:AgentDesign ;
+    ipo:enforcesDomainConstraint asp:DC_AgentOrSkill ;
+    wp:demonstratesConcept ask:AgentDesign ;
+    wp:designTestPassed true ;
+    wp:instantiatesPrimitive wp:Primitive_MultiClassSelectorDistinct ;
+    dcterms:conformsTo asp:TP_AgentOrSkill ;
+    dcterms:identifier "agentOrSkill" ;
+    dcterms:isPartOf asp:Page_AgentSkills ;
+    dcterms:references ex:Pub_anthropic_multiagent_2025,
+        ex:Pub_kim_2025,
+        ex:Pub_nandi_2026,
+        ex:Pub_skillsbench_2026 ;
+    dcterms:source asd:Document_AgentSkills ;
+    rdfs:comment "Design test run on 2026-12-20 in headless Chrome 158.0.8127.107 through Playwright against the page with SHA-256 1b277b20ff08a156c8a3a9123b142a1f136f81f6fbc3791d9315fded60254646: passed."@en ;
+    skos:definition "This widget asks the three grounds for a second agent that the conclusion gives and answers with a Multi-Agent System design only if one of them holds, and otherwise with the plain General-Purpose Agent plus a skill where a measurement shows that it helps."@en .
+
+asp:Widget_SelectionAccuracy a ipo:InstructionalWidget,
+        owl:NamedIndividual ;
+    rdfs:label "Skill selection accuracy by the size of a flat library"@en ;
+    ds:selectionWarrant "Primitive: two-state simulator with asymmetric pressure. Discourse feature: asymmetric contrast (interpretive tier, judged by the builder). Span of the section Skill Selection: 'above 90% up to about 20 skills, falling to about 20% at 200'; with the section Hierarchical Skill Routing the same library, flat or routed through a hierarchy, responds differently to growth."@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    ipo:coversLearningObjective asp:LO_SkillLibraryAndSelection ;
+    ipo:demonstratesSubject ask:SkillSelection ;
+    ipo:enforcesDomainConstraint asp:DC_SelectionAccuracy ;
+    wp:demonstratesConcept ask:SkillSelection ;
+    wp:designTestPassed true ;
+    wp:instantiatesPrimitive wp:Primitive_TwoStateAsymmetricPressure ;
+    dcterms:conformsTo asp:TP_SelectionAccuracy ;
+    dcterms:identifier "selectionAccuracy" ;
+    dcterms:isPartOf asp:Sec_SkillSelection ;
+    dcterms:references ex:Pub_li_2026 ;
+    dcterms:source asd:Section_SkillSelection ;
+    rdfs:comment "Design test run on 2026-12-20 in headless Chrome 158.0.8127.107 through Playwright against the page with SHA-256 1b277b20ff08a156c8a3a9123b142a1f136f81f6fbc3791d9315fded60254646: passed."@en ;
+    skos:definition "This widget lets the reader set the size of a flat skill library and shows the selection accuracy that the one study reports at the sizes it reports, marks the sizes between them as not measured, and shows the recovery by Hierarchical Skill Routing."@en .
+
+asp:Widget_TokenMultipliers a ipo:InstructionalWidget,
+        owl:NamedIndividual ;
+    rdfs:label "Token multipliers by baseline"@en ;
+    ds:selectionWarrant "Primitive: three-tier provenance badge system. Discourse feature: mixed source tiers (mechanical tier). Span of the section Agent Architecture and Its Cost: 'about 15 times the tokens of a chat where a single agent used about 4 times (Anthropic, 2025); ... 1.4 to 4.7 times the tokens ... of the single agent (Nandi et al., 2026); ... about 54% fewer tokens (Li, 2026)': a company's engineering report, a controlled preprint and a one-author preprint, each with its own baseline."@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    ipo:coversLearningObjective asp:LO_AgentArchitectureAndItsCost ;
+    ipo:demonstratesSubject ask:TokenMultiplier ;
+    ipo:enforcesDomainConstraint asp:DC_TokenMultipliers ;
+    wp:demonstratesConcept ask:TokenMultiplier ;
+    wp:designTestPassed true ;
+    wp:instantiatesPrimitive wp:Primitive_ThreeTierProvenanceBadge ;
+    dcterms:conformsTo asp:TP_TokenMultipliers ;
+    dcterms:identifier "tokenMultipliers" ;
+    dcterms:isPartOf asp:Sec_AgentArchitectureAndItsCost ;
+    dcterms:references ex:Pub_anthropic_multiagent_2025,
+        ex:Pub_li_2026,
+        ex:Pub_nandi_2026 ;
+    dcterms:source asd:Section_AgentArchitectureAndItsCost ;
+    rdfs:comment "Design test run on 2026-12-20 in headless Chrome 158.0.8127.107 through Playwright against the page with SHA-256 1b277b20ff08a156c8a3a9123b142a1f136f81f6fbc3791d9315fded60254646: passed."@en ;
+    skos:definition "This widget lets the reader choose a baseline and shows the Token Multiplier figures that the sources state against that baseline, each with its source, and names the other sources as not comparable on that scale."@en .
+
+asp:Widget_VariantToy a ipo:InstructionalWidget,
+        owl:NamedIndividual ;
+    rdfs:label "Toy skill library as a variant"@en ;
+    ds:selectionWarrant "Primitive: coupled-variable explorer. Discourse feature: relation across attributes (interpretive tier, judged by the builder). Span of the section Variant Algebra Term: 'a variant selects features and a variability operator governs the admissibility of variants'; the relation between the selected skills and their operators is revealed by coordinated selection."@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    ipo:coversLearningObjective asp:LO_VariantAlgebraTerm ;
+    ipo:demonstratesSubject ask:Variant ;
+    ipo:enforcesDomainConstraint asp:DC_VariantToy ;
+    wp:demonstratesConcept ask:Variant ;
+    wp:designTestPassed true ;
+    wp:instantiatesPrimitive wp:Primitive_CoupledVariableExplorer ;
+    dcterms:conformsTo asp:TP_VariantToy ;
+    dcterms:identifier "variantToy" ;
+    dcterms:isPartOf asp:Sec_VariantAlgebraTerm ;
+    dcterms:references ex:Pub_vaf_vocab_6_41_0 ;
+    dcterms:source asd:Section_VariantAlgebraTerm ;
+    rdfs:comment "Design test run on 2026-12-20 in headless Chrome 158.0.8127.107 through Playwright against the page with SHA-256 1b277b20ff08a156c8a3a9123b142a1f136f81f6fbc3791d9315fded60254646: passed."@en ;
+    skos:definition "This widget lets the reader tick the skills of an invented toy library marked mandatory, optional, dependency and exclusive and shows whether the selection is an admissible Variant, as the research's own unproven reading of the Variability Operator."@en .
+
+<http://example.org/rdodi/page-selection/record/agent_skills_page_v0_1_0> psel:recordForPage asp:Page_AgentSkills ;
+    rdfs:seeAlso "agent_skills_page_selection_v0_1_0.ttl" .
+
+asp:DC_AgentOrSkill a wp:DomainConstraint,
+        owl:NamedIndividual ;
+    rdfs:label "Constraint of the widget: Agent or skill decision helper"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    wp:constraintExpression "The answer is a second agent if and only if at least one of the three grounds is answered yes; the sourced ground is shown with its source keys and the two others are marked as the research's own reading."@en ;
+    dcterms:source asd:Document_AgentSkills .
+
+asp:DC_SelectionAccuracy a wp:DomainConstraint,
+        owl:NamedIndividual ;
+    rdfs:label "Constraint of the widget: Skill selection accuracy by the size of a flat library"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    wp:constraintExpression "An accuracy is shown only at the library sizes the study reports (about 20 skills or fewer, and 200); at every size between them the widget states that no figure is measured and shows no percentage; the recovery by a hierarchy is shown only at 60 skills or more."@en ;
+    dcterms:source asd:Section_SkillSelection .
+
+asp:DC_TokenMultipliers a wp:DomainConstraint,
+        owl:NamedIndividual ;
+    rdfs:label "Constraint of the widget: Token multipliers by baseline"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    wp:constraintExpression "Figures measured against different baselines are never shown on one scale: the scale shows only the rows of the source that uses the chosen baseline, and the other sources are named without their figures."@en ;
+    dcterms:source asd:Section_AgentArchitectureAndItsCost .
+
+asp:DC_VariantToy a wp:DomainConstraint,
+        owl:NamedIndividual ;
+    rdfs:label "Constraint of the widget: Toy skill library as a variant"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    wp:constraintExpression "A selection is admissible if and only if the mandatory skill is in it, every selected skill with a dependency has the skill it needs, and exactly one skill of the exclusive group is selected."@en ;
+    dcterms:source asd:Section_VariantAlgebraTerm .
+
+asp:LO_AgenticSystemsVocabularyTerm a ipo:LearningObjective,
+        owl:NamedIndividual ;
+    rdfs:label "Relate a skill to the terms of the agentic-systems vocabulary"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_AgenticSystemsVocabularyTerm ;
+    skos:definition "A reader who reaches this objective relates a skill to the capability, tool, operation and earned competence of the agentic-systems vocabulary."@en .
+
+asp:LO_SemanticStructureForSkills a ipo:LearningObjective,
+        owl:NamedIndividual ;
+    rdfs:label "Describe the semantic structures proposed for skills"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_SemanticStructureForSkills ;
+    skos:definition "A reader who reaches this objective describes the dependency graph, the skill ontology and the compilation to OWL that the sources propose for skills."@en .
+
+asp:LO_SkillAndItsParts a ipo:LearningObjective,
+        owl:NamedIndividual ;
+    rdfs:label "Describe an agent skill and its parts"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_SkillAndItsParts ;
+    skos:definition "A reader who reaches this objective describes what an agent skill is, which parts it has and how it is loaded and governed."@en .
+
+asp:LO_SkillEvaluation a ipo:LearningObjective,
+        owl:NamedIndividual ;
+    rdfs:label "State how a skill is evaluated"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_SkillEvaluation ;
+    skos:definition "A reader who reaches this objective states how a skill is evaluated with and without it and what automatic optimisation of skills claims."@en .
+
+asp:LO_SkillFailureAndSecurity a ipo:LearningObjective,
+        owl:NamedIndividual ;
+    rdfs:label "Name the ways in which a skill fails or harms"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_SkillFailureAndSecurity ;
+    skos:definition "A reader who reaches this objective names the ways in which a skill makes an agent worse and the security findings on public skills."@en .
+
+asp:Sec_AutomaticSkillOptimisation a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Automatic Skill Optimisation"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 4.2" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillEvaluation ;
+    dcterms:source asd:Section_AutomaticSkillOptimisation,
+        "Domain class Automatic Skill Optimisation of the Stage 2 ontology; (Skill-infinity, 2026)" ;
+    skos:definition "A loop that improves a skill from the results of its own runs. Sources: (Skill-infinity, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_AutomaticSkillOptimisation .
+
+asp:Sec_Capability a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Capability"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 7.1" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_AgenticSystemsVocabularyTerm ;
+    dcterms:source asd:Section_Capability,
+        "Domain class Capability of the Stage 2 ontology; (Altunel, 2026a)" ;
+    skos:definition "A named class of action an agent can perform, independent of the tool that implements it. Sources: (Altunel, 2026a)."@en ;
+    prov:wasDerivedFrom asd:Section_Capability .
+
+asp:Sec_CoordinationOverhead a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Coordination Overhead"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3.2.1" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_ArchitectureCostMeasure ;
+    dcterms:source asd:Section_CoordinationOverhead,
+        "Domain class Coordination Overhead of the Stage 2 ontology; (Kim et al., 2025)" ;
+    skos:definition "The tokens and time a multi-agent system spends on communication between its agents rather than on the task. Sources: (Kim et al., 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_CoordinationOverhead .
+
+asp:Sec_CuratedSkill a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Curated Skill"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 1.1.1" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_AgentSkill ;
+    dcterms:source asd:Section_CuratedSkill,
+        "Domain class Curated Skill of the Stage 2 ontology; (Li et al., 2026) (Nandi et al., 2026)" ;
+    skos:definition "A skill written and maintained by people who know the task. Sources: (Li et al., 2026) (Nandi et al., 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_CuratedSkill .
+
+asp:Sec_DependencyOperator a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Dependency Operator"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 8.3.1" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_VariabilityOperator ;
+    dcterms:source asd:Section_DependencyOperator,
+        "Domain class Dependency Operator of the Stage 2 ontology; (Altunel, 2026b) (Graph-of-Skills, 2026)" ;
+    skos:definition "A variability operator that brings one feature with another: a variant that holds the first holds the second. Sources: (Altunel, 2026b) (Graph-of-Skills, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_DependencyOperator .
+
+asp:Sec_DomainProfile a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Domain Profile"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 8.4" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_VariantAlgebraTerm ;
+    dcterms:source asd:Section_DomainProfile,
+        "Domain class Domain Profile of the Stage 2 ontology; (Altunel, 2026b)" ;
+    skos:definition "The declaration of a domain in which the variant algebra is used. Sources: (Altunel, 2026b)."@en ;
+    prov:wasDerivedFrom asd:Section_DomainProfile .
+
+asp:Sec_EarnedCompetence a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Earned Competence"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 7.4" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_AgenticSystemsVocabularyTerm ;
+    dcterms:source asd:Section_EarnedCompetence,
+        "Domain class Earned Competence of the Stage 2 ontology; (Altunel, 2026a)" ;
+    skos:definition "A standing of one agent in one operation that rests on recorded experience of that agent in that operation. Sources: (Altunel, 2026a)."@en ;
+    prov:wasDerivedFrom asd:Section_EarnedCompetence .
+
+asp:Sec_ExclusiveOperator a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Exclusive Operator"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 8.3.2" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_VariabilityOperator ;
+    dcterms:source asd:Section_ExclusiveOperator,
+        "Domain class Exclusive Operator of the Stage 2 ontology; (Altunel, 2026b) (Li, 2026)" ;
+    skos:definition "A variability operator under which exactly one of its operands appears in a variant. Sources: (Altunel, 2026b) (Li, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_ExclusiveOperator .
+
+asp:Sec_Feature a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Feature"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 8.1" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_VariantAlgebraTerm ;
+    dcterms:source asd:Section_Feature,
+        "Domain class Feature of the Stage 2 ontology; (Altunel, 2026b) (Agent Skills project, 2025)" ;
+    skos:definition "A unit of a feature space from which variants are composed. Sources: (Altunel, 2026b) (Agent Skills project, 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_Feature .
+
+asp:Sec_GeneralPurposeAgent a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "General-Purpose Agent"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3.1.1" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_AgentDesign ;
+    dcterms:source asd:Section_GeneralPurposeAgent,
+        "Domain class General-Purpose Agent of the Stage 2 ontology; (Zhang and Murag, 2025)" ;
+    skos:definition "One agent runtime shared across domains, specialised at run time by the skills it loads rather than by rebuilding it. Sources: (Zhang and Murag, 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_GeneralPurposeAgent .
+
+asp:Sec_HierarchicalSkillRouting a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Hierarchical Skill Routing"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 2.3" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillLibraryAndSelection ;
+    dcterms:source asd:Section_HierarchicalSkillRouting,
+        "Domain class Hierarchical Skill Routing of the Stage 2 ontology; (Li, 2026)" ;
+    skos:definition "Routing a request through a hierarchy of skills, which recovers part of the selection accuracy lost in a large flat library. Sources: (Li, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_HierarchicalSkillRouting .
+
+asp:Sec_MaliciousSkill a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Malicious Skill"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 1.1.3" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_AgentSkill ;
+    dcterms:source asd:Section_MaliciousSkill,
+        "Domain class Malicious Skill of the Stage 2 ontology; (Liu et al., 2026b)" ;
+    skos:definition "A skill built to steal credentials or to take over the agent that installs it. Sources: (Liu et al., 2026b)."@en ;
+    prov:wasDerivedFrom asd:Section_MaliciousSkill .
+
+asp:Sec_MultiAgentCompilation a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Multi-Agent Compilation"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3.4" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_AgentArchitectureAndItsCost ;
+    dcterms:source asd:Section_MultiAgentCompilation,
+        "Domain class Multi-Agent Compilation of the Stage 2 ontology; (Li, 2026)" ;
+    skos:definition "Turning a multi-agent system into one agent with a skill library, each former agent becoming a skill. Sources: (Li, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_MultiAgentCompilation .
+
+asp:Sec_MultiAgentSystem a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Multi-Agent System"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3.1.3" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_AgentDesign ;
+    dcterms:source asd:Section_MultiAgentSystem,
+        "Domain class Multi-Agent System of the Stage 2 ontology; (Anthropic, 2025) (Kim et al., 2025)" ;
+    skos:definition "Several agents (models using tools in a loop) that work together under some coordination structure. Sources: (Anthropic, 2025) (Kim et al., 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_MultiAgentSystem .
+
+asp:Sec_OpenStandardGovernance a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Open Standard Governance"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 1.8" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillAndItsParts ;
+    dcterms:source asd:Section_OpenStandardGovernance,
+        "Domain class Open Standard Governance of the Stage 2 ontology; (Anthropic, 2026) (Agent Skills project, 2025)" ;
+    skos:definition "A specification held by a neutral foundation with versioned releases and a public proposal process. Sources: (Anthropic, 2026) (Agent Skills project, 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_OpenStandardGovernance .
+
+asp:Sec_Operation a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Operation"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 7.3" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_AgenticSystemsVocabularyTerm ;
+    dcterms:source asd:Section_Operation,
+        "Domain class Operation of the Stage 2 ontology; (Altunel, 2026a) (Agent Skills project, 2025)" ;
+    skos:definition "A unit of work with a declared contract: what it takes, what it gives, what must hold before and after, and the check that proves it worked. Sources: (Altunel, 2026a) (Agent Skills project, 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_Operation .
+
+asp:Sec_PairedSkillEvaluation a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Paired Skill Evaluation"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 4.1" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillEvaluation ;
+    dcterms:source asd:Section_PairedSkillEvaluation,
+        "Domain class Paired Skill Evaluation of the Stage 2 ontology; (Li et al., 2026) (Tank and Nama, 2026)" ;
+    skos:definition "Running the same task with and without a skill, with a deterministic verifier, to measure what the skill adds or costs. Sources: (Li et al., 2026) (Tank and Nama, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_PairedSkillEvaluation .
+
+asp:Sec_ParallelizableTask a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Parallelizable Task"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3.3.1" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_TaskKind ;
+    dcterms:source asd:Section_ParallelizableTask,
+        "Domain class Parallelizable Task of the Stage 2 ontology; (Kim et al., 2025) (Anthropic, 2025)" ;
+    skos:definition "A task that divides into independent parts; on the one such task reported, centralized coordination improved performance. Sources: (Kim et al., 2025) (Anthropic, 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_ParallelizableTask .
+
+asp:Sec_ProceduralKnowledge a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Procedural Knowledge"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 1.6" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillAndItsParts ;
+    dcterms:source asd:Section_ProceduralKnowledge,
+        "Domain class Procedural Knowledge of the Stage 2 ontology; (Li et al., 2026) (Agentic-systems session, 2026) (Agent Skills project, 2025)" ;
+    skos:definition "Knowledge of how a task is done, which skills package and which models benefit from reading but cannot reliably write for themselves. Sources: (Li et al., 2026) (Agentic-systems session, 2026) (Agent Skills project, 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_ProceduralKnowledge .
+
+asp:Sec_ProgressiveDisclosure a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Progressive Disclosure"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 1.7" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillAndItsParts ;
+    dcterms:source asd:Section_ProgressiveDisclosure,
+        "Domain class Progressive Disclosure of the Stage 2 ontology; (Agent Skills project, 2025)" ;
+    skos:definition "Loading a skill in three steps: name and description at start, the instructions when the skill is activated, other files only when they are required. Sources: (Agent Skills project, 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_ProgressiveDisclosure .
+
+asp:Sec_SelfGeneratedSkill a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Self-Generated Skill"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 1.1.2" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_AgentSkill ;
+    dcterms:source asd:Section_SelfGeneratedSkill,
+        "Domain class Self-Generated Skill of the Stage 2 ontology; (Li et al., 2026) (Skill-infinity, 2026)" ;
+    skos:definition "A skill the model writes for itself before a task; on average it gives no benefit. Sources: (Li et al., 2026) (Skill-infinity, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_SelfGeneratedSkill .
+
+asp:Sec_SemanticConfusability a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Semantic Confusability"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 2.5" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillLibraryAndSelection ;
+    dcterms:source asd:Section_SemanticConfusability,
+        "Domain class Semantic Confusability of the Stage 2 ontology; (Li, 2026)" ;
+    skos:definition "Two or more skills whose descriptions are close enough in meaning that the agent selects the wrong one. Sources: (Li, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_SemanticConfusability .
+
+asp:Sec_SequentialReasoningTask a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Sequential Reasoning Task"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3.3.2" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_TaskKind ;
+    dcterms:source asd:Section_SequentialReasoningTask,
+        "Domain class Sequential Reasoning Task of the Stage 2 ontology; (Kim et al., 2025)" ;
+    skos:definition "A task whose steps depend on each other in order, where every multi-agent variant tested degraded performance. Sources: (Kim et al., 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_SequentialReasoningTask .
+
+asp:Sec_SingleAgentSystem a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Single-Agent System"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3.1.2" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_AgentDesign ;
+    dcterms:source asd:Section_SingleAgentSystem,
+        "Domain class Single-Agent System of the Stage 2 ontology; (Kim et al., 2025) (Nandi et al., 2026) (Li, 2026)" ;
+    skos:definition "One agent that performs all reasoning and acting steps in sequence with one memory. Sources: (Kim et al., 2025) (Nandi et al., 2026) (Li, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_SingleAgentSystem .
+
+asp:Sec_SkillCompilationToOwl a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill Compilation to OWL"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 6.3" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SemanticStructureForSkills ;
+    dcterms:source asd:Section_SkillCompilationToOwl,
+        "Domain class Skill Compilation to OWL of the Stage 2 ontology; (Mareasw, 2026)" ;
+    skos:definition "Extracting the dependencies, inputs, intents and operations of a skill from its text into an OWL ontology that is validated and queried. Sources: (Mareasw, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillCompilationToOwl .
+
+asp:Sec_SkillDependencyGraph a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill Dependency Graph"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 6.1" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SemanticStructureForSkills ;
+    dcterms:source asd:Section_SkillDependencyGraph,
+        "Domain class Skill Dependency Graph of the Stage 2 ontology; (Graph-of-Skills, 2026)" ;
+    skos:definition "A directed graph whose nodes are skills and whose edges say which skill another needs first or follows in a workflow. Sources: (Graph-of-Skills, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillDependencyGraph .
+
+asp:Sec_SkillDescription a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill Description"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 1.3" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillAndItsParts ;
+    dcterms:source asd:Section_SkillDescription,
+        "Domain class Skill Description of the Stage 2 ontology; (Agent Skills project, 2025) (Li, 2026) (Song and Wei, 2026)" ;
+    skos:definition "The text of at most 1024 characters that says what a skill does and when to use it; the agent selects a skill by it. Sources: (Agent Skills project, 2025) (Li, 2026) (Song and Wei, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillDescription .
+
+asp:Sec_SkillLibrary a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill Library"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 2.1" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillLibraryAndSelection ;
+    dcterms:source asd:Section_SkillLibrary,
+        "Domain class Skill Library of the Stage 2 ontology; (Li, 2026)" ;
+    skos:definition "The set of skills available to one agent, from which it selects. Sources: (Li, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillLibrary .
+
+asp:Sec_SkillMd a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "SKILL.md"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 1.2" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillAndItsParts ;
+    dcterms:source asd:Section_SkillMd,
+        "Domain class SKILL.md of the Stage 2 ontology; (Agent Skills project, 2025) (Mareasw, 2026)" ;
+    skos:definition "The one required file of a skill: YAML frontmatter with the name and the description of the skill, then the instructions in Markdown. Sources: (Agent Skills project, 2025) (Mareasw, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillMd .
+
+asp:Sec_SkillOntology a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill Ontology"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 6.2" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SemanticStructureForSkills ;
+    dcterms:source asd:Section_SkillOntology,
+        "Domain class Skill Ontology of the Stage 2 ontology; (SkillNet, 2026)" ;
+    skos:definition "A formal structure that organises skills by taxonomy, by the relations between them and by the packages that hold them. Sources: (SkillNet, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillOntology .
+
+asp:Sec_SkillReferenceFile a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill Reference File"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 1.5" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillAndItsParts ;
+    dcterms:source asd:Section_SkillReferenceFile,
+        "Domain class Skill Reference File of the Stage 2 ontology; (Agent Skills project, 2025)" ;
+    skos:definition "Additional documentation in a skill that the agent reads on demand. Sources: (Agent Skills project, 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillReferenceFile .
+
+asp:Sec_SkillRegistry a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill Registry"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 2.6" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillLibraryAndSelection ;
+    dcterms:source asd:Section_SkillRegistry,
+        "Domain class Skill Registry of the Stage 2 ontology; (Liu et al., 2026b) (Liu et al., 2026a)" ;
+    skos:definition "A public place where third-party skills are indexed, searched and installed. Sources: (Liu et al., 2026b) (Liu et al., 2026a)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillRegistry .
+
+asp:Sec_SkillRegression a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill Regression"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 5.1.1" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillInducedFailure ;
+    dcterms:source asd:Section_SkillRegression,
+        "Domain class Skill Regression of the Stage 2 ontology; (Tank and Nama, 2026) (Li et al., 2026)" ;
+    skos:definition "A task that a skill makes worse than it was without the skill. Sources: (Tank and Nama, 2026) (Li et al., 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillRegression .
+
+asp:Sec_SkillScript a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill Script"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 1.4" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillAndItsParts ;
+    dcterms:source asd:Section_SkillScript,
+        "Domain class Skill Script of the Stage 2 ontology; (Agent Skills project, 2025) (Liu et al., 2026a) (Liu et al., 2026b)" ;
+    skos:definition "Executable code bundled in a skill that the agent can run. Sources: (Agent Skills project, 2025) (Liu et al., 2026a) (Liu et al., 2026b)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillScript .
+
+asp:Sec_SkillShadowing a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill Shadowing"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 2.4" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillLibraryAndSelection ;
+    dcterms:source asd:Section_SkillShadowing,
+        "Domain class Skill Shadowing of the Stage 2 ontology; (Song and Wei, 2026) (Mareasw, 2026)" ;
+    skos:definition "A skill of the library being selected in place of the right one, the effect of which grows with the size of the library; semantic confusability is one cause of it. Sources: (Song and Wei, 2026) (Mareasw, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillShadowing .
+
+asp:Sec_SkillVulnerability a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill Vulnerability"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 5.3" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillFailureAndSecurity ;
+    dcterms:source asd:Section_SkillVulnerability,
+        "Domain class Skill Vulnerability of the Stage 2 ontology; (Liu et al., 2026a)" ;
+    skos:definition "A weakness in a skill that enables prompt injection, data exfiltration, privilege escalation or a supply-chain attack. Sources: (Liu et al., 2026a)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillVulnerability .
+
+asp:Sec_TokenMultiplier a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Token Multiplier"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3.2.2" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_ArchitectureCostMeasure ;
+    dcterms:source asd:Section_TokenMultiplier,
+        "Domain class Token Multiplier of the Stage 2 ontology; (Nandi et al., 2026) (Anthropic, 2025)" ;
+    skos:definition "The ratio of the tokens an architecture spends to those of the single agent on the same work. Sources: (Nandi et al., 2026) (Anthropic, 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_TokenMultiplier .
+
+asp:Sec_Tool a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Tool"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 7.2" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_AgenticSystemsVocabularyTerm ;
+    dcterms:source asd:Section_Tool,
+        "Domain class Tool of the Stage 2 ontology; (Altunel, 2026a)" ;
+    skos:definition "A concrete, invocable implementation of one or more capabilities. Sources: (Altunel, 2026a)."@en ;
+    prov:wasDerivedFrom asd:Section_Tool .
+
+asp:Sec_Variant a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Variant"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 8.2" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_VariantAlgebraTerm ;
+    dcterms:source asd:Section_Variant,
+        "Domain class Variant of the Stage 2 ontology; (Altunel, 2026b)" ;
+    skos:definition "One valid selection of features produced by applying the operators of the algebra. Sources: (Altunel, 2026b)."@en ;
+    prov:wasDerivedFrom asd:Section_Variant .
+
+asp:Sec_VerificationDisplacement a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Verification Displacement"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 5.2" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillFailureAndSecurity ;
+    dcterms:source asd:Section_VerificationDisplacement,
+        "Domain class Verification Displacement of the Stage 2 ontology; (Tank and Nama, 2026)" ;
+    skos:definition "A procedure in a skill suppressing the checks the agent would otherwise make on its own output. Sources: (Tank and Nama, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_VerificationDisplacement .
+
+asp:Source_AgentSkillsDocument a ipo:SourceDocument,
+        owl:NamedIndividual ;
+    rdfs:label "Fewer agents with richer skills: costs, benefits, trend, and the use of ontologies and the Variant Algebra Framework for agent skills - a research input"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    ipo:hasLearningObjective asp:LO_AgentArchitectureAndItsCost,
+        asp:LO_AgentOrSkill,
+        asp:LO_AgenticSystemsVocabularyTerm,
+        asp:LO_SemanticStructureForSkills,
+        asp:LO_SkillAndItsParts,
+        asp:LO_SkillEvaluation,
+        asp:LO_SkillFailureAndSecurity,
+        asp:LO_SkillLibraryAndSelection,
+        asp:LO_VariantAlgebraTerm ;
+    dcterms:source asd:Document_AgentSkills ;
+    skos:definition "The Stage 3 document of the agent-skills-rdodi run, version 0.1.0, is the source document that the page represents."@en .
+
+asp:TP_AgentOrSkill a wp:TestProcedure,
+        owl:NamedIndividual ;
+    rdfs:label "Design test of the widget: Agent or skill decision helper"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    wp:testCode """def test(page):
+    # Constraint: a second agent is the answer only if at least one of the three grounds holds;
+    # otherwise the plain general agent, plus a skill only where a measurement shows it helps.
+    page.evaluate("switchTop('overview')")
+    w = page.locator('#view-overview [data-widget="agentOrSkill"]')
+    assert w.count() == 1, "the widget is not inside the conclusion"
+    import itertools
+    qs = ('parallel', 'context', 'judgement')
+    for combo in itertools.product(('no', 'yes'), repeat=3):
+        for q, a in zip(qs, combo):
+            w.locator('input[name="aos-%s"][value="%s"]' % (q, a)).check()
+        out = w.locator('[data-out="verdict"]'); verdict, text = out.get_attribute('data-verdict'), out.inner_text()
+        if 'yes' in combo:
+            assert verdict == 'second-agent', (combo, verdict)
+            assert ('kim_2025' in text) == (combo[0] == 'yes'), (combo, text)
+            assert ("own reading" in text) == ('yes' in combo[1:]), (combo, text)
+        else:
+            assert verdict == 'general-agent' and 'plain general agent' in text and 'nandi_2026' in text and 'skillsbench_2026' in text, (combo, text)""" ;
+    dcterms:source asd:Document_AgentSkills ;
+    skos:definition "A Playwright design test, in Python, that proves on the rendered page that the widget keeps its domain constraint."@en .
+
+asp:TP_SelectionAccuracy a wp:TestProcedure,
+        owl:NamedIndividual ;
+    rdfs:label "Design test of the widget: Skill selection accuracy by the size of a flat library"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    wp:testCode """def test(page):
+    # Constraint: an accuracy is shown only at the library sizes the study reports (about 20 or
+    # fewer, and 200); between them the widget says "not measured" and shows no percentage.
+    page.evaluate("selectPrinciple('SkillSelection')")
+    w = page.locator('#detailpane [data-widget="selectionAccuracy"]')
+    assert w.count() == 1, "the widget is not inside the Skill Selection section"
+    slider = w.locator('input[type=range]'); flat = w.locator('[data-out="flat"]'); hier = w.locator('[data-out="hier"]')
+    for n in range(1, 201):
+        slider.fill(str(n))
+        status, text = flat.get_attribute('data-status'), flat.inner_text()
+        if n <= 20:
+            assert status == 'reported' and 'bove 90%' in text, (n, status, text)
+        elif n < 200:
+            assert status == 'not-measured' and 'ot measured' in text and '%' not in text, (n, status, text)
+        else:
+            assert status == 'reported' and 'bout 20%' in text, (n, status, text)
+    box = w.locator('input[type=checkbox]'); box.check()
+    for n in (1, 20, 59, 60, 61, 200):
+        slider.fill(str(n)); text = hier.inner_text()
+        if n >= 60:
+            assert hier.get_attribute('data-status') == 'reported' and '37 to 40' in text and '9 to 10' in text, (n, text)
+        else:
+            assert hier.get_attribute('data-status') == 'not-reported' and '37' not in text and '9 to 10' not in text, (n, text)
+    box.uncheck(); assert hier.is_hidden()""" ;
+    dcterms:source asd:Section_SkillSelection ;
+    skos:definition "A Playwright design test, in Python, that proves on the rendered page that the widget keeps its domain constraint."@en .
+
+asp:TP_TokenMultipliers a wp:TestProcedure,
+        owl:NamedIndividual ;
+    rdfs:label "Design test of the widget: Token multipliers by baseline"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    wp:testCode """def test(page):
+    # Constraint: figures with different baselines are never on one scale; choosing a baseline
+    # shows only the rows of the source that uses it, and names the others without their figures.
+    page.evaluate("selectPrinciple('AgentArchitectureAndItsCost')")
+    w = page.locator('#detailpane [data-widget="tokenMultipliers"]')
+    assert w.count() == 1, "the widget is not inside the Agent Architecture and Its Cost section"
+    own = {'chat': ['4', '15'], 'single': ['1.4', '4.7'], 'mas': ['53.7']}
+    import re
+    for b in ('chat', 'single', 'mas'):
+        w.locator('button[data-baseline="%s"]' % b).click()
+        rows = w.locator('[data-row]'); assert rows.count() >= 1
+        for i in range(rows.count()):
+            assert rows.nth(i).get_attribute('data-row') == b, "a row of another baseline is on this scale"
+        vals = ' '.join(w.locator('[data-row] .val').all_inner_texts())
+        nums = re.findall(r'\\d+(?:\\.\\d+)?', vals)
+        assert sorted(nums) == sorted(own[b]), (b, nums)
+        scale = w.locator('[data-out="scale"]').inner_text()
+        foreign = [x for k in own if k != b for x in own[k]]
+        assert not [x for x in re.findall(r'(?<![\\w.])\\d+(?:\\.\\d+)?(?!\\w)', scale) if x in foreign and x not in own[b]], (b, scale)
+        others = w.locator('[data-out="others"]').inner_text()
+        assert not re.findall(r'\\d+(?:\\.\\d+)?\\s*(?:times|%)', others), "another baseline's figure is shown beside this scale: " + others
+        assert w.locator('button[data-baseline="%s"]' % b).get_attribute('aria-pressed') == 'true'""" ;
+    dcterms:source asd:Section_AgentArchitectureAndItsCost ;
+    skos:definition "A Playwright design test, in Python, that proves on the rendered page that the widget keeps its domain constraint."@en .
+
+asp:TP_VariantToy a wp:TestProcedure,
+        owl:NamedIndividual ;
+    rdfs:label "Design test of the widget: Toy skill library as a variant"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    wp:testCode """def test(page):
+    # Constraint: a selection is an admissible variant iff the mandatory skill is in it, every
+    # dependency is met and exactly one skill of the exclusive group is chosen (all 64 selections).
+    page.evaluate("selectPrinciple('VariantAlgebraTerm')")
+    w = page.locator('#detailpane [data-widget="variantToy"]')
+    assert w.count() == 1, "the widget is not inside the Variant Algebra Term section"
+    text = w.inner_text()
+    assert 'toy example' in text and 'unproven' in text, "the widget does not say that it is a toy example and an unproven reading"
+    import itertools
+    ids = ['house-rules', 'pdf-export', 'table-extract', 'report-build', 'cite-apa', 'cite-ieee']
+    seen = 0
+    for bits in itertools.product((False, True), repeat=6):
+        sel = dict(zip(ids, bits))
+        for i in ids:
+            w.locator('input[data-skill="%s"]' % i).set_checked(sel[i])
+        expected = sel['house-rules'] and (not sel['report-build'] or sel['table-extract']) and (sel['cite-apa'] != sel['cite-ieee'])
+        out = w.locator('[data-out="variant"]')
+        assert (out.get_attribute('data-admissible') == 'true') == expected, (sel, out.inner_text())
+        if expected: seen += 1
+        else: assert w.locator('[data-out="reasons"] li').count() >= 1, sel
+    assert seen >= 1""" ;
+    dcterms:source asd:Section_VariantAlgebraTerm ;
+    skos:definition "A Playwright design test, in Python, that proves on the rendered page that the widget keeps its domain constraint."@en .
+
+asp:LO_AgentArchitectureAndItsCost a ipo:LearningObjective,
+        owl:NamedIndividual ;
+    rdfs:label "Compare the token cost of agent architectures by their baselines"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_AgentArchitectureAndItsCost ;
+    skos:definition "A reader who reaches this objective compares what the sources report on the token multiplier of single-agent and multi-agent designs and states the baseline of each figure."@en .
+
+asp:LO_AgentOrSkill a ipo:LearningObjective,
+        owl:NamedIndividual ;
+    rdfs:label "Decide when a second agent is justified"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Document_AgentSkills ;
+    skos:definition "A reader who reaches this objective decides whether a piece of work justifies a second agent or is served by the plain general agent with a skill, on the grounds that the conclusion gives."@en .
+
+asp:LO_SkillLibraryAndSelection a ipo:LearningObjective,
+        owl:NamedIndividual ;
+    rdfs:label "Explain why a flat skill library does not scale"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_SkillLibraryAndSelection ;
+    skos:definition "A reader who reaches this objective explains how the accuracy of skill selection changes with the size of a flat skill library and what a hierarchy recovers."@en .
+
+asp:LO_VariantAlgebraTerm a ipo:LearningObjective,
+        owl:NamedIndividual ;
+    rdfs:label "Read a skill set as a variant of a skill feature space"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_VariantAlgebraTerm ;
+    skos:definition "A reader who reaches this objective reads a set of skills as a variant and decides whether a selection is admissible under the mandatory, optional, dependency and exclusive operators."@en .
+
+asp:Sec_SkillInducedFailure a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill-Induced Failure"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 5.1" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillFailureAndSecurity ;
+    dcterms:source asd:Section_SkillInducedFailure,
+        "Domain class Skill-Induced Failure of the Stage 2 ontology; (Dong et al., 2026)" ;
+    skos:definition "A failure of an agent run that is caused by the skill it loaded; a skill regression is such a failure on a task that passed without the skill. Sources: (Dong et al., 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillInducedFailure .
+
+asp:Sec_SkillSelection a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill Selection"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 2.2" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillLibraryAndSelection ;
+    dcterms:source asd:Section_SkillSelection,
+        "Domain class Skill Selection of the Stage 2 ontology; (Li, 2026) (Agent Skills project, 2025)" ;
+    skos:definition "The agent choosing which skill of its library to activate for a request. Sources: (Li, 2026) (Agent Skills project, 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillSelection .
+
+asp:Sec_ArchitectureCostMeasure a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Architecture Cost Measure"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3.2" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_AgentArchitectureAndItsCost ;
+    dcterms:source asd:Section_ArchitectureCostMeasure,
+        "Domain class Architecture Cost Measure of the Stage 2 ontology; (Kim et al., 2025) (Nandi et al., 2026) (Li, 2026)" ;
+    skos:definition "A measure of what an agent architecture spends beyond the work itself, stated against the single agent. Sources: (Kim et al., 2025) (Nandi et al., 2026) (Li, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_ArchitectureCostMeasure .
+
+asp:Sec_SkillEvaluation a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill Evaluation"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 4" ;
+    dcterms:isPartOf asp:Page_AgentSkills ;
+    dcterms:source asd:Section_SkillEvaluation,
+        "Domain class Skill Evaluation of the Stage 2 ontology; (Li et al., 2026) (Skill-infinity, 2026) (Tank and Nama, 2026)" ;
+    skos:definition "A way of finding out what a skill adds or costs, or of improving a skill from the results of its runs. Sources: (Li et al., 2026) (Skill-infinity, 2026) (Tank and Nama, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillEvaluation .
+
+asp:Sec_TaskKind a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Task Kind"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3.3" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_AgentArchitectureAndItsCost ;
+    dcterms:source asd:Section_TaskKind,
+        "Domain class Task Kind of the Stage 2 ontology; (Kim et al., 2025)" ;
+    skos:definition "A kind of task, told apart by whether its parts are independent or depend on each other in order, on which single-agent and multi-agent designs were compared. Sources: (Kim et al., 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_TaskKind .
+
+asp:Sec_VariabilityOperator a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Variability Operator"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 8.3" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_VariantAlgebraTerm ;
+    dcterms:source asd:Section_VariabilityOperator,
+        "Domain class Variability Operator of the Stage 2 ontology; (Altunel, 2026b)" ;
+    skos:definition "An operator that governs which variants are admissible: mandatory, optional, exclusive, or, dependency, repetition. Sources: (Altunel, 2026b)."@en ;
+    prov:wasDerivedFrom asd:Section_VariabilityOperator .
+
+asp:Sec_AgentDesign a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Agent Design"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3.1" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_AgentArchitectureAndItsCost ;
+    dcterms:source asd:Section_AgentDesign,
+        "Domain class Agent Design of the Stage 2 ontology; (Zhang and Murag, 2025) (Kim et al., 2025) (Anthropic, 2025) (Nandi et al., 2026)" ;
+    skos:definition "A way of arranging one or more agents to do work: one general-purpose agent specialised by skills, one agent doing every step, or several agents under a coordination structure. Sources: (Zhang and Murag, 2025) (Kim et al., 2025) (Anthropic, 2025) (Nandi et al., 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_AgentDesign .
+
+asp:Sec_AgentSkill a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Agent Skill"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 1.1" ;
+    dcterms:isPartOf asp:Page_AgentSkills,
+        asp:Sec_SkillAndItsParts ;
+    dcterms:source asd:Section_AgentSkill,
+        "Domain class Agent Skill of the Stage 2 ontology; (Agent Skills project, 2025) (Li et al., 2026)" ;
+    skos:definition "A folder of procedural knowledge (instructions, and optionally scripts and reference material) that teaches a general-purpose agent one task or domain and is loaded when the task calls for it. Sources: (Agent Skills project, 2025) (Li et al., 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_AgentSkill .
+
+asp:Sec_SemanticStructureForSkills a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Semantic Structure for Skills"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 6" ;
+    dcterms:isPartOf asp:Page_AgentSkills ;
+    dcterms:source asd:Section_SemanticStructureForSkills,
+        "Domain class Semantic Structure for Skills of the Stage 2 ontology; (Graph-of-Skills, 2026) (SkillNet, 2026) (Mareasw, 2026) (Agent Skills project, 2025) (Li, 2026) (Song and Wei, 2026) (Liu et al., 2026a)" ;
+    skos:definition "A formal structure laid over skills (a graph, an ontology, a compilation into OWL) so that they are retrieved, organised or checked by their relations and not only by the free text of their descriptions. Sources: (Graph-of-Skills, 2026) (SkillNet, 2026) (Mareasw, 2026) (Agent Skills project, 2025) (Li, 2026) (Song and Wei, 2026) (Liu et al., 2026a)."@en ;
+    prov:wasDerivedFrom asd:Section_SemanticStructureForSkills .
+
+asp:Sec_SkillFailureAndSecurity a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill Failure and Security"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 5" ;
+    dcterms:isPartOf asp:Page_AgentSkills ;
+    dcterms:source asd:Section_SkillFailureAndSecurity,
+        "Domain class Skill Failure and Security of the Stage 2 ontology; (Dong et al., 2026) (Tank and Nama, 2026) (Liu et al., 2026a) (Li et al., 2026) (Nandi et al., 2026) (Liu et al., 2026b)" ;
+    skos:definition "A way in which a loaded skill makes a run worse or exposes the system that runs it, and a named cause of such harm. Sources: (Dong et al., 2026) (Tank and Nama, 2026) (Liu et al., 2026a) (Li et al., 2026) (Nandi et al., 2026) (Liu et al., 2026b)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillFailureAndSecurity .
+
+asp:Sec_AgenticSystemsVocabularyTerm a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Agentic-Systems Vocabulary Term"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 7" ;
+    dcterms:isPartOf asp:Page_AgentSkills ;
+    dcterms:source asd:Section_AgenticSystemsVocabularyTerm,
+        "Domain class Agentic-Systems Vocabulary Term of the Stage 2 ontology; (Altunel, 2026a) (Agent Skills project, 2025) (Agentic-systems session, 2026)" ;
+    skos:definition "A term defined by the agentic-systems vocabulary 1.0.0 that the research reads beside the agent skill; that vocabulary has no class for a skill. Sources: (Altunel, 2026a) (Agent Skills project, 2025) (Agentic-systems session, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_AgenticSystemsVocabularyTerm .
+
+asp:Sec_AgentArchitectureAndItsCost a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Agent Architecture and Its Cost"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3" ;
+    dcterms:isPartOf asp:Page_AgentSkills ;
+    dcterms:source asd:Section_AgentArchitectureAndItsCost,
+        "Domain class Agent Architecture and Its Cost of the Stage 2 ontology; (Zhang and Murag, 2025) (Kim et al., 2025) (Nandi et al., 2026) (Li, 2026) (Anthropic, 2025)" ;
+    skos:definition "The ways of arranging one or more agents to do work, the turning of one arrangement into another, the measures of what an arrangement costs and the kinds of task on which the arrangements were compared. Sources: (Zhang and Murag, 2025) (Kim et al., 2025) (Nandi et al., 2026) (Li, 2026) (Anthropic, 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_AgentArchitectureAndItsCost .
+
+asp:Sec_VariantAlgebraTerm a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Variant Algebra Term"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 8" ;
+    dcterms:isPartOf asp:Page_AgentSkills ;
+    dcterms:source asd:Section_VariantAlgebraTerm,
+        "Domain class Variant Algebra Term of the Stage 2 ontology; (Altunel, 2026b) (Li, 2026)" ;
+    skos:definition "A term defined by the domain vocabulary 6.41.0 of the Variant Algebra Framework (VAF) that the research proposes, as its own unproven reading, for describing sets of skills. Sources: (Altunel, 2026b) (Li, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_VariantAlgebraTerm .
+
+asp:Sec_SkillLibraryAndSelection a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill Library and Selection"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 2" ;
+    dcterms:isPartOf asp:Page_AgentSkills ;
+    dcterms:source asd:Section_SkillLibraryAndSelection,
+        "Domain class Skill Library and Selection of the Stage 2 ontology; (Li, 2026) (Song and Wei, 2026) (Liu et al., 2026b) (Liu et al., 2026a)" ;
+    skos:definition "The collections that hold skills (the library of one agent, the public registry) and the choosing of one skill from a library, with the two named ways in which that choosing goes wrong and the one named way of recovering it. Sources: (Li, 2026) (Song and Wei, 2026) (Liu et al., 2026b) (Liu et al., 2026a)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillLibraryAndSelection .
+
+asp:Sec_SkillAndItsParts a ipo:ContentRegion,
+        owl:NamedIndividual ;
+    rdfs:label "Skill and Its Parts"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 1" ;
+    dcterms:isPartOf asp:Page_AgentSkills ;
+    dcterms:source asd:Section_SkillAndItsParts,
+        "Domain class Skill and Its Parts of the Stage 2 ontology; (Agent Skills project, 2025) (Anthropic, 2026) (Zhang and Murag, 2025) (Li et al., 2026) (Tank and Nama, 2026) (Dong et al., 2026) (Li, 2026) (Song and Wei, 2026) (Graph-of-Skills, 2026) (SkillNet, 2026) (Mareasw, 2026) (Liu et al., 2026a) (Liu et al., 2026b) (Skill-infinity, 2026)" ;
+    skos:definition "The agent skill as its standard defines it: the skill itself and its kinds, the files it is made of, the knowledge it packages, the way it is loaded and the way its specification is governed. Sources: (Agent Skills project, 2025) (Anthropic, 2026) (Zhang and Murag, 2025) (Li et al., 2026) (Tank and Nama, 2026) (Dong et al., 2026) (Li, 2026) (Song and Wei, 2026) (Graph-of-Skills, 2026) (SkillNet, 2026) (Mareasw, 2026) (Liu et al., 2026a) (Liu et al., 2026b) (Skill-infinity, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_SkillAndItsParts .
+
+asp:Prov_AuthoredForThePage a rdodi-domain:AuthoredForDomainOntologyV1,
+        owl:NamedIndividual ;
+    rdfs:label "Written for the page"@en ;
+    dcterms:source asd:Document_AgentSkills ;
+    skos:definition "The four widgets, their constraints and design tests and the nine learning objectives were written for the page; every figure they show is a figure of the Stage 1 research file with its source, and the two grounds without a source and the reading of skills as features are marked on the page as the research's own reading; the library of the variant widget is an invented toy example."@en .
+
+asp:Page_AgentSkills a ipo:InteractiveHTMLSurface,
+        ipo:Page,
+        owl:NamedIndividual ;
+    rdfs:label "Fewer agents with richer skills: interactive page"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    ipo:hasContentRegion asp:Sec_AgentArchitectureAndItsCost,
+        asp:Sec_AgentDesign,
+        asp:Sec_AgentSkill,
+        asp:Sec_AgenticSystemsVocabularyTerm,
+        asp:Sec_ArchitectureCostMeasure,
+        asp:Sec_AutomaticSkillOptimisation,
+        asp:Sec_Capability,
+        asp:Sec_CoordinationOverhead,
+        asp:Sec_CuratedSkill,
+        asp:Sec_DependencyOperator,
+        asp:Sec_DomainProfile,
+        asp:Sec_EarnedCompetence,
+        asp:Sec_ExclusiveOperator,
+        asp:Sec_Feature,
+        asp:Sec_GeneralPurposeAgent,
+        asp:Sec_HierarchicalSkillRouting,
+        asp:Sec_MaliciousSkill,
+        asp:Sec_MultiAgentCompilation,
+        asp:Sec_MultiAgentSystem,
+        asp:Sec_OpenStandardGovernance,
+        asp:Sec_Operation,
+        asp:Sec_PairedSkillEvaluation,
+        asp:Sec_ParallelizableTask,
+        asp:Sec_ProceduralKnowledge,
+        asp:Sec_ProgressiveDisclosure,
+        asp:Sec_SelfGeneratedSkill,
+        asp:Sec_SemanticConfusability,
+        asp:Sec_SemanticStructureForSkills,
+        asp:Sec_SequentialReasoningTask,
+        asp:Sec_SingleAgentSystem,
+        asp:Sec_SkillAndItsParts,
+        asp:Sec_SkillCompilationToOwl,
+        asp:Sec_SkillDependencyGraph,
+        asp:Sec_SkillDescription,
+        asp:Sec_SkillEvaluation,
+        asp:Sec_SkillFailureAndSecurity,
+        asp:Sec_SkillInducedFailure,
+        asp:Sec_SkillLibrary,
+        asp:Sec_SkillLibraryAndSelection,
+        asp:Sec_SkillMd,
+        asp:Sec_SkillOntology,
+        asp:Sec_SkillReferenceFile,
+        asp:Sec_SkillRegistry,
+        asp:Sec_SkillRegression,
+        asp:Sec_SkillScript,
+        asp:Sec_SkillSelection,
+        asp:Sec_SkillShadowing,
+        asp:Sec_SkillVulnerability,
+        asp:Sec_TaskKind,
+        asp:Sec_TokenMultiplier,
+        asp:Sec_Tool,
+        asp:Sec_VariabilityOperator,
+        asp:Sec_Variant,
+        asp:Sec_VariantAlgebraTerm,
+        asp:Sec_VerificationDisplacement ;
+    ipo:hasSourceDocument asp:Source_AgentSkillsDocument ;
+    dcterms:hasFormat "agent_skills_page_v0_1_0.html" ;
+    dcterms:identifier "agent_skills_page_v0_1_0.html" ;
+    dcterms:source asd:Document_AgentSkills,
+        "Research file agent_skills_research v0.1.0 and the Stage 2 domain ontology agent_skills v0.1.0 of the agent-skills-rdodi run; (Agent Skills project, 2025) (Anthropic, 2026) (Li et al., 2026) (Nandi et al., 2026) (Kim et al., 2025) (Li, 2026) (Altunel, 2026a) (Altunel, 2026b)" ;
+    skos:definition "An interactive page that renders the Stage 3 document of the agent-skills-rdodi run: its abstract, its conclusion and recommendation, its 55 sections in the hierarchy of the Stage 2 taxonomy and its 20 references, with a permanent navigation tree, a bar of the major sections, a grounded question console over its own content and four widgets placed in the sections that introduce their concepts. It is built with the corpus shell and its instantiation script and makes no network request."@en .
+
+asp:Prov_DerivedFromTheDocument a rdodi-domain:ReportSubjectInput,
+        owl:NamedIndividual ;
+    rdfs:label "Carried over from the Stage 3 document"@en ;
+    dcterms:source asd:Document_AgentSkills ;
+    skos:definition "The page and its 55 content regions carry the title, text, numbers and citations of the Stage 3 document unchanged; they add no claim of their own."@en .
+

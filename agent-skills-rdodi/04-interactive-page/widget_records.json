@@ -1,0 +1,24 @@
+{
+ "page": "agent_skills_page_v0_1_0.html",
+ "page_sha256": "1b277b20ff08a156c8a3a9123b142a1f136f81f6fbc3791d9315fded60254646",
+ "run_on": "2026-12-20",
+ "browser": "headless Chrome 158.0.8127.107 through Playwright",
+ "widgets": {
+  "agentOrSkill": {
+   "passed": true,
+   "test_procedure": "TP_AgentOrSkill"
+  },
+  "selectionAccuracy": {
+   "passed": true,
+   "test_procedure": "TP_SelectionAccuracy"
+  },
+  "tokenMultipliers": {
+   "passed": true,
+   "test_procedure": "TP_TokenMultipliers"
+  },
+  "variantToy": {
+   "passed": true,
+   "test_procedure": "TP_VariantToy"
+  }
+ }
+}
