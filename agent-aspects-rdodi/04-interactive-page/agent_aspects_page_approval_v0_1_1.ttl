@@ -1,0 +1,8 @@
+@prefix cme: <http://example.org/cme#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix r: <http://example.org/rdodi/agent-aspects/page/releases#> .
+r:Chapter a cme:Chapter ; rdfs:label "the page on the aspects of agents"@en .
+
+r:Draft_7e97aadaec375044 a cme:ChapterDraft ; rdfs:label "draft 7e97aadaec375044"@en ; cme:draftOfChapter r:Chapter ; cme:draftFile "agent_aspects_draft_v0_1_0.md" ; cme:draftDigest "7e97aadaec3750440f982e4f2132b288d46f9f01f5ef6f3b3149daa326a085c1" .
+r:Approval_7e97aadaec375044 a cme:DraftApproval ; rdfs:label "approval of the draft 7e97aadaec375044"@en ; cme:approvesDraft r:Draft_7e97aadaec375044 ; cme:approvedBy "Yusuf Altunel" ; cme:approvalDecision cme:Approval_Given ; cme:approvalWords "Yes, approved. So you can proceed." ; cme:approvedOn "2026-12-31"^^xsd:date .

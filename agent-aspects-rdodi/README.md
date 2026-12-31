@@ -31,6 +31,6 @@ The gates of the RDODI procedure were run on 2026-12-31 with the RDODI ecosystem
 
 ## What to know
 
-- The page carries the mark "Preview of a draft that is not approved". CME's tool releases a page only after a person has approved its draft, and an agent never approves.
+- The text of the page was approved by Yusuf Altunel on 2026-12-31 (14:54 Istanbul, "Yes, approved."); the record is `04-interactive-page/agent_aspects_page_approval_v0_1_1.ttl`, bound to the draft by its digest. The page still carries the mark "Preview of a draft that is not approved": the mark is out of date, and CME's tool takes it off only by a release, which the point below holds up.
 - The same draft would also give a slide deck. Two checks refuse that deck: its last slide has more references than fit, and its figures are pictures instead of native charts. The deck was not asked for and is not part of this package; a release through CME's tool would need both settled, because it releases the three files together.
 - The procedure's register for choosing a page names the course page of SEN0414. The Owner named CME's standard page for this research, so that one was used; the selection record gives the kind of page.
