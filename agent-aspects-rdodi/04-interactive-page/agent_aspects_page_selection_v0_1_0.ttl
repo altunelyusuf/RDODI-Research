@@ -1,0 +1,12 @@
+@prefix psel: <http://example.org/rdodi/page-selection#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/rdodi/page-selection/record/agent_aspects_page_v0_1_0> a psel:SelectionRecord ;
+    psel:chosenMechanism psel:CoursePageMechanism ;
+    psel:firedRule psel:RuleProgramming ;
+    psel:givenAnswer psel:GenreProgramming,
+        psel:OwnerNativeNo,
+        psel:QuestionBoxNo ;
+    psel:recordForPage <http://example.org/rdodi/page-selection/page/agent_aspects_page_v0_1_0> ;
+    psel:selectedOn "2026-12-31"^^xsd:date .
+

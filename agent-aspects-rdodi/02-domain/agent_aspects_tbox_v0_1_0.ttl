@@ -1,0 +1,439 @@
+@prefix as: <http://example.org/rdodi/agent-aspects/domain#> .
+@prefix ex: <http://example.org/agent-aspects-research#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# RDODI stage 2: domain ontology, vocabulary. Subject: agent-aspects-rdodi. Input: the stage 1 concept inventory.
+
+<http://example.org/rdodi/agent-aspects/domain> a owl:Ontology ;
+    rdfs:label "Agent aspects domain ontology: vocabulary v0.1.0"@en ;
+    dcterms:title "Agent aspects domain ontology: vocabulary v0.1.0"@en ;
+    dcterms:created "2026-12-31"^^xsd:date ;
+    dcterms:creator <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:description "RDODI stage 2 subject taxonomy of the agent-aspects-rdodi run: 8 aspects of agents, agentic systems and federations and 24 narrower aspects below them, with object properties for the relations the research states."@en ;
+    dcterms:identifier "agent_aspects_tbox_v0_1_0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-31"^^xsd:date ;
+    dcterms:publisher <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:rights "Copyright (c) 2026 Yusuf Altunel. Licensed CC BY 4.0."@en ;
+    dcterms:rightsHolder <http://example.org/rdodi/agent/YusufAltunel> ;
+    rdfs:comment "0.1.0 (2026-12-31): first version."@en ;
+    owl:versionIRI <http://example.org/rdodi/agent-aspects/domain/0.1.0> ;
+    owl:versionInfo "0.1.0" ;
+    prov:wasAttributedTo <http://example.org/rdodi/agent/YusufAltunel> ;
+    prov:wasGeneratedBy <http://example.org/rdodi/activity/AgentAspectsRDODIRun_v0_1_0> .
+
+as:Size a owl:Class ;
+    rdfs:label "Size of an Agentic System"@en ;
+    skos:altLabel "System Size"@en ;
+    skos:definition "System size: how many agents work together, how they are connected, and how many tools and skills each of them carries."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_001"@en ;
+    prov:wasDerivedFrom ex:Inv_001 , ex:Pub_kim_2025 , ex:Pub_li_simas_2026 .
+
+as:AgentCount a owl:Class ;
+    rdfs:subClassOf as:Size ;
+    rdfs:label "Number of Agents in a System"@en ;
+    skos:altLabel "Agent Count"@en ;
+    skos:definition "Agent count: the number of agents that take part in one piece of work at the same time."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_002"@en ;
+    prov:wasDerivedFrom ex:Inv_002 , ex:Pub_li_simas_2026 , ex:Pub_yang_2026 , ex:Pub_qian_2025 , ex:Pub_tracelab_data_2026 , ex:Pub_computation_2026 .
+
+as:Coordination a owl:Class ;
+    rdfs:subClassOf as:Size ;
+    rdfs:label "Structure of the Coordination"@en ;
+    skos:altLabel "Coordination Structure"@en ;
+    skos:definition "Coordination structure: who gives work to whom and who hears whom; the study compared a single agent with independent, centralized, decentralized and hybrid teams."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_003"@en ;
+    prov:wasDerivedFrom ex:Inv_003 , ex:Pub_kim_2025 .
+
+as:Load a owl:Class ;
+    rdfs:subClassOf as:Size ;
+    rdfs:label "Tools and Skills of One Agent"@en ;
+    skos:altLabel "Skill Count"@en ;
+    skos:definition "Skill count: the number of tools and skills among which one agent has to choose."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_004"@en ;
+    prov:wasDerivedFrom ex:Inv_004 , ex:Pub_li_skills_2026 , ex:Pub_kim_2025 .
+
+as:Complexity a owl:Class ;
+    rdfs:label "Complexity of the Work Given"@en ;
+    skos:altLabel "Task Complexity"@en ;
+    skos:definition "Task complexity: what makes a piece of work hard for an agent, which here means its length for a person, the number of steps that must all be right, and how far it divides into independent parts."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_005"@en ;
+    prov:wasDerivedFrom ex:Inv_005 , ex:Pub_metr_data_2026 , ex:Pub_computation_2026 .
+
+as:TaskLength a owl:Class ;
+    rdfs:subClassOf as:Complexity ;
+    rdfs:label "Length of the Task Given"@en ;
+    skos:altLabel "Task Length"@en ;
+    skos:definition "Task length: the time a person who knows the field needs for the task."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_006"@en ;
+    prov:wasDerivedFrom ex:Inv_006 , ex:Pub_metr_data_2026 , ex:Pub_computation_2026 , ex:Pub_ord_2025 , ex:Pub_zhao_2026 .
+
+as:NeededSteps a owl:Class ;
+    rdfs:subClassOf as:Complexity ;
+    rdfs:label "Steps That Must All Be Right"@en ;
+    skos:altLabel "Needed Steps"@en ;
+    skos:definition "Needed steps: the number of actions that must all be done rightly for the task to succeed."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_007"@en ;
+    prov:wasDerivedFrom ex:Inv_007 , ex:Pub_tau2_data_2025 , ex:Pub_computation_2026 .
+
+as:Divisibility a owl:Class ;
+    rdfs:subClassOf as:Complexity ;
+    rdfs:label "Parts That Can Run Side by Side"@en ;
+    skos:altLabel "Decomposability"@en ;
+    skos:definition "Decomposability: how far the work divides into parts that can be done at the same time without waiting for each other."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_008"@en ;
+    prov:wasDerivedFrom ex:Inv_008 , ex:Pub_kim_2025 .
+
+as:Session a owl:Class ;
+    rdfs:label "Length of an Agent Session"@en ;
+    skos:altLabel "Session Length"@en ;
+    skos:definition "Session length: how long one agent works on without a fresh start, counted in steps, in the size of the context it reads, in the sessions its memory spans, and in the time it runs without a person."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_009"@en ;
+    prov:wasDerivedFrom ex:Inv_009 , ex:Pub_computation_2026 , ex:Pub_zhu_aging_2026 .
+
+as:Steps a owl:Class ;
+    rdfs:subClassOf as:Session ;
+    rdfs:label "Steps Taken in One Session"@en ;
+    skos:altLabel "Session Steps"@en ;
+    skos:definition "Session steps: the number of times the agent calls its language model before it stops."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_010"@en ;
+    prov:wasDerivedFrom ex:Inv_010 , ex:Pub_nebius_data_2024 , ex:Pub_computation_2026 , ex:Pub_metr_data_2026 .
+
+as:Context a owl:Class ;
+    rdfs:subClassOf as:Session ;
+    rdfs:label "Size of the Context Read"@en ;
+    skos:altLabel "Context Size"@en ;
+    skos:definition "Context size: the number of tokens the language model reads at one step, which grows as the session goes on."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_011"@en ;
+    prov:wasDerivedFrom ex:Inv_011 , ex:Pub_tracelab_data_2026 , ex:Pub_computation_2026 , ex:Pub_xia_2026 , ex:Pub_laban_2025 .
+
+as:Memory a owl:Class ;
+    rdfs:subClassOf as:Session ;
+    rdfs:label "Memory Kept Across Many Sessions"@en ;
+    skos:altLabel "Persistent Memory"@en ;
+    skos:definition "Persistent memory: what an agent carries from one session to the next in notes, summaries or a store of its own."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_012"@en ;
+    prov:wasDerivedFrom ex:Inv_012 , ex:Pub_zhu_aging_2026 .
+
+as:Autonomy a owl:Class ;
+    rdfs:subClassOf as:Session ;
+    rdfs:label "Time Without a Person Involved"@en ;
+    skos:altLabel "Autonomy"@en ;
+    skos:definition "Autonomy: how long an agent works before it stops or a person steps in."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_013"@en ;
+    prov:wasDerivedFrom ex:Inv_013 , ex:Pub_anthropic_2026 , ex:Pub_tracelab_data_2026 , ex:Pub_computation_2026 .
+
+as:Model a owl:Class ;
+    rdfs:label "Language Model Behind the Agent"@en ;
+    skos:altLabel "Language Model"@en ;
+    skos:definition "Language model: the model that decides each step of the agent; its capability and the way models are mixed in one system are the two properties studied here."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_014"@en ;
+    prov:wasDerivedFrom ex:Inv_014 , ex:Pub_metr_data_2026 , ex:Pub_computation_2026 , ex:Pub_gao_2025 .
+
+as:Capability a owl:Class ;
+    rdfs:subClassOf as:Model ;
+    rdfs:label "Capability of the Language Model"@en ;
+    skos:altLabel "Time Horizon"@en ;
+    skos:definition "Time horizon: the length of task, in minutes of human work, that a model completes with a given probability, here one half and four fifths."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_015"@en ;
+    prov:wasDerivedFrom ex:Inv_015 , ex:Pub_kwa_2025 , ex:Pub_metr_data_2026 , ex:Pub_computation_2026 .
+
+as:Mixture a owl:Class ;
+    rdfs:subClassOf as:Model ;
+    rdfs:label "Mixture of Several Language Models"@en ;
+    skos:altLabel "Model Mixture"@en ;
+    skos:definition "Model mixture: using different language models for different roles or agents in one system."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_016"@en ;
+    prov:wasDerivedFrom ex:Inv_016 , ex:Pub_yang_2026 , ex:Pub_jiang_2026 , ex:Pub_kim_2025 , ex:Pub_tessera_2026 .
+
+as:Cost a owl:Class ;
+    rdfs:label "Cost of the Agent Work"@en ;
+    skos:altLabel "Agent Cost"@en ;
+    skos:definition "Agent cost: the tokens, the money and the time that a piece of work takes, with failed runs counted in."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_017"@en ;
+    prov:wasDerivedFrom ex:Inv_017 , ex:Pub_tracelab_data_2026 , ex:Pub_computation_2026 .
+
+as:Tokens a owl:Class ;
+    rdfs:subClassOf as:Cost ;
+    rdfs:label "Tokens Used by Several Agents"@en ;
+    skos:altLabel "Token Multiplier"@en ;
+    skos:definition "Token multiplier: how many times the tokens of one agent a team uses for the same work."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_018"@en ;
+    prov:wasDerivedFrom ex:Inv_018 , ex:Pub_own_trials_2026 , ex:Pub_gao_2025 .
+
+as:CostPerSuccess a owl:Class ;
+    rdfs:subClassOf as:Cost ;
+    rdfs:label "Cost of One Solved Task"@en ;
+    skos:altLabel "Cost per Success"@en ;
+    skos:definition "Cost per success: the cost of all runs, the failed ones too, divided by the number of solved tasks."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_019"@en ;
+    prov:wasDerivedFrom ex:Inv_019 , ex:Pub_tau2_data_2025 , ex:Pub_computation_2026 .
+
+as:Reliability a owl:Class ;
+    rdfs:label "Reliability of the Agent Work"@en ;
+    skos:altLabel "Agent Reliability"@en ;
+    skos:definition "Agent reliability: whether an agent does the same work equally well each time, in which ways it fails, and whether a failure is noticed."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_020"@en ;
+    prov:wasDerivedFrom ex:Inv_020 , ex:Pub_rabanser_2026 .
+
+as:Consistency a owl:Class ;
+    rdfs:subClassOf as:Reliability ;
+    rdfs:label "Same Result in Repeated Runs"@en ;
+    skos:altLabel "Run Consistency"@en ;
+    skos:definition "Run consistency: the share of tasks that an agent solves in every one of several runs, against the share it solves in one."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_021"@en ;
+    prov:wasDerivedFrom ex:Inv_021 , ex:Pub_tau2_data_2025 , ex:Pub_computation_2026 .
+
+as:FailureModes a owl:Class ;
+    rdfs:subClassOf as:Reliability ;
+    rdfs:label "Ways in Which Teams Fail"@en ;
+    skos:altLabel "Failure Mode"@en ;
+    skos:definition "Failure mode: a named way in which a system of several agents goes wrong; the taxonomy used has 14 in three groups."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_022"@en ;
+    prov:wasDerivedFrom ex:Inv_022 , ex:Pub_mast_data_2025 , ex:Pub_computation_2026 , ex:Pub_cemri_2025 .
+
+as:Checking a owl:Class ;
+    rdfs:subClassOf as:Reliability ;
+    rdfs:label "Checking of the Result Given"@en ;
+    skos:altLabel "Result Verification"@en ;
+    skos:definition "Result verification: a check of the result by a program, by another agent or by a person before it is used."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_023"@en ;
+    prov:wasDerivedFrom ex:Inv_023 , ex:Pub_mast_data_2025 , ex:Pub_computation_2026 , ex:Pub_kim_2025 , ex:Pub_shekkizhar_2026 .
+
+as:Federation a owl:Class ;
+    rdfs:label "Federation of Agents of Several Parties"@en ;
+    skos:altLabel "Agent Federation"@en ;
+    skos:definition "Agent federation: agents that belong to different people or organisations and work together while each keeps its own data, tools and interests."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_024"@en ;
+    prov:wasDerivedFrom ex:Inv_024 , ex:Pub_shekkizhar_2026 , ex:Pub_xiong_2026 .
+
+as:SecondParty a owl:Class ;
+    rdfs:subClassOf as:Federation ;
+    rdfs:label "Second Party With Its Own Tools"@en ;
+    skos:altLabel "Dual Control"@en ;
+    skos:definition "Dual control: a task in which two parties each hold some of the tools, so that neither can finish it alone."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_025"@en ;
+    prov:wasDerivedFrom ex:Inv_025 , ex:Pub_tau2_data_2025 , ex:Pub_computation_2026 , ex:Pub_barres_2025 .
+
+as:Trust a owl:Class ;
+    rdfs:subClassOf as:Federation ;
+    rdfs:label "Trust Between the Agent Parties"@en ;
+    skos:altLabel "Agent Trust"@en ;
+    skos:definition "Agent trust: the grounds on which one agent accepts the identity, the claims and the actions of an agent of another party."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_026"@en ;
+    prov:wasDerivedFrom ex:Inv_026 , ex:Pub_xiong_2026 , ex:Pub_nguyen_2026 .
+
+as:Discovery a owl:Class ;
+    rdfs:subClassOf as:Federation ;
+    rdfs:label "Finding and Addressing Other Agents"@en ;
+    skos:altLabel "Agent Discovery"@en ;
+    skos:definition "Agent discovery: how an agent learns that another one exists, what it can do and how to talk to it."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_027"@en ;
+    prov:wasDerivedFrom ex:Inv_027 , ex:Pub_shekkizhar_2026 , ex:Pub_predoaia_2026 .
+
+as:FederationSize a owl:Class ;
+    rdfs:subClassOf as:Federation ;
+    rdfs:label "Number of Members in a Federation"@en ;
+    skos:altLabel "Federation Size"@en ;
+    skos:definition "Federation size: the number of agents of different parties that can reach each other."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_028"@en ;
+    prov:wasDerivedFrom ex:Inv_028 , ex:Pub_wang_2026 , ex:Pub_shekkizhar_2026 , ex:Pub_bansal_2025 .
+
+as:Together a owl:Class ;
+    rdfs:label "Aspects Seen Together in One Picture"@en ;
+    skos:altLabel "Aspect Interaction"@en ;
+    skos:definition "Aspect interaction: how the aspects act on each other, so that the best value of one depends on the others."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_029"@en ;
+    prov:wasDerivedFrom ex:Inv_029 , ex:Pub_metr_data_2026 , ex:Pub_computation_2026 , ex:Pub_kim_2025 , ex:Pub_computation_2026 .
+
+as:Weight a owl:Class ;
+    rdfs:subClassOf as:Together ;
+    rdfs:label "What Tells Most About Success"@en ;
+    skos:altLabel "Explained Share"@en ;
+    skos:definition "Explained share: how much better success can be foretold when an aspect is known, on tasks that were not used for the calculation; 0 means no better than the average success, 100 means every run is foretold."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_030"@en ;
+    prov:wasDerivedFrom ex:Inv_030 , ex:Pub_metr_data_2026 , ex:Pub_computation_2026 .
+
+as:OneOrSeveral a owl:Class ;
+    rdfs:subClassOf as:Together ;
+    rdfs:label "One Agent or Several Agents"@en ;
+    skos:altLabel "Capability Saturation"@en ;
+    skos:definition "Capability saturation: the claim that several agents help only while a single agent still succeeds in fewer than about 45 per cent of the tasks."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_031"@en ;
+    prov:wasDerivedFrom ex:Inv_031 , ex:Pub_kim_2025 , ex:Pub_computation_2026 , ex:Pub_own_trials_2026 .
+
+as:Choice a owl:Class ;
+    rdfs:subClassOf as:Together ;
+    rdfs:label "Order in Which to Decide"@en ;
+    skos:altLabel "Design Order"@en ;
+    skos:definition "Design order: the order in which the aspects are settled when a system is planned, from those that weigh most and cost least to change."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_032"@en ;
+    prov:wasDerivedFrom ex:Inv_032 , ex:Pub_computation_2026 .
+
+as:Size owl:disjointWith as:Cost , as:Model , as:Session .
+as:Cost owl:disjointWith as:Model , as:Session .
+
+as:addsTokensTo a owl:ObjectProperty ;
+    rdfs:label "adds tokens to"@en ;
+    rdfs:domain as:AgentCount ;
+    rdfs:range as:Tokens ;
+    skos:definition "Links a number of agents to the tokens the work takes; each agent brings a context of its own that has to be read."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_002, #ex:Inv_018"@en ;
+    prov:wasDerivedFrom ex:Inv_002 , ex:Inv_018 .
+
+as:sharedOutBy a owl:ObjectProperty ;
+    rdfs:label "shared out by"@en ;
+    rdfs:domain as:Divisibility ;
+    rdfs:range as:Coordination ;
+    skos:definition "Links the parts of a task that can run side by side to the structure that shares them out; without such parts the structure costs and does not help."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_008, #ex:Inv_003"@en ;
+    prov:wasDerivedFrom ex:Inv_008 , ex:Inv_003 .
+
+as:spreadsErrorsAs a owl:ObjectProperty ;
+    rdfs:label "spreads errors as"@en ;
+    rdfs:domain as:Coordination ;
+    rdfs:range as:FailureModes ;
+    skos:definition "Links a coordination structure to a way of failing that spreads through it."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_003, #ex:Inv_022"@en ;
+    prov:wasDerivedFrom ex:Inv_003 , ex:Inv_022 .
+
+as:chosenBy a owl:ObjectProperty ;
+    rdfs:label "chosen by"@en ;
+    rdfs:domain as:Load ;
+    rdfs:range as:Capability ;
+    skos:definition "Links a set of tools and skills to the language model that has to choose among them."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_004, #ex:Inv_015"@en ;
+    prov:wasDerivedFrom ex:Inv_004 , ex:Inv_015 .
+
+as:lengthenedBy a owl:ObjectProperty ;
+    rdfs:label "lengthened by"@en ;
+    rdfs:domain as:TaskLength ;
+    rdfs:range as:Capability ;
+    skos:definition "Links a task length to the capability of the model that moved the limit to it."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_006, #ex:Inv_015"@en ;
+    prov:wasDerivedFrom ex:Inv_006 , ex:Inv_015 .
+
+as:lowersConsistencyOf a owl:ObjectProperty ;
+    rdfs:label "lowers consistency of"@en ;
+    rdfs:domain as:NeededSteps ;
+    rdfs:range as:Consistency ;
+    skos:definition "Links needed steps to the consistency of repeated runs, which falls as they grow."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_007, #ex:Inv_021"@en ;
+    prov:wasDerivedFrom ex:Inv_007 , ex:Inv_021 .
+
+as:fillsContext a owl:ObjectProperty ;
+    rdfs:label "fills context"@en ;
+    rdfs:domain as:Steps ;
+    rdfs:range as:Context ;
+    skos:definition "Links the steps of a session to the context they fill."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_010, #ex:Inv_011"@en ;
+    prov:wasDerivedFrom ex:Inv_010 , ex:Inv_011 .
+
+as:condensedInto a owl:ObjectProperty ;
+    rdfs:label "condensed into"@en ;
+    rdfs:domain as:Context ;
+    rdfs:range as:Memory ;
+    skos:definition "Links a context to the memory it is condensed into when the session ends or the context is full."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_011, #ex:Inv_012"@en ;
+    prov:wasDerivedFrom ex:Inv_011 , ex:Inv_012 .
+
+as:endsAt a owl:ObjectProperty ;
+    rdfs:label "ends at"@en ;
+    rdfs:domain as:Autonomy ;
+    rdfs:range as:Steps ;
+    skos:definition "Links the time an agent works alone to the steps it takes in that time."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_013, #ex:Inv_010"@en ;
+    prov:wasDerivedFrom ex:Inv_013 , ex:Inv_010 .
+
+as:assignsRolesIn a owl:ObjectProperty ;
+    rdfs:label "assigns roles in"@en ;
+    rdfs:domain as:Mixture ;
+    rdfs:range as:Coordination ;
+    skos:definition "Links a mixture of models to the structure whose roles they fill."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_016, #ex:Inv_003"@en ;
+    prov:wasDerivedFrom ex:Inv_016 , ex:Inv_003 .
+
+as:entersInto a owl:ObjectProperty ;
+    rdfs:label "enters into"@en ;
+    rdfs:domain as:Tokens ;
+    rdfs:range as:CostPerSuccess ;
+    skos:definition "Links the tokens of a run to the cost of a solved task."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_018, #ex:Inv_019"@en ;
+    prov:wasDerivedFrom ex:Inv_018 , ex:Inv_019 .
+
+as:countsFailuresOf a owl:ObjectProperty ;
+    rdfs:label "counts failures of"@en ;
+    rdfs:domain as:CostPerSuccess ;
+    rdfs:range as:Consistency ;
+    skos:definition "Links the cost of a solved task to the consistency that decides how many failures are paid for."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_019, #ex:Inv_021"@en ;
+    prov:wasDerivedFrom ex:Inv_019 , ex:Inv_021 .
+
+as:noticedBy a owl:ObjectProperty ;
+    rdfs:label "noticed by"@en ;
+    rdfs:domain as:FailureModes ;
+    rdfs:range as:Checking ;
+    skos:definition "Links a way of failing to the check that notices it."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_022, #ex:Inv_023"@en ;
+    prov:wasDerivedFrom ex:Inv_022 , ex:Inv_023 .
+
+as:reliesOn a owl:ObjectProperty ;
+    rdfs:label "relies on"@en ;
+    rdfs:domain as:SecondParty ;
+    rdfs:range as:Trust ;
+    skos:definition "Links a second party to the grounds on which it is believed."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_025, #ex:Inv_026"@en ;
+    prov:wasDerivedFrom ex:Inv_025 , ex:Inv_026 .
+
+as:requiresCheck a owl:ObjectProperty ;
+    rdfs:label "requires check"@en ;
+    rdfs:domain as:Trust ;
+    rdfs:range as:Checking ;
+    skos:definition "Links the trust between parties to the check that has to stand in for it."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_026, #ex:Inv_023"@en ;
+    prov:wasDerivedFrom ex:Inv_026 , ex:Inv_023 .
+
+as:opensUp a owl:ObjectProperty ;
+    rdfs:label "opens up"@en ;
+    rdfs:domain as:Discovery ;
+    rdfs:range as:FederationSize ;
+    skos:definition "Links the finding of other agents to the number of members it opens up."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_027, #ex:Inv_028"@en ;
+    prov:wasDerivedFrom ex:Inv_027 , ex:Inv_028 .
+
+as:multiplies a owl:ObjectProperty ;
+    rdfs:label "multiplies"@en ;
+    rdfs:domain as:FederationSize ;
+    rdfs:range as:SecondParty ;
+    skos:definition "Links the number of members to the second parties an agent meets."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_028, #ex:Inv_025"@en ;
+    prov:wasDerivedFrom ex:Inv_028 , ex:Inv_025 .
+
+as:comparesLength a owl:ObjectProperty ;
+    rdfs:label "compares length"@en ;
+    rdfs:domain as:Weight ;
+    rdfs:range as:TaskLength ;
+    skos:definition "Links the explained share to the task length it is computed for."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_030, #ex:Inv_006"@en ;
+    prov:wasDerivedFrom ex:Inv_030 , ex:Inv_006 .
+
+as:questionsCount a owl:ObjectProperty ;
+    rdfs:label "questions count"@en ;
+    rdfs:domain as:OneOrSeveral ;
+    rdfs:range as:AgentCount ;
+    skos:definition "Links the claim of a threshold to the number of agents it is about."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_031, #ex:Inv_002"@en ;
+    prov:wasDerivedFrom ex:Inv_031 , ex:Inv_002 .
+
+as:settlesFirst a owl:ObjectProperty ;
+    rdfs:label "settles first"@en ;
+    rdfs:domain as:Choice ;
+    rdfs:range as:TaskLength ;
+    skos:definition "Links the order of decisions to the aspect that is settled first."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Inv_032, #ex:Inv_006"@en ;
+    prov:wasDerivedFrom ex:Inv_032 , ex:Inv_006 .

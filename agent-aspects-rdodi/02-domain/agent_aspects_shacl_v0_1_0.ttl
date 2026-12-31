@@ -1,0 +1,65 @@
+@prefix as: <http://example.org/rdodi/agent-aspects/domain#> .
+@prefix rdodi-domain: <http://example.org/rdodi/domain-ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# RDODI stage 2: domain ontology, shapes. Run on vocabulary and individuals together, with RDFS inference.
+
+<http://example.org/rdodi/agent-aspects/domain/shacl> a owl:Ontology ;
+    rdfs:label "Agent aspects domain ontology: shapes v0.1.0"@en ;
+    dcterms:title "Agent aspects domain ontology: shapes v0.1.0"@en ;
+    dcterms:created "2026-12-31"^^xsd:date ;
+    dcterms:creator <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:description "Holds the individuals to the vocabulary: every class and property is labelled, defined and sourced; every class has an exemplar and takes part in a relation, its own or that of a class below it; no individual falls into two unrelated classes; there is one domain ontology artifact."@en ;
+    dcterms:identifier "agent_aspects_shacl_v0_1_0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-31"^^xsd:date ;
+    dcterms:publisher <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:rights "Copyright (c) 2026 Yusuf Altunel. Licensed CC BY 4.0."@en ;
+    dcterms:rightsHolder <http://example.org/rdodi/agent/YusufAltunel> ;
+    rdfs:comment "0.1.0 (2026-12-31): first version."@en ;
+    owl:versionIRI <http://example.org/rdodi/agent-aspects/domain/shacl/0.1.0> ;
+    owl:versionInfo "0.1.0" ;
+    prov:wasAttributedTo <http://example.org/rdodi/agent/YusufAltunel> ;
+    prov:wasGeneratedBy <http://example.org/rdodi/activity/AgentAspectsRDODIRun_v0_1_0> .
+
+as:ClassShape a sh:NodeShape ;
+    rdfs:label "Every aspect is labelled, defined, sourced and exemplified"@en ;
+    sh:targetClass owl:Class ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:severity sh:Violation ; sh:message "Every aspect has a label."@en ] ;
+    sh:property [ sh:path skos:definition ; sh:minCount 1 ; sh:severity sh:Violation ; sh:message "Every aspect has a definition."@en ] ;
+    sh:property [ sh:path dcterms:source ; sh:minCount 1 ; sh:severity sh:Violation ; sh:message "Every aspect names the research file."@en ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:severity sh:Violation ; sh:message "Every aspect links to the concept or source it comes from."@en ] ;
+    sh:property [ sh:path [ sh:inversePath rdf:type ] ; sh:minCount 1 ; sh:severity sh:Violation ; sh:message "Every aspect has an exemplar, its own or one of a class below it."@en ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:severity sh:Violation ; sh:message "Every aspect takes part in a relation, its own or that of a class below it; one that does not is unconnected."@en ;
+        sh:select """SELECT $this WHERE { FILTER(STRSTARTS(STR($this), "http://example.org/rdodi/agent-aspects/domain#")) FILTER NOT EXISTS { ?c <http://www.w3.org/2000/01/rdf-schema#subClassOf>* $this . { ?p <http://www.w3.org/2000/01/rdf-schema#domain> ?c } UNION { ?p <http://www.w3.org/2000/01/rdf-schema#range> ?c } } }""" ] .
+
+as:PropertyShape a sh:NodeShape ;
+    rdfs:label "Every relation is labelled, defined, sourced and has one domain and one range"@en ;
+    sh:targetClass owl:ObjectProperty ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:severity sh:Violation ; sh:message "Every relation has a label."@en ] ;
+    sh:property [ sh:path skos:definition ; sh:minCount 1 ; sh:severity sh:Violation ; sh:message "Every relation has a definition."@en ] ;
+    sh:property [ sh:path dcterms:source ; sh:minCount 1 ; sh:severity sh:Violation ; sh:message "Every relation names the research file."@en ] ;
+    sh:property [ sh:path rdfs:domain ; sh:minCount 1 ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Every relation has exactly one domain."@en ] ;
+    sh:property [ sh:path rdfs:range ; sh:minCount 1 ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Every relation has exactly one range."@en ] .
+
+as:ExemplarShape a sh:NodeShape ;
+    rdfs:label "Every exemplar is labelled, defined, sourced and lies on one line of the taxonomy"@en ;
+    sh:targetClass as:Size , as:Complexity , as:Session , as:Model , as:Cost , as:Reliability , as:Federation , as:Together ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:severity sh:Violation ; sh:message "Every exemplar has a label."@en ] ;
+    sh:property [ sh:path skos:definition ; sh:minCount 1 ; sh:severity sh:Violation ; sh:message "Every exemplar has a definition."@en ] ;
+    sh:property [ sh:path dcterms:source ; sh:minCount 1 ; sh:severity sh:Violation ; sh:message "Every exemplar names its source."@en ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:severity sh:Violation ; sh:message "Every exemplar links to the concept or source it comes from."@en ] ;
+    sh:sparql [ a sh:SPARQLConstraint ; sh:severity sh:Violation ; sh:message "An exemplar belongs to two aspects of which neither is above the other; a relation used outside its domain or range causes this."@en ;
+        sh:select """SELECT $this ?c1 ?c2 WHERE { $this a ?c1 , ?c2 . FILTER(STRSTARTS(STR(?c1), "http://example.org/rdodi/agent-aspects/domain#")) FILTER(STRSTARTS(STR(?c2), "http://example.org/rdodi/agent-aspects/domain#")) FILTER(STR(?c1) < STR(?c2)) FILTER NOT EXISTS { ?c1 <http://www.w3.org/2000/01/rdf-schema#subClassOf>* ?c2 } FILTER NOT EXISTS { ?c2 <http://www.w3.org/2000/01/rdf-schema#subClassOf>* ?c1 } }""" ] .
+
+as:SingleArtifactShape a sh:NodeShape ;
+    rdfs:label "There is exactly one domain ontology artifact"@en ;
+    sh:targetNode rdodi-domain:DomainOntologyArtifact ;
+    sh:property [ sh:path [ sh:inversePath rdf:type ] ; sh:minCount 1 ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "There is exactly one domain ontology artifact."@en ] .

@@ -1,0 +1,486 @@
+@prefix as: <http://example.org/rdodi/agent-aspects/domain#> .
+@prefix asd: <http://example.org/rdodi/agent-aspects/document#> .
+@prefix asp: <http://example.org/rdodi/agent-aspects/page#> .
+@prefix ex: <http://example.org/agent-aspects-research#> .
+@prefix rdodi-domain: <http://example.org/rdodi/domain-ontology#> .
+@prefix ipo: <http://example.org/rdodi/interactive-page-ontology#> .
+@prefix wp: <http://example.org/widget-primitives#> .
+@prefix ds: <http://example.org/rdodi/discourse-selection#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# RDODI stage 4: the record of the interactive page.
+
+<http://example.org/rdodi/agent-aspects/page> a owl:Ontology ;
+    rdfs:label "Agent aspects interactive page v0.1.0"@en ;
+    dcterms:title "Agent aspects interactive page v0.1.0"@en ;
+    dcterms:created "2026-12-31"^^xsd:date ;
+    dcterms:creator <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:description "RDODI stage 4 record of the interactive page of the agent-aspects-rdodi run, rendered by the chapter render of CME in the default page of the courses: one content region for each section of the document, four programs the reader changes and runs, their constraints, tests and learning objectives."@en ;
+    dcterms:identifier "agent_aspects_page_abox_v0_1_0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-31"^^xsd:date ;
+    dcterms:publisher <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:rights "Copyright (c) 2026 Yusuf Altunel. Licensed CC BY 4.0."@en ;
+    dcterms:rightsHolder <http://example.org/rdodi/agent/YusufAltunel> ;
+    rdfs:comment "0.1.0 (2026-12-31): first version. The page uses CME's default page because the Owner named it for this research on 2026-12-31 (ruling AS-31 of the agentic-systems package)."@en ;
+    owl:versionIRI <http://example.org/rdodi/agent-aspects/page/0.1.0> ;
+    owl:versionInfo "0.1.0" ;
+    prov:wasAttributedTo <http://example.org/rdodi/agent/YusufAltunel> ;
+    prov:wasGeneratedBy <http://example.org/rdodi/activity/AgentAspectsRDODIRun_v0_1_0> .
+
+asp:Page_AgentAspects a ipo:InteractiveHTMLSurface , ipo:Page , owl:NamedIndividual ;
+    rdfs:label "Aspects of Agents, Agentic Systems and Federations: interactive page"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    ipo:hasContentRegion asp:Sec_Size , asp:Sec_AgentCount , asp:Sec_Coordination , asp:Sec_Load , asp:Sec_Complexity , asp:Sec_TaskLength , asp:Sec_NeededSteps , asp:Sec_Divisibility , asp:Sec_Session , asp:Sec_Steps , asp:Sec_Context , asp:Sec_Memory , asp:Sec_Autonomy , asp:Sec_Model , asp:Sec_Capability , asp:Sec_Mixture , asp:Sec_Cost , asp:Sec_Tokens , asp:Sec_CostPerSuccess , asp:Sec_Reliability , asp:Sec_Consistency , asp:Sec_FailureModes , asp:Sec_Checking , asp:Sec_Federation , asp:Sec_SecondParty , asp:Sec_Trust , asp:Sec_Discovery , asp:Sec_FederationSize , asp:Sec_Together , asp:Sec_Weight , asp:Sec_OneOrSeveral , asp:Sec_Choice ;
+    skos:definition "An interactive page that shows the stage 3 document of the agent-aspects-rdodi run in CME's default page: its 32 sections, its sources, four programs that the reader changes and runs, a quiz, and the reading functions of the courses."@en ;
+    dcterms:source asd:Document_AgentAspects .
+
+asp:Prov_DerivedFromTheDocument a rdodi-domain:ReportSubjectInput , owl:NamedIndividual ;
+    rdfs:label "Carried over from the stage 3 document"@en ; dcterms:source asd:Document_AgentAspects ;
+    skos:definition "The regions carry the titles, texts and citations of the stage 3 document unchanged."@en .
+
+asp:Prov_AuthoredForThePage a rdodi-domain:ReportSubjectInput , owl:NamedIndividual ;
+    rdfs:label "Written for the page"@en ; dcterms:source asd:Document_AgentAspects ;
+    skos:definition "The programs, their constraints, tests and objectives and the quiz were written for the page; their figures are those of the research file."@en .
+
+asp:Source_AgentAspectsDocument a ipo:SourceDocument , owl:NamedIndividual ;
+    rdfs:label "Aspects of Agents, Agentic Systems and Federations"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    ipo:hasLearningObjective asp:LO_Tokens , asp:LO_CostPerSuccess , asp:LO_Consistency , asp:LO_OneOrSeveral , asp:LO_Size , asp:LO_Complexity , asp:LO_Session , asp:LO_Model , asp:LO_Cost , asp:LO_Reliability , asp:LO_Federation , asp:LO_Together ;
+    dcterms:source asd:Document_AgentAspects ;
+    skos:definition "The stage 3 document, version 0.1.0, is the source the page presents."@en .
+
+asp:LO_Size a ipo:LearningObjective , owl:NamedIndividual ;
+    rdfs:label "Say what is known on: Size of an Agentic System"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_Size ;
+    skos:definition "A reader who reaches this objective states the main finding on this aspect and what limits it."@en .
+
+asp:LO_Complexity a ipo:LearningObjective , owl:NamedIndividual ;
+    rdfs:label "Say what is known on: Complexity of the Work Given"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_Complexity ;
+    skos:definition "A reader who reaches this objective states the main finding on this aspect and what limits it."@en .
+
+asp:LO_Session a ipo:LearningObjective , owl:NamedIndividual ;
+    rdfs:label "Say what is known on: Length of an Agent Session"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_Session ;
+    skos:definition "A reader who reaches this objective states the main finding on this aspect and what limits it."@en .
+
+asp:LO_Model a ipo:LearningObjective , owl:NamedIndividual ;
+    rdfs:label "Say what is known on: Language Model Behind the Agent"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_Model ;
+    skos:definition "A reader who reaches this objective states the main finding on this aspect and what limits it."@en .
+
+asp:LO_Cost a ipo:LearningObjective , owl:NamedIndividual ;
+    rdfs:label "Say what is known on: Cost of the Agent Work"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_Cost ;
+    skos:definition "A reader who reaches this objective states the main finding on this aspect and what limits it."@en .
+
+asp:LO_Reliability a ipo:LearningObjective , owl:NamedIndividual ;
+    rdfs:label "Say what is known on: Reliability of the Agent Work"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_Reliability ;
+    skos:definition "A reader who reaches this objective states the main finding on this aspect and what limits it."@en .
+
+asp:LO_Federation a ipo:LearningObjective , owl:NamedIndividual ;
+    rdfs:label "Say what is known on: Federation of Agents of Several Parties"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_Federation ;
+    skos:definition "A reader who reaches this objective states the main finding on this aspect and what limits it."@en .
+
+asp:LO_Together a ipo:LearningObjective , owl:NamedIndividual ;
+    rdfs:label "Say what is known on: Aspects Seen Together in One Picture"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_Together ;
+    skos:definition "A reader who reaches this objective states the main finding on this aspect and what limits it."@en .
+
+asp:Sec_Size a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Size of an Agentic System"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 1" ;
+    dcterms:isPartOf asp:Page_AgentAspects ;
+    dcterms:source asd:Section_Size , "Domain class Size of an Agentic System of the stage 2 ontology; (Kim et al., 2025; Li et al., 2026)" ;
+    skos:definition "System size: how many agents work together, how they are connected, and how many tools and skills each of them carries. Sources: (Kim et al., 2025; Li et al., 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Size .
+
+asp:Sec_AgentCount a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Number of Agents in a System"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 1.1" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Size ;
+    dcterms:source asd:Section_AgentCount , "Domain class Number of Agents in a System of the stage 2 ontology; (Li et al., 2026; Yang et al., 2026; Qian et al., 2025; TraceLab, 2026; Altunel, 2026)" ;
+    skos:definition "Agent count: the number of agents that take part in one piece of work at the same time. Sources: (Li et al., 2026; Yang et al., 2026; Qian et al., 2025; TraceLab, 2026; Altunel, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_AgentCount .
+
+asp:Sec_Coordination a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Structure of the Coordination"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 1.2" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Size ;
+    dcterms:source asd:Section_Coordination , "Domain class Structure of the Coordination of the stage 2 ontology; (Kim et al., 2025)" ;
+    skos:definition "Coordination structure: who gives work to whom and who hears whom; the study compared a single agent with independent, centralized, decentralized and hybrid teams. Sources: (Kim et al., 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_Coordination .
+
+asp:Sec_Load a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Tools and Skills of One Agent"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 1.3" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Size ;
+    dcterms:source asd:Section_Load , "Domain class Tools and Skills of One Agent of the stage 2 ontology; (Li, 2026; Kim et al., 2025)" ;
+    skos:definition "Skill count: the number of tools and skills among which one agent has to choose. Sources: (Li, 2026; Kim et al., 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_Load .
+
+asp:Sec_Complexity a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Complexity of the Work Given"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 2" ;
+    dcterms:isPartOf asp:Page_AgentAspects ;
+    dcterms:source asd:Section_Complexity , "Domain class Complexity of the Work Given of the stage 2 ontology; (METR, 2026; Altunel, 2026)" ;
+    skos:definition "Task complexity: what makes a piece of work hard for an agent, which here means its length for a person, the number of steps that must all be right, and how far it divides into independent parts. Sources: (METR, 2026; Altunel, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Complexity .
+
+asp:Sec_TaskLength a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Length of the Task Given"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 2.1" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Complexity ;
+    dcterms:source asd:Section_TaskLength , "Domain class Length of the Task Given of the stage 2 ontology; (METR, 2026; Altunel, 2026; Ord, 2025; Zhao, 2026)" ;
+    skos:definition "Task length: the time a person who knows the field needs for the task. Sources: (METR, 2026; Altunel, 2026; Ord, 2025; Zhao, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_TaskLength .
+
+asp:Sec_NeededSteps a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Steps That Must All Be Right"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 2.2" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Complexity ;
+    dcterms:source asd:Section_NeededSteps , "Domain class Steps That Must All Be Right of the stage 2 ontology; (Sierra Research, 2025; Altunel, 2026)" ;
+    skos:definition "Needed steps: the number of actions that must all be done rightly for the task to succeed. Sources: (Sierra Research, 2025; Altunel, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_NeededSteps .
+
+asp:Sec_Divisibility a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Parts That Can Run Side by Side"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 2.3" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Complexity ;
+    dcterms:source asd:Section_Divisibility , "Domain class Parts That Can Run Side by Side of the stage 2 ontology; (Kim et al., 2025)" ;
+    skos:definition "Decomposability: how far the work divides into parts that can be done at the same time without waiting for each other. Sources: (Kim et al., 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_Divisibility .
+
+asp:Sec_Session a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Length of an Agent Session"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3" ;
+    dcterms:isPartOf asp:Page_AgentAspects ;
+    dcterms:source asd:Section_Session , "Domain class Length of an Agent Session of the stage 2 ontology; (Altunel, 2026; Zhu et al., 2026)" ;
+    skos:definition "Session length: how long one agent works on without a fresh start, counted in steps, in the size of the context it reads, in the sessions its memory spans, and in the time it runs without a person. Sources: (Altunel, 2026; Zhu et al., 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Session .
+
+asp:Sec_Steps a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Steps Taken in One Session"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3.1" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Session ;
+    dcterms:source asd:Section_Steps , "Domain class Steps Taken in One Session of the stage 2 ontology; (Nebius, 2024; Altunel, 2026; METR, 2026)" ;
+    skos:definition "Session steps: the number of times the agent calls its language model before it stops. Sources: (Nebius, 2024; Altunel, 2026; METR, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Steps .
+
+asp:Sec_Context a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Size of the Context Read"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3.2" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Session ;
+    dcterms:source asd:Section_Context , "Domain class Size of the Context Read of the stage 2 ontology; (TraceLab, 2026; Altunel, 2026; Xia et al., 2026; Laban et al., 2025)" ;
+    skos:definition "Context size: the number of tokens the language model reads at one step, which grows as the session goes on. Sources: (TraceLab, 2026; Altunel, 2026; Xia et al., 2026; Laban et al., 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_Context .
+
+asp:Sec_Memory a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Memory Kept Across Many Sessions"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3.3" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Session ;
+    dcterms:source asd:Section_Memory , "Domain class Memory Kept Across Many Sessions of the stage 2 ontology; (Zhu et al., 2026)" ;
+    skos:definition "Persistent memory: what an agent carries from one session to the next in notes, summaries or a store of its own. Sources: (Zhu et al., 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Memory .
+
+asp:Sec_Autonomy a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Time Without a Person Involved"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 3.4" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Session ;
+    dcterms:source asd:Section_Autonomy , "Domain class Time Without a Person Involved of the stage 2 ontology; (Anthropic, 2026; TraceLab, 2026; Altunel, 2026)" ;
+    skos:definition "Autonomy: how long an agent works before it stops or a person steps in. Sources: (Anthropic, 2026; TraceLab, 2026; Altunel, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Autonomy .
+
+asp:Sec_Model a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Language Model Behind the Agent"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 4" ;
+    dcterms:isPartOf asp:Page_AgentAspects ;
+    dcterms:source asd:Section_Model , "Domain class Language Model Behind the Agent of the stage 2 ontology; (METR, 2026; Altunel, 2026; Gao et al., 2025)" ;
+    skos:definition "Language model: the model that decides each step of the agent; its capability and the way models are mixed in one system are the two properties studied here. Sources: (METR, 2026; Altunel, 2026; Gao et al., 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_Model .
+
+asp:Sec_Capability a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Capability of the Language Model"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 4.1" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Model ;
+    dcterms:source asd:Section_Capability , "Domain class Capability of the Language Model of the stage 2 ontology; (Kwa et al., 2025; METR, 2026; Altunel, 2026)" ;
+    skos:definition "Time horizon: the length of task, in minutes of human work, that a model completes with a given probability, here one half and four fifths. Sources: (Kwa et al., 2025; METR, 2026; Altunel, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Capability .
+
+asp:Sec_Mixture a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Mixture of Several Language Models"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 4.2" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Model ;
+    dcterms:source asd:Section_Mixture , "Domain class Mixture of Several Language Models of the stage 2 ontology; (Yang et al., 2026; Jiang et al., 2026; Kim et al., 2025; Tessera et al., 2026)" ;
+    skos:definition "Model mixture: using different language models for different roles or agents in one system. Sources: (Yang et al., 2026; Jiang et al., 2026; Kim et al., 2025; Tessera et al., 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Mixture .
+
+asp:Sec_Cost a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Cost of the Agent Work"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 5" ;
+    dcterms:isPartOf asp:Page_AgentAspects ;
+    dcterms:source asd:Section_Cost , "Domain class Cost of the Agent Work of the stage 2 ontology; (TraceLab, 2026; Altunel, 2026)" ;
+    skos:definition "Agent cost: the tokens, the money and the time that a piece of work takes, with failed runs counted in. Sources: (TraceLab, 2026; Altunel, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Cost .
+
+asp:Sec_Tokens a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Tokens Used by Several Agents"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 5.1" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Cost ;
+    dcterms:source asd:Section_Tokens , "Domain class Tokens Used by Several Agents of the stage 2 ontology; (Agentic-Systems, 2026; Gao et al., 2025)" ;
+    skos:definition "Token multiplier: how many times the tokens of one agent a team uses for the same work. Sources: (Agentic-Systems, 2026; Gao et al., 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_Tokens .
+
+asp:Sec_CostPerSuccess a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Cost of One Solved Task"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 5.2" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Cost ;
+    dcterms:source asd:Section_CostPerSuccess , "Domain class Cost of One Solved Task of the stage 2 ontology; (Sierra Research, 2025; Altunel, 2026)" ;
+    skos:definition "Cost per success: the cost of all runs, the failed ones too, divided by the number of solved tasks. Sources: (Sierra Research, 2025; Altunel, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_CostPerSuccess .
+
+asp:Sec_Reliability a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Reliability of the Agent Work"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 6" ;
+    dcterms:isPartOf asp:Page_AgentAspects ;
+    dcterms:source asd:Section_Reliability , "Domain class Reliability of the Agent Work of the stage 2 ontology; (Rabanser et al., 2026)" ;
+    skos:definition "Agent reliability: whether an agent does the same work equally well each time, in which ways it fails, and whether a failure is noticed. Sources: (Rabanser et al., 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Reliability .
+
+asp:Sec_Consistency a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Same Result in Repeated Runs"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 6.1" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Reliability ;
+    dcterms:source asd:Section_Consistency , "Domain class Same Result in Repeated Runs of the stage 2 ontology; (Sierra Research, 2025; Altunel, 2026)" ;
+    skos:definition "Run consistency: the share of tasks that an agent solves in every one of several runs, against the share it solves in one. Sources: (Sierra Research, 2025; Altunel, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Consistency .
+
+asp:Sec_FailureModes a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Ways in Which Teams Fail"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 6.2" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Reliability ;
+    dcterms:source asd:Section_FailureModes , "Domain class Ways in Which Teams Fail of the stage 2 ontology; (MAST-Data, 2025; Altunel, 2026; Cemri et al., 2025)" ;
+    skos:definition "Failure mode: a named way in which a system of several agents goes wrong; the taxonomy used has 14 in three groups. Sources: (MAST-Data, 2025; Altunel, 2026; Cemri et al., 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_FailureModes .
+
+asp:Sec_Checking a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Checking of the Result Given"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 6.3" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Reliability ;
+    dcterms:source asd:Section_Checking , "Domain class Checking of the Result Given of the stage 2 ontology; (MAST-Data, 2025; Altunel, 2026; Kim et al., 2025; Shekkizhar et al., 2026)" ;
+    skos:definition "Result verification: a check of the result by a program, by another agent or by a person before it is used. Sources: (MAST-Data, 2025; Altunel, 2026; Kim et al., 2025; Shekkizhar et al., 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Checking .
+
+asp:Sec_Federation a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Federation of Agents of Several Parties"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 7" ;
+    dcterms:isPartOf asp:Page_AgentAspects ;
+    dcterms:source asd:Section_Federation , "Domain class Federation of Agents of Several Parties of the stage 2 ontology; (Shekkizhar et al., 2026; Xiong et al., 2026)" ;
+    skos:definition "Agent federation: agents that belong to different people or organisations and work together while each keeps its own data, tools and interests. Sources: (Shekkizhar et al., 2026; Xiong et al., 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Federation .
+
+asp:Sec_SecondParty a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Second Party With Its Own Tools"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 7.1" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Federation ;
+    dcterms:source asd:Section_SecondParty , "Domain class Second Party With Its Own Tools of the stage 2 ontology; (Sierra Research, 2025; Altunel, 2026; Barres et al., 2025)" ;
+    skos:definition "Dual control: a task in which two parties each hold some of the tools, so that neither can finish it alone. Sources: (Sierra Research, 2025; Altunel, 2026; Barres et al., 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_SecondParty .
+
+asp:Sec_Trust a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Trust Between the Agent Parties"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 7.2" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Federation ;
+    dcterms:source asd:Section_Trust , "Domain class Trust Between the Agent Parties of the stage 2 ontology; (Xiong et al., 2026; Nguyen et al., 2026)" ;
+    skos:definition "Agent trust: the grounds on which one agent accepts the identity, the claims and the actions of an agent of another party. Sources: (Xiong et al., 2026; Nguyen et al., 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Trust .
+
+asp:Sec_Discovery a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Finding and Addressing Other Agents"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 7.3" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Federation ;
+    dcterms:source asd:Section_Discovery , "Domain class Finding and Addressing Other Agents of the stage 2 ontology; (Shekkizhar et al., 2026; Predoaia et al., 2026)" ;
+    skos:definition "Agent discovery: how an agent learns that another one exists, what it can do and how to talk to it. Sources: (Shekkizhar et al., 2026; Predoaia et al., 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Discovery .
+
+asp:Sec_FederationSize a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Number of Members in a Federation"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 7.4" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Federation ;
+    dcterms:source asd:Section_FederationSize , "Domain class Number of Members in a Federation of the stage 2 ontology; (Wang et al., 2026; Shekkizhar et al., 2026; Bansal et al., 2025)" ;
+    skos:definition "Federation size: the number of agents of different parties that can reach each other. Sources: (Wang et al., 2026; Shekkizhar et al., 2026; Bansal et al., 2025)."@en ;
+    prov:wasDerivedFrom asd:Section_FederationSize .
+
+asp:Sec_Together a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Aspects Seen Together in One Picture"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 8" ;
+    dcterms:isPartOf asp:Page_AgentAspects ;
+    dcterms:source asd:Section_Together , "Domain class Aspects Seen Together in One Picture of the stage 2 ontology; (METR, 2026; Altunel, 2026; Kim et al., 2025; Altunel, 2026)" ;
+    skos:definition "Aspect interaction: how the aspects act on each other, so that the best value of one depends on the others. Sources: (METR, 2026; Altunel, 2026; Kim et al., 2025; Altunel, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Together .
+
+asp:Sec_Weight a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "What Tells Most About Success"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 8.1" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Together ;
+    dcterms:source asd:Section_Weight , "Domain class What Tells Most About Success of the stage 2 ontology; (METR, 2026; Altunel, 2026)" ;
+    skos:definition "Explained share: how much better success can be foretold when an aspect is known, on tasks that were not used for the calculation; 0 means no better than the average success, 100 means every run is foretold. Sources: (METR, 2026; Altunel, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Weight .
+
+asp:Sec_OneOrSeveral a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "One Agent or Several Agents"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 8.2" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Together ;
+    dcterms:source asd:Section_OneOrSeveral , "Domain class One Agent or Several Agents of the stage 2 ontology; (Kim et al., 2025; Altunel, 2026; Agentic-Systems, 2026)" ;
+    skos:definition "Capability saturation: the claim that several agents help only while a single agent still succeeds in fewer than about 45 per cent of the tasks. Sources: (Kim et al., 2025; Altunel, 2026; Agentic-Systems, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_OneOrSeveral .
+
+asp:Sec_Choice a ipo:ContentRegion , owl:NamedIndividual ;
+    rdfs:label "Order in Which to Decide"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_DerivedFromTheDocument ;
+    dcterms:identifier "section 8.3" ;
+    dcterms:isPartOf asp:Page_AgentAspects , asp:Sec_Together ;
+    dcterms:source asd:Section_Choice , "Domain class Order in Which to Decide of the stage 2 ontology; (Altunel, 2026)" ;
+    skos:definition "Design order: the order in which the aspects are settled when a system is planned, from those that weigh most and cost least to change. Sources: (Altunel, 2026)."@en ;
+    prov:wasDerivedFrom asd:Section_Choice .
+
+asp:Widget_Tokens a ipo:InstructionalWidget , owl:NamedIndividual ;
+    rdfs:label "Price of one more point"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    ds:selectionWarrant "Primitive: a continuous query, the reader changes a figure and sees the result at once. Discourse feature: the text of the section states a calculation with figures a reader may want to replace."@en ;
+    ipo:coversLearningObjective asp:LO_Tokens ; ipo:demonstratesSubject as:Tokens ; wp:demonstratesConcept as:Tokens ;
+    ipo:enforcesDomainConstraint asp:DC_Tokens ; wp:instantiatesPrimitive wp:Primitive_DynamicQueryContinuous ;
+    wp:designTestPassed true ; dcterms:conformsTo asp:TP_Tokens ; dcterms:identifier "tokens" ; dcterms:isPartOf asp:Page_AgentAspects ;
+    dcterms:references ex:Pub_own_trials_2026 , ex:Pub_gao_2025 ; dcterms:source asd:Section_Tokens ;
+    skos:definition "A program under Lab that the reader changes and runs: see how many more tokens a team used and what one more point cost."@en .
+
+asp:DC_Tokens a wp:DomainConstraint , owl:NamedIndividual ; rdfs:label "Constraint: Price of one more point"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    wp:constraintExpression "The multiplier is the ratio of the tokens of the team and of one agent; the price is the difference in tokens over the difference in points."@en ; dcterms:source asd:Section_Tokens .
+
+asp:LO_Tokens a ipo:LearningObjective , owl:NamedIndividual ; rdfs:label "Compute what a team costs for each point it gains"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_Tokens ; skos:definition "A reader who reaches this objective can do this with figures of the own work: compute what a team costs for each point it gains."@en .
+
+asp:TP_Tokens a wp:TestProcedure , owl:NamedIndividual ; rdfs:label "Test: Price of one more point"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    wp:testCode "def test_Tokens(page):\n    # the multiplier is the ratio of the tokens; doubling the tokens of a team doubles it\n    a = run_program(page, 0); assert \"reports: 1.7 times\" in a and \"stories: 2.7 times\" in a, a\n    b = run_program(page, 0, (\"137233\", \"274466\")); assert \"reports: 3.5 times\" in b, b" ; dcterms:source asd:Section_Tokens ;
+    skos:definition "Runs the program as the page holds it, then with changed figures, and holds the constraint against what it prints."@en .
+
+asp:Widget_CostPerSuccess a ipo:InstructionalWidget , owl:NamedIndividual ;
+    rdfs:label "Cost of a solved task with failures"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    ds:selectionWarrant "Primitive: a continuous query, the reader changes a figure and sees the result at once. Discourse feature: the text of the section states a calculation with figures a reader may want to replace."@en ;
+    ipo:coversLearningObjective asp:LO_CostPerSuccess ; ipo:demonstratesSubject as:CostPerSuccess ; wp:demonstratesConcept as:CostPerSuccess ;
+    ipo:enforcesDomainConstraint asp:DC_CostPerSuccess ; wp:instantiatesPrimitive wp:Primitive_DynamicQueryContinuous ;
+    wp:designTestPassed true ; dcterms:conformsTo asp:TP_CostPerSuccess ; dcterms:identifier "cost-per-success" ; dcterms:isPartOf asp:Page_AgentAspects ;
+    dcterms:references ex:Pub_tau2_data_2025 , ex:Pub_computation_2026 ; dcterms:source asd:Section_CostPerSuccess ;
+    skos:definition "A program under Lab that the reader changes and runs: compare models by what a solved task costs, failures included."@en .
+
+asp:DC_CostPerSuccess a wp:DomainConstraint , owl:NamedIndividual ; rdfs:label "Constraint: Cost of a solved task with failures"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    wp:constraintExpression "The cost of a solved task is never below the cost of a run, and rises when a failure is given a price."@en ; dcterms:source asd:Section_CostPerSuccess .
+
+asp:LO_CostPerSuccess a ipo:LearningObjective , owl:NamedIndividual ; rdfs:label "Compare language models by the cost of a solved task"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_CostPerSuccess ; skos:definition "A reader who reaches this objective can do this with figures of the own work: compare language models by the cost of a solved task."@en .
+
+asp:TP_CostPerSuccess a wp:TestProcedure , owl:NamedIndividual ; rdfs:label "Test: Cost of a solved task with failures"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    wp:testCode "def test_CostPerSuccess(page):\n    # without a price of failure the cheapest run wins; with one of 5.00 the model that fails least wins, as the text says\n    cost = lambda t: {k: float(v) for k, v in re.findall(r\"(.+): ([\\d.]+) dollars\", t)}\n    a = cost(run_program(page, 1)); assert min(a, key=a.get) == \"GPT-4.1 mini\" and max(a, key=a.get) == \"Claude 3.7 Sonnet\", a\n    b = cost(run_program(page, 1, (\"failure = 0.00\", \"failure = 5.00\"))); assert min(b, key=b.get) == \"Claude 3.7 Sonnet\", b\n    assert all(b[k] > a[k] for k in a), (a, b)" ; dcterms:source asd:Section_CostPerSuccess ;
+    skos:definition "Runs the program as the page holds it, then with changed figures, and holds the constraint against what it prints."@en .
+
+asp:Widget_Consistency a ipo:InstructionalWidget , owl:NamedIndividual ;
+    rdfs:label "Four successes in a row against chance"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    ds:selectionWarrant "Primitive: a continuous query, the reader changes a figure and sees the result at once. Discourse feature: the text of the section states a calculation with figures a reader may want to replace."@en ;
+    ipo:coversLearningObjective asp:LO_Consistency ; ipo:demonstratesSubject as:Consistency ; wp:demonstratesConcept as:Consistency ;
+    ipo:enforcesDomainConstraint asp:DC_Consistency ; wp:instantiatesPrimitive wp:Primitive_DynamicQueryContinuous ;
+    wp:designTestPassed true ; dcterms:conformsTo asp:TP_Consistency ; dcterms:identifier "consistency" ; dcterms:isPartOf asp:Page_AgentAspects ;
+    dcterms:references ex:Pub_tau2_data_2025 , ex:Pub_computation_2026 ; dcterms:source asd:Section_Consistency ;
+    skos:definition "A program under Lab that the reader changes and runs: compare four successes in a row with what equal chances would give."@en .
+
+asp:DC_Consistency a wp:DomainConstraint , owl:NamedIndividual ; rdfs:label "Constraint: Four successes in a row against chance"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    wp:constraintExpression "The share expected by chance is the fourth power of the share for one run and lies below the share that was seen."@en ; dcterms:source asd:Section_Consistency .
+
+asp:LO_Consistency a ipo:LearningObjective , owl:NamedIndividual ; rdfs:label "Tell consistency from a single success rate"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_Consistency ; skos:definition "A reader who reaches this objective can do this with figures of the own work: tell consistency from a single success rate."@en .
+
+asp:TP_Consistency a wp:TestProcedure , owl:NamedIndividual ; rdfs:label "Test: Four successes in a row against chance"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    wp:testCode "def test_Consistency(page):\n    # four successes in a row are seen more often than equal chances give, in every row\n    a = re.findall(r\"chance (\\d+)%, seen (\\d+)%\", run_program(page, 2)); assert len(a) == 4 and all(int(s) > int(c) for c, s in a), a" ; dcterms:source asd:Section_Consistency ;
+    skos:definition "Runs the program as the page holds it, then with changed figures, and holds the constraint against what it prints."@en .
+
+asp:Widget_OneOrSeveral a ipo:InstructionalWidget , owl:NamedIndividual ;
+    rdfs:label "The slope that luck alone makes"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    ds:selectionWarrant "Primitive: a continuous query, the reader changes a figure and sees the result at once. Discourse feature: the text of the section states a calculation with figures a reader may want to replace."@en ;
+    ipo:coversLearningObjective asp:LO_OneOrSeveral ; ipo:demonstratesSubject as:OneOrSeveral ; wp:demonstratesConcept as:OneOrSeveral ;
+    ipo:enforcesDomainConstraint asp:DC_OneOrSeveral ; wp:instantiatesPrimitive wp:Primitive_DynamicQueryContinuous ;
+    wp:designTestPassed true ; dcterms:conformsTo asp:TP_OneOrSeveral ; dcterms:identifier "one-or-several" ; dcterms:isPartOf asp:Page_AgentAspects ;
+    dcterms:references ex:Pub_kim_2025 , ex:Pub_computation_2026 , ex:Pub_own_trials_2026 ; dcterms:source asd:Section_OneOrSeveral ;
+    skos:definition "A program under Lab that the reader changes and runs: see which slope appears when teams change nothing at all."@en .
+
+asp:DC_OneOrSeveral a wp:DomainConstraint , owl:NamedIndividual ; rdfs:label "Constraint: The slope that luck alone makes"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    wp:constraintExpression "With no difference between the ways the slope is negative with 20 tasks and near zero with 200."@en ; dcterms:source asd:Section_OneOrSeveral .
+
+asp:LO_OneOrSeveral a ipo:LearningObjective , owl:NamedIndividual ; rdfs:label "Judge whether a claimed threshold is more than chance"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    dcterms:source asd:Section_OneOrSeveral ; skos:definition "A reader who reaches this objective can do this with figures of the own work: judge whether a claimed threshold is more than chance."@en .
+
+asp:TP_OneOrSeveral a wp:TestProcedure , owl:NamedIndividual ; rdfs:label "Test: The slope that luck alone makes"@en ;
+    rdodi-domain:hasSourceProvenance asp:Prov_AuthoredForThePage ;
+    wp:testCode "def test_OneOrSeveral(page):\n    # luck alone makes a negative slope with 20 tasks, which nearly vanishes with 200\n    last = lambda t: float(re.findall(r\"-?\\d+\\.\\d+\", t)[-1])\n    a = last(run_program(page, 3)); assert -0.35 < a < -0.15, a\n    b = last(run_program(page, 3, (\"tasks = 20\", \"tasks = 200\"))); assert -0.08 < b < 0.02, b" ; dcterms:source asd:Section_OneOrSeveral ;
+    skos:definition "Runs the program as the page holds it, then with changed figures, and holds the constraint against what it prints."@en .
+
+<http://example.org/rdodi/page-selection/record/agent_aspects_page_v0_1_0> <http://example.org/rdodi/page-selection#recordForPage> asp:Page_AgentAspects .

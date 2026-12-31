@@ -1,0 +1,1613 @@
+{
+ "sources": {
+  "metr": {
+   "file": "eval-analysis-public/reports/time-horizon-1-1/data/raw/runs.jsonl",
+   "address": "https://github.com/METR/eval-analysis-public",
+   "sha256": "609f904f4b6ae32129388da89d036e00bac511ad94223d2be1e58fc2b45b55cd"
+  },
+  "tau2": {
+   "file": "tau2-bench/data/tau2/results/final",
+   "address": "https://github.com/sierra-research/tau2-bench",
+   "sha256": "56e31e5899038cc9aea40f0351f3f52674d1db4e44270e04fa5ad7699e0d8c2f"
+  },
+  "mast": {
+   "file": "hf/mast_full.json",
+   "address": "https://huggingface.co/datasets/mcemri/MAST-Data",
+   "sha256": "d636ac63dfc1c6af2d312e862f4b7d383b62d3898d431ccd0e7a79d21d85406f"
+  },
+  "rounds": {
+   "file": "hf/tl_rounds.parquet",
+   "address": "https://huggingface.co/datasets/UW-SyFI/TraceLab",
+   "sha256": "cb8c2b1d23307090c8057c747f955663bacde16a49f84a3c5071a1e2e96a7ab8"
+  },
+  "tools": {
+   "file": "hf/tl_tool_calls.parquet",
+   "address": "https://huggingface.co/datasets/UW-SyFI/TraceLab",
+   "sha256": "7186e0d86d3d870e5b374cc29678a4754fcb789ebee4f5ad86461dd02db6f68b"
+  },
+  "nebius": {
+   "file": "nb/runs.csv",
+   "address": "https://huggingface.co/datasets/nebius/SWE-agent-trajectories",
+   "sha256": "3ca044e438c09e79a87a7a8b58f276a1143c53c5970de42baeb634f93be84d76"
+  }
+ },
+ "metr": {
+  "runs": 23235,
+  "tasks": 228,
+  "models": 20,
+  "buckets": [
+   {
+    "label": "under 4 minutes",
+    "tasks": 82
+   },
+   {
+    "label": "4 to 15 minutes",
+    "tasks": 37
+   },
+   {
+    "label": "15 to 60 minutes",
+    "tasks": 36
+   },
+   {
+    "label": "1 to 4 hours",
+    "tasks": 18
+   },
+   {
+    "label": "4 to 16 hours",
+    "tasks": 50
+   },
+   {
+    "label": "over 16 hours",
+    "tasks": 5
+   }
+  ],
+  "by_model": {
+   "Claude 3 Opus": [
+    0.872,
+    0.385,
+    0.271,
+    0.042,
+    0.017,
+    0.0
+   ],
+   "Claude 3.5 Sonnet (New)": [
+    0.941,
+    0.547,
+    0.6,
+    0.194,
+    0.116,
+    0.0
+   ],
+   "Claude 3.5 Sonnet (Old)": [
+    0.936,
+    0.459,
+    0.458,
+    0.139,
+    0.054,
+    0.0
+   ],
+   "Claude 3.7 Sonnet": [
+    0.956,
+    0.831,
+    0.764,
+    0.347,
+    0.143,
+    0.0
+   ],
+   "Claude 4 Opus": [
+    0.971,
+    0.878,
+    0.837,
+    0.403,
+    0.23,
+    0.05
+   ],
+   "Claude 4.1 Opus": [
+    0.976,
+    0.885,
+    0.882,
+    0.347,
+    0.22,
+    0.0
+   ],
+   "Claude Opus 4.5": [
+    0.996,
+    0.892,
+    0.951,
+    0.569,
+    0.46,
+    0.15
+   ],
+   "Claude Opus 4.6": [
+    0.978,
+    0.905,
+    0.963,
+    0.712,
+    0.59,
+    0.267
+   ],
+   "GPT-4 0314": [
+    0.895,
+    0.378,
+    0.185,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "GPT-4 1106": [
+    0.875,
+    0.412,
+    0.222,
+    0.014,
+    0.0,
+    0.0
+   ],
+   "GPT-4 Turbo": [
+    0.904,
+    0.306,
+    0.148,
+    0.042,
+    0.0,
+    0.0
+   ],
+   "GPT-4o": [
+    0.915,
+    0.473,
+    0.257,
+    0.097,
+    0.02,
+    0.05
+   ],
+   "GPT-5": [
+    0.985,
+    0.926,
+    0.931,
+    0.46,
+    0.396,
+    0.05
+   ],
+   "GPT-5.1-Codex-Max": [
+    0.998,
+    0.937,
+    0.926,
+    0.546,
+    0.417,
+    0.0
+   ],
+   "GPT-5.2": [
+    0.988,
+    0.939,
+    0.976,
+    0.611,
+    0.515,
+    0.15
+   ],
+   "GPT-5.3-Codex": [
+    0.977,
+    0.883,
+    0.958,
+    0.769,
+    0.482,
+    0.15
+   ],
+   "Gemini 3 Pro": [
+    0.996,
+    0.932,
+    0.938,
+    0.569,
+    0.365,
+    0.2
+   ],
+   "o1": [
+    0.975,
+    0.743,
+    0.736,
+    0.319,
+    0.11,
+    0.0
+   ],
+   "o1-preview": [
+    0.972,
+    0.654,
+    0.58,
+    0.132,
+    0.046,
+    0.0
+   ],
+   "o3": [
+    0.989,
+    0.919,
+    0.917,
+    0.431,
+    0.244,
+    0.0
+   ]
+  },
+  "horizon": {
+   "GPT-4 Turbo": {
+    "minutes": 3.7,
+    "interval": [
+     2.6,
+     5.4
+    ],
+    "minutes_at_80": 0.9
+   },
+   "GPT-4 0314": {
+    "minutes": 4.1,
+    "interval": [
+     2.8,
+     6.1
+    ],
+    "minutes_at_80": 1.0
+   },
+   "GPT-4 1106": {
+    "minutes": 4.3,
+    "interval": [
+     2.8,
+     6.3
+    ],
+    "minutes_at_80": 0.9
+   },
+   "Claude 3 Opus": {
+    "minutes": 4.5,
+    "interval": [
+     2.9,
+     6.6
+    ],
+    "minutes_at_80": 0.8
+   },
+   "GPT-4o": {
+    "minutes": 7.0,
+    "interval": [
+     5.0,
+     9.9
+    ],
+    "minutes_at_80": 1.4
+   },
+   "Claude 3.5 Sonnet (Old)": {
+    "minutes": 11.4,
+    "interval": [
+     7.5,
+     16.7
+    ],
+    "minutes_at_80": 1.8
+   },
+   "Claude 3.5 Sonnet (New)": {
+    "minutes": 20.7,
+    "interval": [
+     13.8,
+     33.0
+    ],
+    "minutes_at_80": 2.6
+   },
+   "o1-preview": {
+    "minutes": 22.9,
+    "interval": [
+     15.8,
+     30.9
+    ],
+    "minutes_at_80": 5.0
+   },
+   "o1": {
+    "minutes": 47.3,
+    "interval": [
+     33.9,
+     65.9
+    ],
+    "minutes_at_80": 8.6
+   },
+   "Claude 3.7 Sonnet": {
+    "minutes": 59.5,
+    "interval": [
+     41.4,
+     81.8
+    ],
+    "minutes_at_80": 10.8
+   },
+   "Claude 4 Opus": {
+    "minutes": 100.6,
+    "interval": [
+     72.6,
+     139.5
+    ],
+    "minutes_at_80": 18.5
+   },
+   "Claude 4.1 Opus": {
+    "minutes": 100.6,
+    "interval": [
+     74.6,
+     139.3
+    ],
+    "minutes_at_80": 21.7
+   },
+   "o3": {
+    "minutes": 130.7,
+    "interval": [
+     97.7,
+     177.7
+    ],
+    "minutes_at_80": 34.5
+   },
+   "GPT-5": {
+    "minutes": 215.2,
+    "interval": [
+     145.7,
+     352.2
+    ],
+    "minutes_at_80": 40.4
+   },
+   "Gemini 3 Pro": {
+    "minutes": 230.0,
+    "interval": [
+     161.0,
+     346.2
+    ],
+    "minutes_at_80": 52.9
+   },
+   "GPT-5.1-Codex-Max": {
+    "minutes": 242.5,
+    "interval": [
+     157.7,
+     375.4
+    ],
+    "minutes_at_80": 55.8
+   },
+   "Claude Opus 4.5": {
+    "minutes": 314.0,
+    "interval": [
+     193.0,
+     638.4
+    ],
+    "minutes_at_80": 50.8
+   },
+   "GPT-5.2": {
+    "minutes": 398.2,
+    "interval": [
+     251.1,
+     799.5
+    ],
+    "minutes_at_80": 73.8
+   },
+   "GPT-5.3-Codex": {
+    "minutes": 429.8,
+    "interval": [
+     241.0,
+     865.1
+    ],
+    "minutes_at_80": 53.0
+   },
+   "Claude Opus 4.6": {
+    "minutes": 832.4,
+    "interval": [
+     403.1,
+     3442.9
+    ],
+    "minutes_at_80": 70.0
+   }
+  },
+  "explained": {
+   "all tasks, all models": {
+    "model": 0.077,
+    "length": 0.349,
+    "both": 0.494,
+    "runs": 23235,
+    "tasks": 228,
+    "models": 20
+   },
+   "from 4 minutes, all models": {
+    "model": 0.147,
+    "length": 0.154,
+    "both": 0.35,
+    "runs": 13679,
+    "tasks": 146,
+    "models": 20
+   },
+   "from 15 minutes, all models": {
+    "model": 0.166,
+    "length": 0.148,
+    "both": 0.366,
+    "runs": 10158,
+    "tasks": 109,
+    "models": 20
+   },
+   "from 4 minutes, seven newest models": {
+    "model": 0.004,
+    "length": 0.228,
+    "both": 0.233,
+    "runs": 5263,
+    "tasks": 146,
+    "models": 7
+   },
+   "from 1 hour, seven newest models": {
+    "model": 0.01,
+    "length": 0.041,
+    "both": 0.051,
+    "runs": 2655,
+    "tasks": 73,
+    "models": 7
+   }
+  },
+  "best_minus_gpt5": {
+   "4 to 16 hours": {
+    "tasks": 50,
+    "gain": 0.194,
+    "interval": [
+     0.099,
+     0.295
+    ]
+   },
+   "from 4 minutes": {
+    "tasks": 146,
+    "gain": 0.108,
+    "interval": [
+     0.061,
+     0.158
+    ]
+   }
+  },
+  "failed_over_solved_tokens": {
+   "pairs": 720,
+   "tasks": 151,
+   "ratio": 1.55,
+   "interval": [
+    1.35,
+    1.78
+   ]
+  },
+  "share_ended_by_limit": 0.043,
+  "solved_when_ended_by_limit": {
+   "False": 0.711,
+   "True": 0.054
+  },
+  "failed_over_solved_tokens_uncut": {
+   "pairs": 669,
+   "tasks": 150,
+   "ratio": 1.32,
+   "interval": [
+    1.16,
+    1.52
+   ]
+  },
+  "mixed_cells": [
+   {
+    "label": "under 4 minutes",
+    "cells": 1636,
+    "share": 0.057
+   },
+   {
+    "label": "4 to 15 minutes",
+    "cells": 733,
+    "share": 0.221
+   },
+   {
+    "label": "15 to 60 minutes",
+    "cells": 702,
+    "share": 0.272
+   },
+   {
+    "label": "1 to 4 hours",
+    "cells": 349,
+    "share": 0.244
+   },
+   {
+    "label": "4 to 16 hours",
+    "cells": 934,
+    "share": 0.184
+   },
+   {
+    "label": "over 16 hours",
+    "cells": 92,
+    "share": 0.109
+   }
+  ]
+ },
+ "tau2": {
+  "runs": 10832,
+  "repeat": [
+   {
+    "model": "Claude 3.7 Sonnet",
+    "domain": "airline",
+    "tasks": 50,
+    "once": 0.5,
+    "four_times": 0.36,
+    "at_least_once": 0.68,
+    "if_independent": 0.062,
+    "cost": 0.3492,
+    "messages": 29.0,
+    "cost_per_success": 0.698
+   },
+   {
+    "model": "Claude 3.7 Sonnet",
+    "domain": "retail",
+    "tasks": 114,
+    "once": 0.787,
+    "four_times": 0.596,
+    "at_least_once": 0.93,
+    "if_independent": 0.384,
+    "cost": 0.3346,
+    "messages": 29.6,
+    "cost_per_success": 0.425
+   },
+   {
+    "model": "Claude 3.7 Sonnet",
+    "domain": "telecom",
+    "tasks": 114,
+    "once": 0.493,
+    "four_times": 0.254,
+    "at_least_once": 0.702,
+    "if_independent": 0.059,
+    "cost": 0.5817,
+    "messages": 61.0,
+    "cost_per_success": 1.179
+   },
+   {
+    "model": "GPT-4.1",
+    "domain": "airline",
+    "tasks": 50,
+    "once": 0.56,
+    "four_times": 0.4,
+    "at_least_once": 0.78,
+    "if_independent": 0.098,
+    "cost": 0.0535,
+    "messages": 24.9,
+    "cost_per_success": 0.096
+   },
+   {
+    "model": "GPT-4.1",
+    "domain": "retail",
+    "tasks": 114,
+    "once": 0.741,
+    "four_times": 0.526,
+    "at_least_once": 0.904,
+    "if_independent": 0.302,
+    "cost": 0.0582,
+    "messages": 26.6,
+    "cost_per_success": 0.078
+   },
+   {
+    "model": "GPT-4.1",
+    "domain": "telecom",
+    "tasks": 114,
+    "once": 0.342,
+    "four_times": 0.193,
+    "at_least_once": 0.5,
+    "if_independent": 0.014,
+    "cost": 0.11,
+    "messages": 59.6,
+    "cost_per_success": 0.321
+   },
+   {
+    "model": "GPT-4.1 mini",
+    "domain": "airline",
+    "tasks": 50,
+    "once": 0.505,
+    "four_times": 0.26,
+    "at_least_once": 0.68,
+    "if_independent": 0.065,
+    "cost": 0.0126,
+    "messages": 27.7,
+    "cost_per_success": 0.025
+   },
+   {
+    "model": "GPT-4.1 mini",
+    "domain": "retail",
+    "tasks": 114,
+    "once": 0.66,
+    "four_times": 0.386,
+    "at_least_once": 0.851,
+    "if_independent": 0.19,
+    "cost": 0.0137,
+    "messages": 29.2,
+    "cost_per_success": 0.021
+   },
+   {
+    "model": "GPT-4.1 mini",
+    "domain": "telecom",
+    "tasks": 114,
+    "once": 0.439,
+    "four_times": 0.175,
+    "at_least_once": 0.684,
+    "if_independent": 0.037,
+    "cost": 0.046,
+    "messages": 83.1,
+    "cost_per_success": 0.105
+   },
+   {
+    "model": "o4-mini",
+    "domain": "airline",
+    "tasks": 50,
+    "once": 0.59,
+    "four_times": 0.38,
+    "at_least_once": 0.76,
+    "if_independent": 0.121,
+    "cost": 0.0505,
+    "messages": 21.9,
+    "cost_per_success": 0.086
+   },
+   {
+    "model": "o4-mini",
+    "domain": "retail",
+    "tasks": 114,
+    "once": 0.715,
+    "four_times": 0.456,
+    "at_least_once": 0.912,
+    "if_independent": 0.261,
+    "cost": 0.0573,
+    "messages": 28.1,
+    "cost_per_success": 0.08
+   },
+   {
+    "model": "o4-mini",
+    "domain": "telecom",
+    "tasks": 114,
+    "once": 0.421,
+    "four_times": 0.263,
+    "at_least_once": 0.596,
+    "if_independent": 0.031,
+    "cost": 0.0922,
+    "messages": 60.5,
+    "cost_per_success": 0.219
+   }
+  ],
+  "steps": {
+   "Claude 3.7 Sonnet": [
+    {
+     "needed": "1 or 2",
+     "tasks": 32,
+     "success": 0.789,
+     "interval": [
+      0.688,
+      0.883
+     ]
+    },
+    {
+     "needed": "3 or 4",
+     "tasks": 27,
+     "success": 0.528,
+     "interval": [
+      0.389,
+      0.667
+     ]
+    },
+    {
+     "needed": "5 or 6",
+     "tasks": 28,
+     "success": 0.5,
+     "interval": [
+      0.348,
+      0.652
+     ]
+    },
+    {
+     "needed": "7 to 12",
+     "tasks": 27,
+     "success": 0.102,
+     "interval": [
+      0.046,
+      0.167
+     ]
+    }
+   ],
+   "GPT-4.1": [
+    {
+     "needed": "1 or 2",
+     "tasks": 32,
+     "success": 0.586,
+     "interval": [
+      0.461,
+      0.719
+     ]
+    },
+    {
+     "needed": "3 or 4",
+     "tasks": 27,
+     "success": 0.361,
+     "interval": [
+      0.213,
+      0.509
+     ]
+    },
+    {
+     "needed": "5 or 6",
+     "tasks": 28,
+     "success": 0.286,
+     "interval": [
+      0.143,
+      0.446
+     ]
+    },
+    {
+     "needed": "7 to 12",
+     "tasks": 27,
+     "success": 0.093,
+     "interval": [
+      0.019,
+      0.194
+     ]
+    }
+   ],
+   "GPT-4.1 mini": [
+    {
+     "needed": "1 or 2",
+     "tasks": 32,
+     "success": 0.734,
+     "interval": [
+      0.641,
+      0.828
+     ]
+    },
+    {
+     "needed": "3 or 4",
+     "tasks": 27,
+     "success": 0.435,
+     "interval": [
+      0.315,
+      0.556
+     ]
+    },
+    {
+     "needed": "5 or 6",
+     "tasks": 28,
+     "success": 0.411,
+     "interval": [
+      0.277,
+      0.554
+     ]
+    },
+    {
+     "needed": "7 to 12",
+     "tasks": 27,
+     "success": 0.12,
+     "interval": [
+      0.046,
+      0.213
+     ]
+    }
+   ],
+   "o4-mini": [
+    {
+     "needed": "1 or 2",
+     "tasks": 32,
+     "success": 0.859,
+     "interval": [
+      0.75,
+      0.953
+     ]
+    },
+    {
+     "needed": "3 or 4",
+     "tasks": 27,
+     "success": 0.333,
+     "interval": [
+      0.204,
+      0.472
+     ]
+    },
+    {
+     "needed": "5 or 6",
+     "tasks": 28,
+     "success": 0.339,
+     "interval": [
+      0.214,
+      0.464
+     ]
+    },
+    {
+     "needed": "7 to 12",
+     "tasks": 27,
+     "success": 0.074,
+     "interval": [
+      0.019,
+      0.148
+     ]
+    }
+   ]
+  },
+  "party": [
+   {
+    "model": "GPT-4.1",
+    "policy": "telecom",
+    "plan": "works the plan out",
+    "tasks": 114,
+    "with_user": 0.342,
+    "alone": 0.515,
+    "gain": 0.173,
+    "interval": [
+     0.075,
+     0.27
+    ],
+    "messages_with": 59.6,
+    "messages_alone": 33.1
+   },
+   {
+    "model": "GPT-4.1",
+    "policy": "telecom",
+    "plan": "is given the plan",
+    "tasks": 114,
+    "with_user": 0.728,
+    "alone": 0.721,
+    "gain": -0.007,
+    "interval": [
+     -0.083,
+     0.066
+    ],
+    "messages_with": 44.7,
+    "messages_alone": 27.6
+   },
+   {
+    "model": "GPT-4.1",
+    "policy": "telecom-workflow",
+    "plan": "works the plan out",
+    "tasks": 114,
+    "with_user": 0.518,
+    "alone": 0.684,
+    "gain": 0.167,
+    "interval": [
+     0.099,
+     0.23
+    ],
+    "messages_with": 60.2,
+    "messages_alone": 36.6
+   },
+   {
+    "model": "GPT-4.1",
+    "policy": "telecom-workflow",
+    "plan": "is given the plan",
+    "tasks": 114,
+    "with_user": 0.566,
+    "alone": 0.748,
+    "gain": 0.182,
+    "interval": [
+     0.134,
+     0.228
+    ],
+    "messages_with": 49.8,
+    "messages_alone": 30.9
+   },
+   {
+    "model": "o4-mini",
+    "policy": "telecom",
+    "plan": "works the plan out",
+    "tasks": 114,
+    "with_user": 0.421,
+    "alone": 0.673,
+    "gain": 0.252,
+    "interval": [
+     0.182,
+     0.329
+    ],
+    "messages_with": 60.5,
+    "messages_alone": 30.8
+   },
+   {
+    "model": "o4-mini",
+    "policy": "telecom",
+    "plan": "is given the plan",
+    "tasks": 114,
+    "with_user": 0.963,
+    "alone": 0.989,
+    "gain": 0.026,
+    "interval": [
+     0.004,
+     0.048
+    ],
+    "messages_with": 29.4,
+    "messages_alone": 18.4
+   },
+   {
+    "model": "o4-mini",
+    "policy": "telecom-workflow",
+    "plan": "works the plan out",
+    "tasks": 114,
+    "with_user": 0.594,
+    "alone": 0.721,
+    "gain": 0.127,
+    "interval": [
+     0.064,
+     0.186
+    ],
+    "messages_with": 51.1,
+    "messages_alone": 31.9
+   },
+   {
+    "model": "o4-mini",
+    "policy": "telecom-workflow",
+    "plan": "is given the plan",
+    "tasks": 114,
+    "with_user": 0.879,
+    "alone": 0.904,
+    "gain": 0.024,
+    "interval": [
+     -0.018,
+     0.064
+    ],
+    "messages_with": 34.9,
+    "messages_alone": 18.2
+   }
+  ]
+ },
+ "mast": {
+  "traces": 1638,
+  "modes": {
+   "Disobeys the task": 0.361,
+   "Disobeys its role": 0.056,
+   "Repeats a step": 0.405,
+   "Loses the history": 0.071,
+   "Does not know when to stop": 0.266,
+   "Starts the talk again": 0.049,
+   "Does not ask when unclear": 0.162,
+   "Leaves the task": 0.216,
+   "Withholds information": 0.015,
+   "Ignores another agent": 0.226,
+   "Says one thing and does another": 0.372,
+   "Stops too early": 0.167,
+   "Checks too weakly": 0.371,
+   "Checks wrongly or not at all": 0.402
+  },
+  "marks_left_empty": 0,
+  "traces_without_marks": 4,
+  "share_of_marks": {
+   "design of the system": 0.369,
+   "between the agents": 0.331,
+   "checking of the result": 0.3
+  },
+  "any": 0.755,
+  "cells": [
+   {
+    "framework": "AG2",
+    "model": "Claude",
+    "benchmark": "GSM",
+    "traces": 193,
+    "design": 0.378,
+    "between": 0.347,
+    "check": 0.244,
+    "marks": 1.42
+   },
+   {
+    "framework": "AG2",
+    "model": "GPT-4o",
+    "benchmark": "GSM",
+    "traces": 30,
+    "design": 0.767,
+    "between": 0.833,
+    "check": 0.767,
+    "marks": 3.03
+   },
+   {
+    "framework": "AG2",
+    "model": "GPT-4o",
+    "benchmark": "Olympiad",
+    "traces": 206,
+    "design": 0.505,
+    "between": 0.505,
+    "check": 0.461,
+    "marks": 2.42
+   },
+   {
+    "framework": "AG2",
+    "model": "GPT-4o-mini",
+    "benchmark": "MMLU",
+    "traces": 168,
+    "design": 0.077,
+    "between": 0.101,
+    "check": 0.083,
+    "marks": 0.38
+   },
+   {
+    "framework": "AppWorld",
+    "model": "GPT-4o",
+    "benchmark": "Test-C",
+    "traces": 30,
+    "design": 0.467,
+    "between": 0.767,
+    "check": 0.867,
+    "marks": 3.67
+   },
+   {
+    "framework": "ChatDev",
+    "model": "CodeLlama",
+    "benchmark": "ProgramDev-v2",
+    "traces": 96,
+    "design": 1.0,
+    "between": 0.979,
+    "check": 1.0,
+    "marks": 8.84
+   },
+   {
+    "framework": "ChatDev",
+    "model": "GPT-4o",
+    "benchmark": "ProgramDev",
+    "traces": 130,
+    "design": 0.823,
+    "between": 0.654,
+    "check": 0.315,
+    "marks": 2.82
+   },
+   {
+    "framework": "ChatDev",
+    "model": "Qwen",
+    "benchmark": "ProgramDev-v2",
+    "traces": 100,
+    "design": 1.0,
+    "between": 0.26,
+    "check": 0.26,
+    "marks": 3.04
+   },
+   {
+    "framework": "HyperAgent",
+    "model": "Claude",
+    "benchmark": "SWE-Bench-Lite",
+    "traces": 30,
+    "design": 0.833,
+    "between": 0.8,
+    "check": 0.733,
+    "marks": 6.17
+   },
+   {
+    "framework": "Magentic",
+    "model": "GPT-4o",
+    "benchmark": "GAIA",
+    "traces": 195,
+    "design": 0.636,
+    "between": 0.6,
+    "check": 0.662,
+    "marks": 4.08
+   },
+   {
+    "framework": "MetaGPT",
+    "model": "Claude",
+    "benchmark": "ProgramDev",
+    "traces": 100,
+    "design": 0.55,
+    "between": 0.68,
+    "check": 0.84,
+    "marks": 3.13
+   },
+   {
+    "framework": "MetaGPT",
+    "model": "CodeLlama",
+    "benchmark": "ProgramDev-v2",
+    "traces": 100,
+    "design": 1.0,
+    "between": 0.86,
+    "check": 0.97,
+    "marks": 6.03
+   },
+   {
+    "framework": "MetaGPT",
+    "model": "GPT-4o",
+    "benchmark": "ProgramDev",
+    "traces": 130,
+    "design": 0.354,
+    "between": 0.662,
+    "check": 0.815,
+    "marks": 2.59
+   },
+   {
+    "framework": "MetaGPT",
+    "model": "Qwen",
+    "benchmark": "ProgramDev-v2",
+    "traces": 100,
+    "design": 0.45,
+    "between": 0.31,
+    "check": 0.84,
+    "marks": 2.19
+   },
+   {
+    "framework": "OpenManus",
+    "model": "GPT-4o",
+    "benchmark": "ProgramDev",
+    "traces": 30,
+    "design": 0.967,
+    "between": 0.767,
+    "check": 0.567,
+    "marks": 4.33
+   }
+  ],
+  "same_task": [
+   {
+    "framework": "ChatDev",
+    "model": "CodeLlama",
+    "traces": 96,
+    "marks": 8.84,
+    "interval": [
+     8.302,
+     9.375
+    ]
+   },
+   {
+    "framework": "ChatDev",
+    "model": "Qwen",
+    "traces": 100,
+    "marks": 3.04,
+    "interval": [
+     2.77,
+     3.32
+    ]
+   },
+   {
+    "framework": "MetaGPT",
+    "model": "CodeLlama",
+    "traces": 100,
+    "marks": 6.03,
+    "interval": [
+     5.72,
+     6.3
+    ]
+   },
+   {
+    "framework": "MetaGPT",
+    "model": "Qwen",
+    "traces": 100,
+    "marks": 2.19,
+    "interval": [
+     1.96,
+     2.43
+    ]
+   }
+  ]
+ },
+ "tracelab": {
+  "sessions": 8058,
+  "steps": 665453,
+  "users": 52,
+  "by_tool": {
+   "claude": {
+    "sessions": 5319,
+    "steps_median": 14.0,
+    "steps_p90": 107.0,
+    "steps_p99": 885.0,
+    "context_median": 63748.0,
+    "context_p90": 185582.0,
+    "with_helpers": 0.101,
+    "helpers_median": 3.0
+   },
+   "codex": {
+    "sessions": 2739,
+    "steps_median": 24.0,
+    "steps_p90": 241.0,
+    "steps_p99": 1664.0,
+    "context_median": 83026.0,
+    "context_p90": 235015.0,
+    "with_helpers": 0.012,
+    "helpers_median": 3.0
+   }
+  },
+  "longest_tenth_share_of_steps": 0.734,
+  "input_over_output": 291.0,
+  "read_from_cache": 0.956,
+  "helpers_by_length": [
+   {
+    "steps": "1 to 9",
+    "sessions": 2068,
+    "with_helpers": 0.024
+   },
+   {
+    "steps": "10 to 29",
+    "sessions": 1781,
+    "with_helpers": 0.062
+   },
+   {
+    "steps": "30 to 99",
+    "sessions": 903,
+    "with_helpers": 0.122
+   },
+   {
+    "steps": "100 to 299",
+    "sessions": 393,
+    "with_helpers": 0.402
+   },
+   {
+    "steps": "300 and more",
+    "sessions": 174,
+    "with_helpers": 0.626
+   }
+  ],
+  "errors_known": {
+   "claude": 304012,
+   "codex": 299607
+  },
+  "errors_by_context": [
+   {
+    "context": "under 50,000",
+    "calls": 60954,
+    "failed": 0.0537
+   },
+   {
+    "context": "50,000 to 100,000",
+    "calls": 66202,
+    "failed": 0.0443
+   },
+   {
+    "context": "100,000 to 200,000",
+    "calls": 73436,
+    "failed": 0.0439
+   },
+   {
+    "context": "over 200,000",
+    "calls": 103420,
+    "failed": 0.0444
+   }
+  ],
+  "errors_within": {
+   "claude": {
+    "calls": 299843,
+    "sessions": 4546,
+    "users": 44,
+    "change_per_doubling": -0.0009,
+    "interval": [
+     -0.0032,
+     0.0013
+    ],
+    "mean_failed": 0.046
+   },
+   "codex": {
+    "calls": 299240,
+    "sessions": 2138,
+    "users": 26,
+    "change_per_doubling": -0.0033,
+    "interval": [
+     -0.0075,
+     0.0021
+    ],
+    "mean_failed": 0.0714
+   }
+  }
+ },
+ "nebius": {
+  "runs": 80036,
+  "issues": 3591,
+  "runs_by_size": {
+   "70b": 74792,
+   "8b": 4053,
+   "405b": 1191
+  },
+  "by_steps": [
+   {
+    "steps": "1 to 15",
+    "runs": 34694,
+    "solved": 0.252
+   },
+   {
+    "steps": "16 to 25",
+    "runs": 15017,
+    "solved": 0.17
+   },
+   {
+    "steps": "26 to 40",
+    "runs": 13121,
+    "solved": 0.059
+   },
+   {
+    "steps": "41 to 60",
+    "runs": 7233,
+    "solved": 0.039
+   },
+   {
+    "steps": "61 to 100",
+    "runs": 2810,
+    "solved": 0.036
+   },
+   {
+    "steps": "over 100",
+    "runs": 1917,
+    "solved": 0.012
+   }
+  ],
+  "by_steps_same_issue": [
+   {
+    "steps": "1 to 15",
+    "runs": 18179,
+    "solved": 0.453,
+    "expected_from_issue": 0.412,
+    "ended_by_full_context": 0.008
+   },
+   {
+    "steps": "16 to 25",
+    "runs": 6952,
+    "solved": 0.359,
+    "expected_from_issue": 0.342,
+    "ended_by_full_context": 0.07
+   },
+   {
+    "steps": "26 to 40",
+    "runs": 4146,
+    "solved": 0.184,
+    "expected_from_issue": 0.28,
+    "ended_by_full_context": 0.529
+   },
+   {
+    "steps": "41 to 60",
+    "runs": 1940,
+    "solved": 0.142,
+    "expected_from_issue": 0.281,
+    "ended_by_full_context": 0.834
+   },
+   {
+    "steps": "61 to 100",
+    "runs": 640,
+    "solved": 0.155,
+    "expected_from_issue": 0.306,
+    "ended_by_full_context": 0.903
+   },
+   {
+    "steps": "over 100",
+    "runs": 383,
+    "solved": 0.057,
+    "expected_from_issue": 0.285,
+    "ended_by_full_context": 0.872
+   }
+  ],
+  "failed_over_solved_steps": {
+   "issues": 798,
+   "ratio": 1.23,
+   "interval": [
+    1.19,
+    1.27
+   ]
+  },
+  "by_steps_same_issue_uncut": [
+   {
+    "steps": "1 to 15",
+    "runs": 17647,
+    "solved": 0.456,
+    "expected_from_issue": 0.442,
+    "ended_by_full_context": 0.0
+   },
+   {
+    "steps": "16 to 25",
+    "runs": 6348,
+    "solved": 0.383,
+    "expected_from_issue": 0.393,
+    "ended_by_full_context": 0.0
+   },
+   {
+    "steps": "26 to 40",
+    "runs": 1914,
+    "solved": 0.302,
+    "expected_from_issue": 0.364,
+    "ended_by_full_context": 0.0
+   },
+   {
+    "steps": "41 to 60",
+    "runs": 316,
+    "solved": 0.253,
+    "expected_from_issue": 0.36,
+    "ended_by_full_context": 0.0
+   },
+   {
+    "steps": "61 to 100",
+    "runs": 61,
+    "solved": 0.115,
+    "expected_from_issue": 0.353,
+    "ended_by_full_context": 0.0
+   },
+   {
+    "steps": "over 100",
+    "runs": 48,
+    "solved": 0.0,
+    "expected_from_issue": 0.294,
+    "ended_by_full_context": 0.0
+   }
+  ],
+  "failed_over_solved_steps_uncut": {
+   "issues": 770,
+   "ratio": 1.05,
+   "interval": [
+    1.02,
+    1.08
+   ]
+  },
+  "cut_by_context": {
+   "False": 0.225,
+   "True": 0.025
+  },
+  "share_cut_by_context": 0.292,
+  "size_pairs": [
+   {
+    "small": "8b",
+    "large": "70b",
+    "issues": 528,
+    "small_solved": 0.074,
+    "large_solved": 0.111,
+    "gain": 0.037,
+    "interval": [
+     0.025,
+     0.05
+    ]
+   },
+   {
+    "small": "70b",
+    "large": "405b",
+    "issues": 100,
+    "small_solved": 0.351,
+    "large_solved": 0.243,
+    "gain": -0.108,
+    "interval": [
+     -0.139,
+     -0.079
+    ]
+   },
+   {
+    "small": "8b",
+    "large": "405b",
+    "issues": 50,
+    "small_solved": 0.304,
+    "large_solved": 0.389,
+    "gain": 0.085,
+    "interval": [
+     0.04,
+     0.135
+    ]
+   }
+  ]
+ },
+ "kim": {
+  "pairs": 18,
+  "one": 0.433,
+  "several": 0.4,
+  "gain": -0.033,
+  "interval": [
+   -0.092,
+   0.026
+  ],
+  "slope": -0.42,
+  "slope_if_no_difference": -0.25,
+  "slope_if_no_difference_interval": [
+   -0.43,
+   -0.02
+  ],
+  "slope_if_tasks_differ": -0.12,
+  "slope_if_tasks_differ_interval": [
+   -0.29,
+   0.05
+  ],
+  "share_of_chance_as_steep": 0.03,
+  "gap_weak_strong": 0.206,
+  "gap_by_chance": 0.078,
+  "gap_by_chance_interval": [
+   -0.02,
+   0.176
+  ],
+  "below_45": {
+   "pairs": 9,
+   "gain": 0.069
+  },
+  "from_45": {
+   "pairs": 9,
+   "gain": -0.136
+  },
+  "table": {
+   "SWE-bench Verified": {
+    "Gemini 2.0 Flash": [
+     15,
+     25,
+     25,
+     30,
+     40
+    ],
+    "Gemini 2.5 Flash": [
+     50,
+     35,
+     35,
+     45,
+     40
+    ],
+    "Gemini 2.5 Pro": [
+     70,
+     55,
+     45,
+     60,
+     50
+    ],
+    "Gemini 3 Flash": [
+     80,
+     75,
+     80,
+     75,
+     60
+    ],
+    "GPT-5 nano": [
+     5,
+     35,
+     35,
+     30,
+     25
+    ],
+    "GPT-5 mini": [
+     40,
+     50,
+     30,
+     50,
+     45
+    ],
+    "GPT-5": [
+     65,
+     60,
+     70,
+     55,
+     55
+    ],
+    "Claude Sonnet 4": [
+     70,
+     50,
+     55,
+     45,
+     30
+    ],
+    "Claude Sonnet 4.5": [
+     75,
+     70,
+     70,
+     70,
+     55
+    ]
+   },
+   "Terminal-Bench": {
+    "Gemini 2.0 Flash": [
+     15,
+     15,
+     5,
+     5,
+     20
+    ],
+    "Gemini 2.5 Flash": [
+     20,
+     25,
+     25,
+     25,
+     20
+    ],
+    "Gemini 2.5 Pro": [
+     45,
+     10,
+     30,
+     25,
+     30
+    ],
+    "Gemini 3 Flash": [
+     60,
+     50,
+     55,
+     45,
+     50
+    ],
+    "GPT-5 nano": [
+     25,
+     20,
+     25,
+     20,
+     30
+    ],
+    "GPT-5 mini": [
+     30,
+     15,
+     30,
+     20,
+     45
+    ],
+    "GPT-5": [
+     30,
+     45,
+     45,
+     50,
+     45
+    ],
+    "Claude Sonnet 4": [
+     25,
+     25,
+     35,
+     25,
+     35
+    ],
+    "Claude Sonnet 4.5": [
+     60,
+     45,
+     40,
+     50,
+     40
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,240 @@
+@prefix as: <http://example.org/rdodi/agent-aspects/domain#> .
+@prefix asi: <http://example.org/rdodi/agent-aspects/domain/individuals#> .
+@prefix ex: <http://example.org/agent-aspects-research#> .
+@prefix rdodi-domain: <http://example.org/rdodi/domain-ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# RDODI stage 2: domain ontology, individuals.
+
+<http://example.org/rdodi/agent-aspects/domain/abox> a owl:Ontology ;
+    rdfs:label "Agent aspects domain ontology: individuals v0.1.0"@en ;
+    dcterms:title "Agent aspects domain ontology: individuals v0.1.0"@en ;
+    dcterms:created "2026-12-31"^^xsd:date ;
+    dcterms:creator <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:description "RDODI stage 2 exemplar individuals, one for each leaf class, each a thing named in a source of the research file, joined by the relations of the vocabulary; and the one domain ontology artifact with its competency questions, source provenance and scope of reuse."@en ;
+    dcterms:identifier "agent_aspects_abox_v0_1_0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-31"^^xsd:date ;
+    dcterms:publisher <http://example.org/rdodi/agent/YusufAltunel> ;
+    dcterms:rights "Copyright (c) 2026 Yusuf Altunel. Licensed CC BY 4.0."@en ;
+    dcterms:rightsHolder <http://example.org/rdodi/agent/YusufAltunel> ;
+    rdfs:comment "0.1.0 (2026-12-31): first version."@en ;
+    owl:versionIRI <http://example.org/rdodi/agent-aspects/domain/abox/0.1.0> ;
+    owl:versionInfo "0.1.0" ;
+    prov:wasAttributedTo <http://example.org/rdodi/agent/YusufAltunel> ;
+    prov:wasGeneratedBy <http://example.org/rdodi/activity/AgentAspectsRDODIRun_v0_1_0> .
+
+asi:AgentAspectsDomainOntology a rdodi-domain:DomainOntologyArtifact , owl:NamedIndividual ;
+    rdfs:label "Agent aspects domain ontology 0.1.0"@en ;
+    skos:definition "The subject ontology of the agent-aspects-rdodi run as a whole: vocabulary, individuals and shapes at version 0.1.0."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:ResearchProject_AgentAspects"@en ;
+    rdodi-domain:derivedFromResearchSubject ex:ResearchProject_AgentAspects ;
+    rdodi-domain:hasCompetencyQuestion asi:CompetencyQuestions ;
+    rdodi-domain:hasSourceProvenance asi:SourceProvenance ;
+    rdodi-domain:hasReusabilityScope rdodi-domain:RS_GeneralDomain .
+
+asi:CompetencyQuestions a rdodi-domain:CompetencyQuestionSet , owl:NamedIndividual ;
+    rdfs:label "Competency questions of the agent aspects domain ontology"@en ;
+    rdodi-domain:containsCompetencyQuestion asi:CQ1 , asi:CQ2 , asi:CQ3 , asi:CQ4 , asi:CQ5 , asi:CQ6 , asi:CQ7 .
+
+asi:CQ1 a rdodi-domain:CompetencyQuestion , owl:NamedIndividual ;
+    rdfs:label "Which aspects act on the cost of a solved task, and through which relation?"@en ;
+    rdodi-domain:answeredBy asi:AgentAspectsDomainOntology .
+
+asi:CQ2 a rdodi-domain:CompetencyQuestion , owl:NamedIndividual ;
+    rdfs:label "Which aspect decides whether a structure of several agents helps?"@en ;
+    rdodi-domain:answeredBy asi:AgentAspectsDomainOntology .
+
+asi:CQ3 a rdodi-domain:CompetencyQuestion , owl:NamedIndividual ;
+    rdfs:label "What is named as limiting the length of task an agent can do?"@en ;
+    rdodi-domain:answeredBy asi:AgentAspectsDomainOntology .
+
+asi:CQ4 a rdodi-domain:CompetencyQuestion , owl:NamedIndividual ;
+    rdfs:label "Which aspects belong to a federation and to no team with one owner?"@en ;
+    rdodi-domain:answeredBy asi:AgentAspectsDomainOntology .
+
+asi:CQ5 a rdodi-domain:CompetencyQuestion , owl:NamedIndividual ;
+    rdfs:label "By which relation is a failure noticed, and where is a check required in place of trust?"@en ;
+    rdodi-domain:answeredBy asi:AgentAspectsDomainOntology .
+
+asi:CQ6 a rdodi-domain:CompetencyQuestion , owl:NamedIndividual ;
+    rdfs:label "Which aspects does a session consist of, and how do they follow from each other?"@en ;
+    rdodi-domain:answeredBy asi:AgentAspectsDomainOntology .
+
+asi:CQ7 a rdodi-domain:CompetencyQuestion , owl:NamedIndividual ;
+    rdfs:label "Which source grounds each aspect?"@en ;
+    rdodi-domain:answeredBy asi:AgentAspectsDomainOntology .
+
+asi:SourceProvenance a rdodi-domain:SourceProvenance , owl:NamedIndividual ;
+    rdfs:label "Source provenance of the agent aspects domain ontology"@en ;
+    skos:definition "The concepts are derived from the sources of the research file; their grouping into eight aspects and the names of the relations are new and are this research's own."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl"@en .
+
+asi:Ex_AgentCount a as:AgentCount , owl:NamedIndividual ;
+    rdfs:label "Four agents on a problem in algebra"@en ;
+    skos:definition "An instance of agent count that the sources measure or name: four agents on a problem in algebra."@en ;
+    as:addsTokensTo asi:Ex_Tokens ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_li_simas_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_002 , ex:Pub_li_simas_2026 .
+
+asi:Ex_Coordination a as:Coordination , owl:NamedIndividual ;
+    rdfs:label "Team with a leader in the study of 260 configurations"@en ;
+    skos:definition "An instance of coordination structure that the sources measure or name: team with a leader in the study of 260 configurations."@en ;
+    as:spreadsErrorsAs asi:Ex_FailureModes ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_kim_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_003 , ex:Pub_kim_2025 .
+
+asi:Ex_Load a as:Load , owl:NamedIndividual ;
+    rdfs:label "Flat library of two hundred skills"@en ;
+    skos:definition "An instance of skill count that the sources measure or name: flat library of two hundred skills."@en ;
+    as:chosenBy asi:Ex_Capability ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_li_skills_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_004 , ex:Pub_li_skills_2026 .
+
+asi:Ex_TaskLength a as:TaskLength , owl:NamedIndividual ;
+    rdfs:label "Task of 4 to 16 hours in the METR runs"@en ;
+    skos:definition "An instance of task length that the sources measure or name: task of 4 to 16 hours in the METR runs."@en ;
+    as:lengthenedBy asi:Ex_Capability ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_metr_data_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_006 , ex:Pub_metr_data_2026 .
+
+asi:Ex_NeededSteps a as:NeededSteps , owl:NamedIndividual ;
+    rdfs:label "Telephone-support task with seven to twelve needed actions"@en ;
+    skos:definition "An instance of needed steps that the sources measure or name: telephone-support task with seven to twelve needed actions."@en ;
+    as:lowersConsistencyOf asi:Ex_Consistency ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_tau2_data_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_007 , ex:Pub_tau2_data_2025 .
+
+asi:Ex_Divisibility a as:Divisibility , owl:NamedIndividual ;
+    rdfs:label "Financial analysis shared out among agents"@en ;
+    skos:definition "An instance of decomposability that the sources measure or name: financial analysis shared out among agents."@en ;
+    as:sharedOutBy asi:Ex_Coordination ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_kim_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_008 , ex:Pub_kim_2025 .
+
+asi:Ex_Steps a as:Steps , owl:NamedIndividual ;
+    rdfs:label "Software repair run of more than 25 steps"@en ;
+    skos:definition "An instance of session steps that the sources measure or name: software repair run of more than 25 steps."@en ;
+    as:fillsContext asi:Ex_Context ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_nebius_data_2024"@en ;
+    prov:wasDerivedFrom ex:Inv_010 , ex:Pub_nebius_data_2024 .
+
+asi:Ex_Context a as:Context , owl:NamedIndividual ;
+    rdfs:label "Context of 64,000 tokens in the middle coding session"@en ;
+    skos:definition "An instance of context size that the sources measure or name: context of 64,000 tokens in the middle coding session."@en ;
+    as:condensedInto asi:Ex_Memory ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_tracelab_data_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_011 , ex:Pub_tracelab_data_2026 .
+
+asi:Ex_Memory a as:Memory , owl:NamedIndividual ;
+    rdfs:label "Summary that lost a detail over many sessions"@en ;
+    skos:definition "An instance of persistent memory that the sources measure or name: summary that lost a detail over many sessions."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_zhu_aging_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_012 , ex:Pub_zhu_aging_2026 .
+
+asi:Ex_Autonomy a as:Autonomy , owl:NamedIndividual ;
+    rdfs:label "Longest coding turn in a thousand"@en ;
+    skos:definition "An instance of autonomy that the sources measure or name: longest coding turn in a thousand."@en ;
+    as:endsAt asi:Ex_Steps ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_anthropic_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_013 , ex:Pub_anthropic_2026 .
+
+asi:Ex_Capability a as:Capability , owl:NamedIndividual ;
+    rdfs:label "Time horizon of Claude Opus 4.6"@en ;
+    skos:definition "An instance of time horizon that the sources measure or name: time horizon of Claude Opus 4.6."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_kwa_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_015 , ex:Pub_kwa_2025 .
+
+asi:Ex_Mixture a as:Mixture , owl:NamedIndividual ;
+    rdfs:label "Strong planner with a cheap executor"@en ;
+    skos:definition "An instance of model mixture that the sources measure or name: strong planner with a cheap executor."@en ;
+    as:assignsRolesIn asi:Ex_Coordination ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_yang_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_016 , ex:Pub_yang_2026 .
+
+asi:Ex_Tokens a as:Tokens , owl:NamedIndividual ;
+    rdfs:label "2.7 times the tokens on real stories"@en ;
+    skos:definition "An instance of token multiplier that the sources measure or name: 2.7 times the tokens on real stories."@en ;
+    as:entersInto asi:Ex_CostPerSuccess ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_own_trials_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_018 , ex:Pub_own_trials_2026 .
+
+asi:Ex_CostPerSuccess a as:CostPerSuccess , owl:NamedIndividual ;
+    rdfs:label "Solved telephone-support task of GPT-4.1 mini"@en ;
+    skos:definition "An instance of cost per success that the sources measure or name: solved telephone-support task of GPT-4.1 mini."@en ;
+    as:countsFailuresOf asi:Ex_Consistency ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_tau2_data_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_019 , ex:Pub_tau2_data_2025 .
+
+asi:Ex_Consistency a as:Consistency , owl:NamedIndividual ;
+    rdfs:label "Four solved runs out of four in shop service"@en ;
+    skos:definition "An instance of run consistency that the sources measure or name: four solved runs out of four in shop service."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_tau2_data_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_021 , ex:Pub_tau2_data_2025 .
+
+asi:Ex_FailureModes a as:FailureModes , owl:NamedIndividual ;
+    rdfs:label "Repeating a step"@en ;
+    skos:definition "An instance of failure mode that the sources measure or name: repeating a step."@en ;
+    as:noticedBy asi:Ex_Checking ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_mast_data_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_022 , ex:Pub_mast_data_2025 .
+
+asi:Ex_Checking a as:Checking , owl:NamedIndividual ;
+    rdfs:label "Leader who checks the results of the team"@en ;
+    skos:definition "An instance of result verification that the sources measure or name: leader who checks the results of the team."@en ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_mast_data_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_023 , ex:Pub_mast_data_2025 .
+
+asi:Ex_SecondParty a as:SecondParty , owl:NamedIndividual ;
+    rdfs:label "Customer who holds some of the tools"@en ;
+    skos:definition "An instance of dual control that the sources measure or name: customer who holds some of the tools."@en ;
+    as:reliesOn asi:Ex_Trust ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_tau2_data_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_025 , ex:Pub_tau2_data_2025 .
+
+asi:Ex_Trust a as:Trust , owl:NamedIndividual ;
+    rdfs:label "Reputation in a public registry of agents"@en ;
+    skos:definition "An instance of agent trust that the sources measure or name: reputation in a public registry of agents."@en ;
+    as:requiresCheck asi:Ex_Checking ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_xiong_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_026 , ex:Pub_xiong_2026 .
+
+asi:Ex_Discovery a as:Discovery , owl:NamedIndividual ;
+    rdfs:label "Directory that nobody asks"@en ;
+    skos:definition "An instance of agent discovery that the sources measure or name: directory that nobody asks."@en ;
+    as:opensUp asi:Ex_FederationSize ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_shekkizhar_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_027 , ex:Pub_shekkizhar_2026 .
+
+asi:Ex_FederationSize a as:FederationSize , owl:NamedIndividual ;
+    rdfs:label "Network of 64 agents of different owners"@en ;
+    skos:definition "An instance of federation size that the sources measure or name: network of 64 agents of different owners."@en ;
+    as:multiplies asi:Ex_SecondParty ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_wang_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_028 , ex:Pub_wang_2026 .
+
+asi:Ex_Weight a as:Weight , owl:NamedIndividual ;
+    rdfs:label "Share explained by model and length together"@en ;
+    skos:definition "An instance of explained share that the sources measure or name: share explained by model and length together."@en ;
+    as:comparesLength asi:Ex_TaskLength ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_metr_data_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_030 , ex:Pub_metr_data_2026 .
+
+asi:Ex_OneOrSeveral a as:OneOrSeveral , owl:NamedIndividual ;
+    rdfs:label "Threshold of 45 per cent"@en ;
+    skos:definition "An instance of capability saturation that the sources measure or name: threshold of 45 per cent."@en ;
+    as:questionsCount asi:Ex_AgentCount ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_kim_2025"@en ;
+    prov:wasDerivedFrom ex:Inv_031 , ex:Pub_kim_2025 .
+
+asi:Ex_Choice a as:Choice , owl:NamedIndividual ;
+    rdfs:label "Cutting the work before adding agents"@en ;
+    skos:definition "An instance of design order that the sources measure or name: cutting the work before adding agents."@en ;
+    as:settlesFirst asi:Ex_TaskLength ;
+    dcterms:source "agent_aspects_research_v0_1_0.ttl#ex:Pub_computation_2026"@en ;
+    prov:wasDerivedFrom ex:Inv_032 , ex:Pub_computation_2026 .
